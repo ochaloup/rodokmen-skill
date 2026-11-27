@@ -34,15 +34,26 @@ P = {
   (`× 1919 Ústí nad Orlicí, Josefa Pokorná`, bez místa `× 1919 Josefa Pokorná`, další údaj za další čárkou
   `…, Josefa Pokorná, vdova`), u úmrtí příčina **vždy s „příčina:“** (`† 1850 Holice, příčina: cholera` – jen tak ji export GEDCOM dá do příčiny úmrtí, jiný doplněk jako věk je poznámka), u narození třeba `* 1890 Holice, nemanželský`.
   Poznámka ke zdroji do závorky. Bez čárky export GEDCOM u obce mimo `mista.json` nepozná, kde obec končí.
+  Piš jednotně, ať z faktů jde strojově skládat životní osa, domy a povolání: **dům vždy „Obec čp. N“**
+  („1930 rolník, majitel domu Holice čp. 57“; samotné „čp. N“ se vztáhne k poslední zmíněné obci), **rok nebo datum
+  na začátek** („1869 hospodář v čp. 16“) a **povolání vlastní, v 1. pádu** („sedlák“, „služebná“ – ne „dcera sedláka“).
   Starší zápisy bez čárky `kontrola.py` vypíše s opravou. Sňatek jmenuje partnera; `kontrola.py` hlásí, když žádný sňatek nejmenuje osobu
   na sousedním čísle (manžel 2k, manželka 2k+1, i přes `SAME`). U `doc` hlásí `čp.`, které není v žádném citovaném
   zápisu (`shrnuti`, přepis) jako číslo domu (`čp. 23`, `No 23`, `N. 23`, `[Dům] 23`, `z Ostřetína 23`; datum, věk ani
   číslo zápisu, strany či snímku neplatí); číslo převzaté odjinud označ ve faktu zdrojem: `* 1862 Ostřetín čp. 23 (podle stromu)`.
+  Datum piš hned za značku (`"* 14. 2. 1890 Holice"`, `"× 3/1867"`, `"† asi 1785"`, `"† před 1740"`): podle jeho
+  přesnosti hlídá `kontrola.py` časovou návaznost (otec zemřel dřív, než se dítě mohlo narodit, matce by bylo 12 let…).
+  Celé datum pozná víc než jen rok, „asi“ počítá s tolerancí ±5 let a hlásí se jen rozpor, který platí pro všechna možná data.
 - `ged`, `uid` – ID osoby v původním stromu (GEDCOM z MyHeritage…) a jeho `_UID`; doplňuje `ged_import.py`
   (`--osoby`, `--ged-id`) nebo `zapis.py ged`, ručně je neměň.
 - `r` klíče zápisů ze `zaznamy.json`; přidávej je `python3 -I tools/zapis.py odkaz <číslo> <klíč> [<klíč> …]` (u `SIDE`
   místo čísla část jména) – nástroj zachová zbytek souboru a ověří, že zápis existuje. `st` viz `matriky.md`: `doc` přečteno v matrice, `prob` pravděpodobné,
   `fam` od rodiny (i strom, který si rodina vede sama, např. GEDCOM z jejího MyHeritage), `mh` cizí strom z internetu, `unk`.
+- `overeno` (nepovinné) – neobvyklý údaj, který jsi ověřil(a), a varování časové návaznosti u téže osoby
+  (u pravidel o rodičích a dítěti u dítěte) pak zmizí z `kontrola.py` i z webu:
+  `overeno={"vek-matky": "věk 51 let potvrzuje křest i úmrtí matky"}`. Klíče: `umrti-pred-narozenim`, `snatek-mlady`,
+  `snatek-po-umrti`, `otec-zemrel`, `matka-zemrela`, `vek-matky`, `vek-otce` – `kontrola.py` u každého upozornění
+  vypíše, co přesně doplnit. Důvod piš vždy, ať je za rok jasné, proč to platí.
 - `LINES = {8: ("Novákové", "Kováři z Holic…"), …}` – jen čísla 8–15; název rodu = příjmení v množném čísle. Vyplň hned, jak znáš pradědečka nebo prababičku – bez LINES web neukáže rody a nepřijde rada k příběhu.
 - `SIDE` – sourozenci a další příbuzní: `dict(k=<číslo předka>, n="Josef Novák (1865–1920)", t="text", r=[klíče])`.
 - `ISSUES` – dvojice `("Otázka", "Vyřešeno: … / Hypotéza: … / Otevřené: …")` → stránka „Co hledáme“ (vyřešené se skryjí).
