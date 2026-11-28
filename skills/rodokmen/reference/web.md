@@ -168,7 +168,7 @@ zkus v `launch.json` `"runtimeExecutable": "node"` a `"runtimeArgs": ["web/node_
   (a případně `"stromy_poznamka"` s licencemi znaků). Karty se píšou ručně – po změně dat zkontroluj, že sedí jména a roky.
 - **Obce:** každá obec z mapy má stránku `/misto/<obec>/` s časovou osou lidí a událostí (bez položky v menu); přehled
   `/mista/` je odkazovaný z úvodu a mapy, obce rodu jsou na stránce rodu, obce osoby na stránce osoby.
-- **Strom předků** `/strom/` (výchozí osoba vlevo, generace se rozbalují) – bez položky v menu, odkaz z vějíře a z Malovaných stromů.
+- **Strom předků** `/strom/` (výchozí osoba vlevo, generace se rozbalují; šipky ← → posouvají strom do strany, posuvník je vždy vidět) – bez položky v menu, odkaz z vějíře a z Malovaných stromů.
 - **Vějíř** na webu kreslí až 13 generací (11.–13. v tenkých prstencích, čitelné po přiblížení).
 
 ## Úpravy vzhledu

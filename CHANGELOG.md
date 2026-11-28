@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.11.2 – 29. 11. 2026
+Opravy
+- Strom předků `/strom/`: šipky ← → posouvají strom do strany a strom má výšku okna, takže vodorovný posuvník je vždy vidět (dřív byl až pod celým stromem).
+
 ## Fork ochaloup – úpravy z PR původního skillu (nevydáno)
 - #22 ARON: odkaz na snímek otevře správný snímek (id TILE), `aron_img.py odkazy [--opravit]` opraví staré odkazy.
 - #76 `kontrola.py` hlídá časovou návaznost narození, sňatků a úmrtí (`tools/chronologie.py`, pole `overeno`).
