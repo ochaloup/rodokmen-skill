@@ -42,6 +42,10 @@ zkontroluje **místa sňatků, příčiny úmrtí a nejbližší příbuzné bez
 - `data.md` a šablona `osoby.py`: tvar faktů s čárkou a „příčina:“. Před exportem do GEDCOM spustit kontrolu, opravit
   tvar faktů a projít výpisy exportu (sňatky bez místa, úmrtí bez „příčina:“).
 
+## 0.11.2 – 29. 11. 2026
+Opravy
+- Strom předků `/strom/`: šipky ← → posouvají strom do strany a strom má výšku okna, takže vodorovný posuvník je vždy vidět (dřív byl až pod celým stromem).
+
 ## Fork ochaloup – úpravy z PR původního skillu (nevydáno)
 - #22 ARON: odkaz na snímek otevře správný snímek (id TILE), `aron_img.py odkazy [--opravit]` opraví staré odkazy.
 - #76 `kontrola.py` hlídá časovou návaznost narození, sňatků a úmrtí (`tools/chronologie.py`, pole `overeno`).

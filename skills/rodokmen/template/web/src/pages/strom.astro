@@ -35,7 +35,7 @@ const maxGen = Math.max(...Object.keys(byK).map((k) => gen(+k)));
       <button type="button" data-g="1" aria-label="Více generací">+</button>
       <button type="button" data-g="all">Vše</button>
     </span>
-    <span class="small muted">Klepnutím na ▸ rozbalíte rodiče, na jméno otevřete stránku osoby. Stránku lze posouvat do strany.</span>
+    <span class="small muted">Klepnutím na ▸ rozbalíte rodiče, na jméno otevřete stránku osoby. Šipkami ← → strom posunete do strany.</span>
     <span class="tree-legend small">
       <i class="st-doc"></i>doloženo matrikou <i class="st-prob"></i>pravděpodobné <i class="st-fam"></i>od rodiny
     </span>
@@ -63,6 +63,13 @@ const maxGen = Math.max(...Object.keys(byK).map((k) => gen(+k)));
   setGen(open);
   document.querySelectorAll<HTMLButtonElement>('.tree-btns button').forEach((b) =>
     b.addEventListener('click', () => setGen(b.dataset.g === 'all' ? max + 1 : open + +b.dataset.g!)));
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input, textarea, select')) return;
+    const dx = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!dx) return;
+    e.preventDefault();
+    stage.scrollBy({ left: dx * stage.clientWidth * 0.6, behavior: 'smooth' });
+  });
   stage.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest('.tog');
     if (t) t.closest('li')!.classList.toggle('closed');
@@ -74,7 +81,7 @@ const maxGen = Math.max(...Object.keys(byK).map((k) => gen(+k)));
   .tree-btns button { min-width: 2.2rem; padding: .2rem .5rem; cursor: pointer; }
   .tree-g { display: inline-block; min-width: 6.5rem; text-align: center; }
   .tree-legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin: 0 .25rem 0 .6rem; vertical-align: -1px; }
-  .tree-stage { overflow: auto; padding: 1.5rem 1rem 3rem; }
+  .tree-stage { overflow: auto; padding: 1.5rem 1rem 3rem; max-height: calc(100vh - 7rem); }
   .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
   .tree li { display: flex; align-items: center; position: relative; }
   .tree li > ul { display: flex; flex-direction: column; padding-left: 2rem; position: relative; }
