@@ -33,9 +33,9 @@ DEN = 24 * 3600
 
 
 def cislo(v):
-    """„v0.10.0“ → (0, 10, 0); nesrozumitelná verze → None."""
-    m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", (v or "").strip())
-    return tuple(int(x) for x in m.groups()) if m else None
+    """„v0.10.0“ → (0, 10, 0, 0, ""); „0.11.1-b“ (úprava forku) → (0, 11, 1, 1, "b"), tj. mezi 0.11.1 a 0.11.2; jinak None."""
+    m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)(?:-([0-9a-z]+))?", (v or "").strip())
+    return (*(int(x) for x in m.groups()[:3]), 1 if m[4] else 0, m[4] or "") if m else None
 
 
 def cti(cesta):

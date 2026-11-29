@@ -6,7 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
-## 0.11.2 – 29. 11. 2026
+## 0.11.1-b – 29. 11. 2026
+Úprava forku nad 0.11.1 (číslo s příponou, aby nekolidovalo s oficiální 0.11.2; `verze.py` ho řadí mezi 0.11.1 a 0.11.2).
+
 Opravy
 - Strom předků `/strom/`: šipky ← → posouvají strom do strany a strom má výšku okna, takže vodorovný posuvník je vždy vidět (dřív byl až pod celým stromem).
 
