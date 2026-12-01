@@ -6,11 +6,13 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
-## 0.11.2 – 29. 11. 2026
-Opravy
+## 0.12.0-b – 1. 12. 2026
+Úprava forku ochaloup nad 0.12.0 (číslo s příponou, aby nekolidovalo s oficiálními verzemi; `verze.py` ho řadí mezi 0.12.0 a 0.12.1).
+
+Opravy forku
 - Strom předků `/strom/`: šipky ← → posouvají strom do strany a strom má výšku okna, takže vodorovný posuvník je vždy vidět (dřív byl až pod celým stromem).
 
-## Fork ochaloup – úpravy z PR původního skillu (nevydáno)
+### Úpravy z PR původního skillu
 - #22 ARON: odkaz na snímek otevře správný snímek (id TILE), `aron_img.py odkazy [--opravit]` opraví staré odkazy.
 - #76 `kontrola.py` hlídá časovou návaznost narození, sňatků a úmrtí (`tools/chronologie.py`, pole `overeno`).
 - #55 Vějíř: hardwarově zrychlený posun a přibližování u velkých vějířů (sloučeno s ovládáním z #165 a přiblížením 1:400).
@@ -18,7 +20,7 @@ Opravy
 - #20 Strom předků `/strom/` (rozbalovací, i pro předky uvedené dvakrát) – odkaz z vějíře a Malovaných stromů, bez menu.
 - #62 a #249 návody: písemnosti vrchnosti, zemské desky, vodnimlyny.cz; FamilySearch ve vestavěném prohlížeči, sčítání lidu, metodika.
 
-## Fork ochaloup (nad 0.11.1, nevydáno)
+### Úpravy z projektu
 Nové
 - Příběhy osob: `data/pribehy_osob.md` → „Co o něm/ní víme“ na stránce osoby; `tools/pribehy.py` hlídá otiskem,
   když se data osoby změní (hlásí `kontrola.py` i `npm run data`).
