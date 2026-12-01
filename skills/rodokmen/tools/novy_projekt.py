@@ -372,8 +372,8 @@ def nastaveni(dst, hlidac):
 
 
 def _verze(text):
-    m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", (text or "").strip())
-    return tuple(int(x) for x in m.groups()) if m else None
+    m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)(?:-([0-9a-z]+))?", (text or "").strip())
+    return (*(int(x) for x in m.groups()[:3]), 1 if m[4] else 0, m[4] or "") if m else None
 
 
 def zkontroluj_verzi(dst):

@@ -69,6 +69,8 @@ Opravy
 Úprava forku ochaloup nad 0.12.0 (číslo s příponou, aby nekolidovalo s oficiálními verzemi; `verze.py` ho řadí mezi 0.12.0 a 0.12.1).
 
 Opravy forku
+- `novy_projekt.py` rozumí verzi s příponou (0.12.0-b): starší skill nepřepíše projekt založený novějším skillem forku.
+- Testy: `test_mista.py` kopíruje i `chronologie.py`; `test_aktualizace.py` „bez gitu“ funguje i tam, kde je git vedle Pythonu (Linux `/usr/bin`).
 - Strom předků `/strom/`: šipky ← → posouvají strom do strany a strom má výšku okna, takže vodorovný posuvník je vždy vidět (dřív byl až pod celým stromem).
 
 ### Úpravy z PR původního skillu
