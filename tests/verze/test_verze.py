@@ -180,6 +180,17 @@ try:
     check("novy_projekt: projekt novější než skill → odmítne (kód ≠ 0)", r.returncode != 0 and "99.0.0" in out, out[-400:])
     check("novy_projekt: při odmítnutí nic nezmění", open(exp).read().endswith("# vlastni uprava\n")
           and open(os.path.join(proj, ".skill_verze")).read().strip() == "99.0.0", "")
+    open(os.path.join(proj, ".skill_verze"), "w").write("99.0.0-b\n")
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(SKILL, "tools", "novy_projekt.py"), proj],
+                       capture_output=True, text=True)
+    check("novy_projekt: projekt forku novější (99.0.0-b) → odmítne", r.returncode != 0 and "99.0.0-b" in r.stdout + r.stderr,
+          (r.stdout + r.stderr)[-400:])
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("verze_mod", os.path.join(SKILL, "tools", "verze.py"))
+    vm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vm)
+    check("verze forku: 0.12.0 < 0.12.0-b < 0.12.0-c < 0.12.1",
+          vm.cislo("0.12.0") < vm.cislo("0.12.0-b") < vm.cislo("0.12.0-c") < vm.cislo("0.12.1"), "")
 finally:
     srv.shutdown()
     shutil.rmtree(tmp, ignore_errors=True)
