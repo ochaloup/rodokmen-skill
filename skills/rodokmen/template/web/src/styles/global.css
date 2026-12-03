@@ -227,3 +227,8 @@ dialog.nahled.plna .nahled-plocha img { max-width: none; max-height: none; curso
 .nahled-odkaz { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--muted); }
 .nahled-zavrit { position: absolute; top: 0.3rem; right: 0.4rem; z-index: 1; border: 0; background: var(--paper); font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 0.4rem; border-radius: var(--radius); }
 body.nahled-otevren { overflow: hidden; }
+
+/* Jedna velká mapa nebo obrázek přes celou šířku textu (např. mapa obce s domy předků) */
+.mapa-cela figure { margin: 1rem 0; }
+.mapa-cela img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.mapa-cela figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
