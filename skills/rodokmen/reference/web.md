@@ -168,6 +168,12 @@ zkus v `launch.json` `"runtimeExecutable": "node"` a `"runtimeArgs": ["web/node_
   (a případně `"stromy_poznamka"` s licencemi znaků). Karty se píšou ručně – po změně dat zkontroluj, že sedí jména a roky.
 - **Obce:** každá obec z mapy má stránku `/misto/<obec>/` s časovou osou lidí a událostí (bez položky v menu); přehled
   `/mista/` je odkazovaný z úvodu a mapy, obce rodu jsou na stránce rodu, obce osoby na stránce osoby.
+- **Obrázky a mapy v co nejlepším rozlišení:** fotky, skeny a mapy stahuj v plném rozlišení (z Commons soubor, ne náhled).
+  Kde jde jen snímek obrazovky (např. archivní mapy ČÚZK), nesnímej zdálky: přibliž tak, aby byla čísla domů čitelná,
+  nasnímej překrývající se díly (okno např. 3000×2000, posun o známý počet bodů, ovládací prvky skryj) a slep je
+  ImageMagickem do jedné mapy; švy zkontroluj. Na stránku dej jednu celou mapu obce, ne výřezy vedle sebe. Čistou
+  slepenou mapu ulož do `dokumenty/` a kroužky a popisky domů kresli až do kopie – styl značek se pak dá změnit.
+  Klik na obrázek ho na webu ukáže velký v okně nad stránkou (druhý klik = skutečná velikost).
 - **Strom předků** `/strom/` (výchozí osoba vlevo, generace se rozbalují; šipky ← → posouvají strom do strany, posuvník je vždy vidět) – bez položky v menu, odkaz z vějíře a z Malovaných stromů.
 - **Vějíř** na webu kreslí až 13 generací (11.–13. v tenkých prstencích, čitelné po přiblížení).
 
