@@ -26,6 +26,13 @@ Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to 
   dělá až po přiblížení, vybledlé písmo s kontrastem. Když to ani tak nejde, napíše, co přečetl, proč zbytek ne
   a co pomůže (plné rozlišení, obec, hledané jméno) – platí i pro jediný obrázek poslaný k přečtení (částečně #119).
 
+## 0.12.1-d – 3. 12. 2026
+Úprava forku ochaloup nad 0.12.1.
+
+Opravy
+- Web, náhled obrázků: po kliku na další obrázek se v okně na chvíli ukázal ten předchozí a pak se přehodil. Okno teď
+  zůstane schované nad ztmavenou stránkou, dokud se nový obrázek nenačte (i při chybě načtení se ukáže); test v `nahled.test.ts`.
+
 ## 0.12.1-c – 3. 12. 2026
 Úprava forku ochaloup nad 0.12.1.
 

@@ -35,7 +35,10 @@ export function init(doc: Document): void {
       + '<p class="nahled-odkaz"><a target="_blank" rel="noopener">Otevřít v nové kartě</a> · klik na obrázek: skutečná velikost</p>';
     const d = dlg;
     d.querySelector('.nahled-zavrit')!.addEventListener('click', () => d.close());
-    d.querySelector('img')!.addEventListener('click', () => d.classList.toggle('plna'));
+    const img = d.querySelector('img')!;
+    img.addEventListener('click', () => d.classList.toggle('plna'));
+    img.addEventListener('load', () => d.classList.remove('nacita'));
+    img.addEventListener('error', () => d.classList.remove('nacita'));
     d.addEventListener('click', (ev) => { if (ev.target === d) d.close(); });
     d.addEventListener('close', () => { d.classList.remove('plna'); doc.body.classList.remove('nahled-otevren'); });
     doc.body.appendChild(d);
@@ -52,7 +55,10 @@ export function init(doc: Document): void {
     if (!co) return;
     ev.preventDefault();
     const d = okno();
-    d.querySelector('img')!.setAttribute('src', co.src);
+    const img = d.querySelector('img')!;
+    // starý obrázek by do načtení nového zůstal vidět – okno je schované, dokud nový nepřijde
+    if (img.getAttribute('src') !== co.src) d.classList.add('nacita');
+    img.setAttribute('src', co.src);
     d.querySelector('img')!.setAttribute('alt', co.popis);
     d.querySelector('.nahled-popis')!.textContent = co.popis;
     d.querySelector('.nahled-odkaz a')!.setAttribute('href', co.src);
