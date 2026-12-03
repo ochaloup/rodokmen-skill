@@ -215,3 +215,15 @@ main.full { max-width: none; padding: 0; }
 .card-link::after { content: '→'; position: absolute; top: 0.7rem; right: 0.9rem; font-size: 1.15rem; color: var(--accent); opacity: 0.55; transition: opacity 0.15s, transform 0.15s; }
 .card-link:hover::after { opacity: 1; transform: translateX(3px); }
 .card-link h3 { padding-right: 1.4rem; }
+
+/* Náhled obrázku nad stránkou (src/lib/nahled.ts) */
+dialog.nahled { max-width: 96vw; max-height: 96vh; padding: 0.6rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; }
+dialog.nahled::backdrop { background: rgb(0 0 0 / 0.75); }
+.nahled-plocha { max-width: calc(96vw - 1.2rem); max-height: calc(96vh - 5rem); overflow: hidden; }
+dialog.nahled.plna .nahled-plocha { overflow: auto; }
+.nahled-plocha img { display: block; max-width: calc(96vw - 1.2rem); max-height: calc(96vh - 5rem); margin: 0 auto; cursor: zoom-in; }
+dialog.nahled.plna .nahled-plocha img { max-width: none; max-height: none; cursor: zoom-out; }
+.nahled-popis { margin: 0.4rem 2rem 0 0; font-size: 0.9rem; }
+.nahled-odkaz { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--muted); }
+.nahled-zavrit { position: absolute; top: 0.3rem; right: 0.4rem; z-index: 1; border: 0; background: var(--paper); font-size: 1.6rem; line-height: 1; cursor: pointer; padding: 0 0.4rem; border-radius: var(--radius); }
+body.nahled-otevren { overflow: hidden; }

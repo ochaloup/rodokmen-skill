@@ -45,6 +45,13 @@ zkontroluje **místa sňatků, příčiny úmrtí a nejbližší příbuzné bez
 ## 0.11.2 – 29. 11. 2026
 Opravy
 
+## 0.12.0-c – 3. 12. 2026
+Úprava forku ochaloup nad 0.12.0.
+
+Nové
+- Web: klik na obrázek (výřez zápisu, mapa, fotka, dokument) ho ukáže ve velkém okně přímo nad stránkou, čtenář zůstane na stránce. Druhý klik přepne na skutečnou velikost (u map a skic jde posouvat), zavírá se klávesou Esc, křížkem nebo klikem vedle. Ctrl/Cmd+klik nebo prostřední tlačítko dál otevře obrázek v nové kartě. Bez knihovny – vestavěný `<dialog>` (`src/lib/nahled.ts`), platí pro všechny stránky i dosavadní odkazy na obrázky; u jednotlivého odkazu jde vypnout atributem `data-nahled="ne"`.
+- Testy: `tests/web/test_nahled.py` a `npm test` (`src/lib/nahled.test.ts`).
+
 ## 0.12.0-b – 1. 12. 2026
 Úprava forku ochaloup nad 0.12.0 (číslo s příponou, aby nekolidovalo s oficiálními verzemi; `verze.py` ho řadí mezi 0.12.0 a 0.12.1).
 
