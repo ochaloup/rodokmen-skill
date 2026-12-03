@@ -363,12 +363,14 @@ svazek, výstup JavaScriptu bez parametrů v Claude in Chrome).
 - Nezobrazuj celou stránku v plném rozlišení (velké okno) – stovky dlaždic naráz a MZA vrací 503. Tempo u MZA aspoň
   **15 s** mezi snímky, výslovným krokem čekání (SKILL.md, Šetrně k archivům), jen stránky, které opravdu čteš. Když
   ověření nepustí nebo MZA hlásí chybu, skonči a řekni to uživateli.
-- **Limit: počítej jen s 10–15 snímky denně.** Limit je na IP adresu – sdílí ho všichni ve stejné síti a platí i pro
-  běžný prohlížeč uživatele; každé přiblížení se počítá (stahuje nové dlaždice). Než začneš, vyber s uživatelem snímky,
-  které opravdu potřebuješ (rejstřík, odhad snímku podle let), a do limitu se vejdi.
+- **Žádný pevný denní limit, ale pomalé tempo.** MZA hlídá množství dotazů z jedné IP adresy (sdílí ho všichni ve stejné
+  síti i běžný prohlížeč uživatele; každé přiblížení stahuje nové dlaždice). Zkušenost z dlouhého projektu: při tempu
+  zhruba **1 snímek za 30–60 s** šlo přečíst desítky snímků denně; dočasná 403 přišla jednou a po hodině zmizela, trvalá
+  blokace nikdy. Číst cíleně (rejstřík, odhad snímku podle let), ne listovat celé knihy, a tempo nezrychlovat.
 - **Blokace snímků (403/429):** stránka i ověření projdou, ale snímek zůstane bílý a dlaždice vrací 403 nebo 429.
   **Není to pomalé načítání – okamžitě přestaň**, nezkoušej znovu a řekni to uživateli. MZA počítá za delší dobu:
-  blokace může přijít hned na první snímek i po dni klidu. Pauza aspoň celý den, pak zkus nejvýš jeden snímek.
+  blokace může přijít hned na první snímek i po dni klidu. Pauza aspoň hodinu, pak zkus jeden snímek; když je zase
+  bílý, nech MZA do druhého dne.
   **Jinou síť, VPN ani mobilní data po blokaci nikdy** – stopka platí pro archiv, ne pro připojení.
 - Dlaždice vracející **410** není blokace – vypršel token v adrese; stačí znovu otevřít stejnou adresu snímku (`?image=…jp2`).
 - Trvalý odkaz = adresa v prohlížeči `…/matrika/detail/<id>?image=<soubor>.jp2` (soubor končí číslem snímku × 10:

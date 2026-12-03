@@ -6,6 +6,19 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.1-c – 3. 12. 2026
+Úprava forku ochaloup nad 0.12.1.
+
+Nové
+- `tools/slep_mapu.py`: slepí mapu ze snímků obrazovky a díly zarovná podle obsahu (fázová korelace) – tažení myší
+  v prohlížečích map posun přesně nedodrží; návod v `reference/web.md`.
+- Web: třída `mapa-cela` pro jeden velký obrázek přes celou šířku textu (mapa obce s domy předků).
+
+Návody
+- MZA: žádný pevný denní limit snímků – tempo zhruba 1 snímek za 30–60 s, číst cíleně; po 403/429 stop, pauza aspoň
+  hodinu, pak jeden snímek, při další blokaci do druhého dne (dřív „10–15 snímků denně“ a den pauzy – v praxi zbytečně
+  přísné).
+
 ## 0.12.1-b – 3. 12. 2026
 Úprava forku ochaloup nad **0.12.1** (fork převeden na novou oficiální verzi; obsahuje vše z 0.12.1 i z 0.12.0-c).
 
