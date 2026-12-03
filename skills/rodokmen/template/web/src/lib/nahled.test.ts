@@ -102,6 +102,26 @@ test('klik na obrázek otevře okno s obrázkem a popiskem, stránka zůstane', 
   assert.equal(s.body.children.filter((c) => c.tag === 'dialog').length, 1, 'okno se vytvoří jen jednou');
 });
 
+test('do načtení nového obrázku je okno schované, starý obrázek se neukáže', () => {
+  const s = stranka();
+  init(s.doc as unknown as Document);
+  s.klikni(s.img);
+  const dlg = s.body.children.find((c) => c.tag === 'dialog')!;
+  const img = dlg.querySelector('img')!;
+  assert.equal(dlg.classList.contains('nacita'), true, 'před načtením schované');
+  img.fire('load');
+  assert.equal(dlg.classList.contains('nacita'), false, 'po načtení vidět');
+  dlg.close();
+  s.klikni(s.img);
+  assert.equal(dlg.classList.contains('nacita'), false, 'týž obrázek je načtený, load znovu nepřijde');
+  dlg.close();
+  s.img.parent!.setAttribute('href', `${O}/stranky/obec/znak.png`);
+  s.klikni(s.img);
+  assert.equal(dlg.classList.contains('nacita'), true, 'jiný obrázek: zase schované');
+  img.fire('error');
+  assert.equal(dlg.classList.contains('nacita'), false, 'chyba načtení okno neschová navždy');
+});
+
 test('odkaz na stránku a Ctrl+klik na obrázek okno neotevřou', () => {
   const s = stranka();
   init(s.doc as unknown as Document);

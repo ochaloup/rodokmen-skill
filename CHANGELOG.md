@@ -6,6 +6,13 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.1-d – 3. 12. 2026
+Úprava forku ochaloup nad 0.12.1.
+
+Opravy
+- Web, náhled obrázků: po kliku na další obrázek se v okně na chvíli ukázal ten předchozí a pak se přehodil. Okno teď
+  zůstane schované nad ztmavenou stránkou, dokud se nový obrázek nenačte (i při chybě načtení se ukáže); test v `nahled.test.ts`.
+
 ## 0.12.1-c – 3. 12. 2026
 Úprava forku ochaloup nad 0.12.1.
 
