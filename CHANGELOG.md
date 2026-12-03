@@ -26,6 +26,14 @@ Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to 
   dělá až po přiblížení, vybledlé písmo s kontrastem. Když to ani tak nejde, napíše, co přečetl, proč zbytek ne
   a co pomůže (plné rozlišení, obec, hledané jméno) – platí i pro jediný obrázek poslaný k přečtení (částečně #119).
 
+## 0.12.1-b – 3. 12. 2026
+Úprava forku ochaloup nad **0.12.1** (fork převeden na novou oficiální verzi; obsahuje vše z 0.12.1 i z 0.12.0-c).
+
+Nové
+- Návod `reference/web.md`: obrázky, skeny a mapy v co nejlepším rozlišení; mapu obce ze snímků obrazovky skládat
+  z přiblížených dílů do jedné mapy (cíl kolem 4000 × 4000 bodů na celý obrázek stačí, jinak nejvyšší dostupné; víc je zbytečně velké),
+  čistou mapu uložit a kroužky domů kreslit až do kopie.
+
 ## 0.12.1 – 2. 12. 2026
 
 Opravná verze **exportu do GEDCOM** (MyHeritage, Gramps) a jednotný zápis faktů. Do místa události se dostávalo
@@ -61,9 +69,6 @@ zkontroluje **místa sňatků, příčiny úmrtí a nejbližší příbuzné bez
 **Návody**
 - `data.md` a šablona `osoby.py`: tvar faktů s čárkou a „příčina:“. Před exportem do GEDCOM spustit kontrolu, opravit
   tvar faktů a projít výpisy exportu (sňatky bez místa, úmrtí bez „příčina:“).
-
-## 0.11.2 – 29. 11. 2026
-Opravy
 
 ## 0.12.0-c – 3. 12. 2026
 Úprava forku ochaloup nad 0.12.0.
