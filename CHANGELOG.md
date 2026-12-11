@@ -6,6 +6,18 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-e – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3 – nové stránky webu z pull requestů původního skillu.
+
+Nové
+- Web: stránka **Statistiky** (`/statistiky/`) – povolání, věk dožití a při sňatku, měsíce svateb, místa narození,
+  jména, víra, zápisy podle archivu a období; počítá se jen z faktů přímých předků (PR #19, Bára Soukupová).
+- Web: stránka **Domy** – mapa domů předků podle `data/domy/domy.geojson`; bez něj se v menu neukáže (PR #19).
+- Volitelné původní tvary jmen: pole `zap` v `osoby.py` („V zápisech zapsána jako …“), `"puvodni_jmena": true`
+  ve `web.json` (PR #19).
+- Web: stránka **Kalendář** (`/kalendar/`) – kdo z předků se v který den narodil, byl pokřtěn, oženil se nebo zemřel,
+  bez žijících; další sňatek „× 2)“ se nespojí s partnerem z prvního sňatku (z PR #238, bez stránky Jména).
+
 ## 0.12.3-d – 11. 12. 2026
 Úprava forku ochaloup nad 0.12.3 – postupy a opravy z projektu.
 
