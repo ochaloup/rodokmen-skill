@@ -55,6 +55,8 @@ Náhled spouštěj na pozadí a uživateli pošli odkaz. Vzhled si ověř sám (
   `kontrola.py` je pak nehlásí mezi předky bez obce na mapě. Obec nikdy nedomýšlej, jen aby hláška zmizela.
 
 ## Stránky Statistiky a Domy
+- `zapisy_bez_osoby_schvaleno`: klíče zápisů, které záměrně necituje žádná osoba (místní událost, jmenovec pro srovnání) –
+  `kontrola.py` je pak nehlásí jako „necituje ho žádná osoba“.
 - **Statistiky** (`/statistiky/`, `tools/statistiky.py`): povolání, věk dožití a při sňatku, měsíce svateb, generační
   odstup, místa narození, křestní jména, víra, zápisy podle druhu a archivu. Počítá se jen z faktů přímých předků –
   čím jednotnější zápis faktů (`* 12. 3. 1873 Obec čp. 5`, `× …`, `† …`, řemeslo samostatně), tím lepší čísla.

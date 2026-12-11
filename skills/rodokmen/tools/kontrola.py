@@ -136,7 +136,8 @@ def main():
             warn.append(f"prepisy.json „{k}“: chybí překlad („cs“)")
 
     cited = ({r for p in P.values() for r in p.get("r", [])} | {r for s in SIDE for r in s.get("r", [])}
-             | {r for h in ns.get("HYPOTEZY", []) if isinstance(h, dict) for r in h.get("zaznamy", [])})
+             | {r for h in ns.get("HYPOTEZY", []) if isinstance(h, dict) for r in h.get("zaznamy", [])}
+             | set(jload("web.json", {}).get("zapisy_bez_osoby_schvaleno") or []))   # záměrně bez osoby (místní událost)
     for z in zaz:
         k = z.get("klic", "?")
         for f in ("klic", "druh", "datum", "nazev", "shrnuti"):
@@ -155,7 +156,7 @@ def main():
         if k not in prep:
             warn.append(f"zápis {k}: chybí přepis a překlad v data/prepisy.json")
         if k not in cited:
-            warn.append(f"zápis {k}: necituje ho žádná osoba (doplnit do 'r' u osoby nebo bočního příbuzného)")
+            warn.append(f"zápis {k}: necituje ho žádná osoba (doplnit do 'r' u osoby nebo bočního příbuzného; záměr → web.json „zapisy_bez_osoby_schvaleno“)")
 
     znamy = [k for k in range(8, 16) if P.get(k, {}).get("st") in ("doc", "prob")]
     chybi = [f"{k} ({P[k].get('n', '?')})" for k in znamy if k not in LINES]

@@ -6,6 +6,13 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-g – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- `kontrola.py`: zápisy, které záměrně necituje žádná osoba (místní událost, jmenovec), jde vypsat ve `web.json`
+  → `"zapisy_bez_osoby_schvaleno"`; kontrola je pak nehlásí.
+
 ## 0.12.3-f – 11. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 
