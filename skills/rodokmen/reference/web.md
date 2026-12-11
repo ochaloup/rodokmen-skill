@@ -47,6 +47,8 @@ Náhled spouštěj na pozadí a uživateli pošli odkaz. Vzhled si ověř sám (
 - Šablona `web.json` je prázdná – název nastav hned, jak znáš příjmení výchozí osoby (`kontrola.py` hlásí zbytky ukázky).
 - `puvodni_jmena`: `true` = jména osob na webu a ve vějíři v původních tvarech ze zápisů (pole `zap` v `osoby.py`,
   „Catharina Nowakin / Kateřina Nováková“). Výchozí je dnešní spisovná podoba; původní tvar je pak jen řádkem na stránce osoby.
+- `vychozi_osoby`: rodokmen pro několik sourozenců, např. `{"jmena": ["Jana", "Petr", "Eva"], "kratce": "Jana a sourozenci"}` –
+  střed vějíře ukáže všechna jména na dva řádky, Statistiky u nulté generace `kratce`. Bez něj jen výchozí osoba.
 - `citlive_schvaleno`: seznam úryvků textu, které uživatel na webu schválil (např. `["oběsil se ve stodole"]`) –
   `kontrola.py` je pak nehlásí jako `CITLIVÉ`. Úryvek musí obsahovat hlášené slovo; když se text změní, hlásí se znovu.
 - `mapa_bez_obce_schvaleno`: čísla osob (např. `[37, 112]`), u kterých je obec v zápisu nečitelná nebo nejistá –

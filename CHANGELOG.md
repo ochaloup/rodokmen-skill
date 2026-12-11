@@ -6,6 +6,13 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-f – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Web: rodokmen pro sourozence – `"vychozi_osoby"` ve `web.json` (jména a krátký tvar); střed vějíře ukáže všechna
+  jména na dva řádky, Statistiky u nulté generace krátký tvar („Jana a sourozenci“).
+
 ## 0.12.3-e – 11. 12. 2026
 Úprava forku ochaloup nad 0.12.3 – nové stránky webu z pull requestů původního skillu.
 

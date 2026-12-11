@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import st from '../data/statistiky.json';
-import { root, href } from '../lib/data.js';
+import { root, href, config } from '../lib/data.js';
 
 const p = st.prehled;
 const cz = (n) => (n == null ? '–' : String(n).replace('.', ','));
@@ -32,7 +32,7 @@ const youngestBride = wedF.list[0], oldestGroom = wedM.list[wedM.list.length - 1
   <div class="bars">
     {st.generace.map((g) => (
       <div class="bar-row">
-        <span class="lbl">{g.gen === 0 ? (root.modern || root.name).split(' ')[0] : g.gen === 1 ? 'rodiče' : g.gen === 2 ? 'prarodiče' : `${g.gen}. generace`}</span>
+        <span class="lbl">{g.gen === 0 ? (config.vychozi_osoby?.kratce ?? (root.modern || root.name).split(' ')[0]) : g.gen === 1 ? 'rodiče' : g.gen === 2 ? 'prarodiče' : `${g.gen}. generace`}</span>
         <span class="bar"><span class="fill" style={`width:${pct(g.pocet, g.max)}%`}></span></span>
         <span class="val">{g.pocet} z {g.max}</span>
       </div>

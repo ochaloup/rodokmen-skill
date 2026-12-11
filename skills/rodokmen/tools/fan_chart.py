@@ -143,6 +143,15 @@ for k in slots:
     unknown = st == "unk"
     style = 'font-style="italic" fill="#8A8278"' if unknown else ('font-style="italic" fill="#2B2620"' if st in ("prob", "mh") else 'fill="#1F1A15"')
     if g == 0:
+        jm = (WEBCFG.get("vychozi_osoby") or {}).get("jmena") or []
+        if len(jm) > 1:
+            h = (len(jm) + 1) // 2
+            rows = [", ".join(jm[:h]) + ("," if len(jm) - h > 1 else " a"),
+                    ", ".join(jm[h:-1]) + (" a " if len(jm) - h > 1 else "") + jm[-1]]
+            fs = min(44, 400 / (0.56 * max(len(r) for r in rows)))
+            for j, r in enumerate(rows):
+                texts.append(f'<text x="{CX}" y="{CY - 8 + j * fs * 1.2:.0f}" text-anchor="middle" font-size="{fs:.0f}" font-weight="700" fill="#FFF8EE">{html.escape(r)}</text>')
+            continue
         texts.append(f'<text x="{CX}" y="{CY - 8}" text-anchor="middle" font-size="44" font-weight="700" fill="#FFF8EE">{html.escape(name)}</text>')
         texts.append(f'<text x="{CX}" y="{CY + 46}" text-anchor="middle" font-size="34" fill="#F1E3CF">{html.escape(yrs)}</text>')
         continue
