@@ -193,7 +193,7 @@ nemanželský původ, příčina smrti) u nedávno zemřelých nezveřejňuj –
 | 1770/71 | konskripce a číslování domů (Čechy, Morava) | čp. se stává klíčem k propojení; pozor na pozdější přečíslování |
 | 1781 | toleranční patent | vznikají evangelické sbory, nekatolíky ale dál zapisuje i katolický farář |
 | 1784 | josefínský patent: oddělené knihy N/O/Z s předepsanými sloupci | jednotné sloupce; dál viz `matriky.md` (Druhy knih) |
-| 1785–89 | josefský katastr | majitelé pozemků po obcích (ne po domech) – Národní archiv (Čechy), MZA (Morava), jen badatelna |
+| 1785–89 | josefský katastr | majitelé pozemků po obcích – Národní archiv (Čechy), MZA (Morava); kniha pozemnostních archů je po domech, opisy i v archivech obcí (`portaly.md` → Starší prameny) |
 | 1820 | kmenové listy vojáků (Grundbuchblätter) | osobní list s civilním povoláním, sňatkem a dětmi |
 | 1850 | konec panství, vznik okresních hejtmanství a soudních okresů | pozemkové a sirotčí záznamy přecházejí z fondů velkostatků do soudních fondů |
 | 1871 | nové pozemkové knihy u soudů | do 1950/64 u katastrálních úřadů, jen badatelna |

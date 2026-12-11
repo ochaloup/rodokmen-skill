@@ -128,3 +128,6 @@ omezení obrázkového serveru SOA Litoměřice); zbytek jsou náměty pro dalš
 - (27. 11. 2026) cs.wikipedia API vrátila 429 už po ~10 dotazech s pauzou 3 s (zároveň opakované spuštění skriptu) → brzda zastavila wikipedii na 30 min. Pro API wikipedie dávat pauzu aspoň 10 s a víceznačná hesla (Vír) zadávat s upřesněním „(okres …)“, jinak API vrátí jiný článek.
 
 - **kontrola.py – čp. z tištěné literatury (27. 11. 2026):** fakta s citací místopisné knihy (např. „(autor, název knihy, s. 85)“) kontrola hlásila jako čp. bez zdroje. Doplněno obecné „kniha|literatur“ do výjimek kontrola.py.
+
+## Odloženo (rozhodnutí správce forku, 11. 12. 2026)
+- `tools/plan_archiv.py` (přesun hotových položek PLAN.md do archivu) do skillu zatím nepřebíráme; možná později.

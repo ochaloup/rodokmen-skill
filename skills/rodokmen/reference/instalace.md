@@ -43,6 +43,10 @@ Litoměřice). Když předci žili tam a nemáš nástroje `mcp__…playwright�
 (`/chrome`); postupy v `portaly.md` jsou vyzkoušené hlavně s Playwrightem (snímek obrazovky do souboru), **ZA Opava
 jde jen v Claude in Chrome** (Playwright tamní ochrana proti robotům od 11/2026 nepustí).
 Bez prohlížeče ať uživatel posílá snímky obrazovky.
+**Claude in Chrome hlásí „Script injection timed out“ nebo „document_idle“ u snímku obrazovky, `find` i `get_page_text`**
+na všech stránkách: okno Chromu není vidět (zamčená obrazovka, minimalizované okno). Test: nová karta s example.com
+a snímek obrazovky – odliší problém okna od problému archivu. Když to selhává jen na jednom archivu při viditelném
+okně, zkus `javascript_tool` (čtení z DOM), nebo ať uživatel rozšíření restartuje.
 
 ## Práce v cloudu (Claude Code na webu, vlákna Projektů)
 Vyzkoušeno 11/2026 na projektu s repozitářem na GitHubu. Cloud je Linux s čerstvým klonem repozitáře:

@@ -75,8 +75,8 @@ ZAKAZ["archives.cz"] = (            # ZA Opava: robots.txt „Disallow: /“, od
 for _h in ("digi.ahmp.cz", "digi-images.ahmp.cz"):   # AHMP – nový Archivní katalog: robots.txt „Disallow: /“, ochrana proti robotům
     ZAKAZ[_h] = (
         re.compile(r"(?!)"),
-        "Nový Archivní katalog AHMP (digi.ahmp.cz) nástroje nepouští (robots.txt, ochrana proti robotům, zákaz "
-        "automatizace na úvodní stránce). Čti v Claude in Chrome: snímek obrazovky přiblíženého zápisu, celý snímek "
+        "Archivní katalog AHMP (digi.ahmp.cz) skripty nepouští (robots.txt, ochrana proti rychlému stahování). "
+        "Čti v Claude in Chrome tempem člověka: snímek obrazovky přiblíženého zápisu, celý snímek "
         "z mezipaměti prohlížeče (cache.py z-chromu) – reference/portaly.md, AHMP. Neobcházej to (jiný User-Agent, "
         "nástroj, hlavičky).")
 VOLNE = ("localhost", "127.0.0.1", "::1", "0.0.0.0", "netlify.app", "netlify.com", "workers.dev", "cloudflare.com", "github.com",

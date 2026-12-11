@@ -287,6 +287,35 @@ def draw_boxes(src, dst, boxes, small):
     return True
 
 
+def stable_slugs(P, SAME):
+    """Adresy osob {číslo: slug}; jednou přidělenou adresu drží data/adresy.json, ať staré odkazy nevedou jinam."""
+    path = os.path.join(DATA, "adresy.json")
+    stored = {int(k): v for k, v in jload("adresy.json", {}).items()}
+    people = [k for k in sorted(P) if not placeholder(P[k]) and k not in SAME]
+    slugs, used = {}, set(stored.values())
+    for k in people:
+        if k in stored:
+            slugs[k] = stored[k]
+            base = slugify(P[k]["n"])
+            if base and not stored[k].startswith(base):
+                print(f"Pozn.: osoba {k} ({P[k]['n']}) má dál adresu /osoba/{stored[k]}/ – novou dostane po smazání "
+                      f"řádku \"{k}\" v data/adresy.json (staré odkazy pak oprav)")
+    for k in people:
+        if k in slugs:
+            continue
+        p = P[k]
+        yv = (p.get("y") or "").strip()
+        ys = [] if yv.startswith(("?", "†")) else re.findall(r"\d{4}", yv)   # rok úmrtí do adresy nedávat
+        s = slugify(p["n"] + (" " + ys[0] if ys else ""))
+        if s in used or not s:
+            s = f"{s}-{k}"
+        used.add(s)
+        slugs[k] = stored[k] = s
+    if stored != {int(k): v for k, v in jload("adresy.json", {}).items()}:
+        write(path, json.dumps({str(k): v for k, v in sorted(stored.items())}, ensure_ascii=False, indent=1) + "\n")
+    return slugs
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -387,18 +416,7 @@ def main():
     recs = {r["key"]: r for r in record_rows()}
     stories = person_stories()
 
-    slugs, used = {}, set()
-    for k in sorted(P):
-        p = P[k]
-        if placeholder(p) or k in SAME:
-            continue
-        yv = (p.get("y") or "").strip()
-        ys = [] if yv.startswith(("?", "†")) else re.findall(r"\d{4}", yv)   # rok úmrtí do adresy nedávat
-        s = slugify(p["n"] + (" " + ys[0] if ys else ""))
-        if s in used or not s:
-            s = f"{s}-{k}"
-        used.add(s)
-        slugs[k] = s
+    slugs = stable_slugs(P, SAME)
     for a, c in list(SAME.items()):
         if c not in slugs:   # hlavní osoba je zástupná (bez jména) nebo chybí – alias nemá kam ukazovat
             print(f"POZOR: SAME {a} -> {c} – osoba {c} je zástupná nebo chybí, alias vynechávám (oprav data/osoby.py)")

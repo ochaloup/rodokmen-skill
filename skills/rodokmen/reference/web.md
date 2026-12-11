@@ -172,7 +172,8 @@ zkus v `launch.json` `"runtimeExecutable": "node"` a `"runtimeArgs": ["web/node_
   `/mista/` je odkazovaný z úvodu a mapy, obce rodu jsou na stránce rodu, obce osoby na stránce osoby.
 - **Obrázky a mapy v dobrém rozlišení:** cílem je kolem **4000 × 4000 bodů na celý obrázek** – to stačí; kde to nejde,
   vezmi nejvyšší dostupné. Větší je zbytečně těžké pro soubor i web (z většího slepení zmenši). Fotky a skeny stahuj
-  jako soubor, ne náhled (z Commons soubor). Kde jde jen snímek obrazovky (např. archivní mapy ČÚZK), nesnímej zdálky:
+  jako soubor, ne náhled (z Commons soubor). **Zdroj u obrázku i faktu dej jako odkaz** přímo na stránku zdroje
+  (soubor na Commons, snímek v archivu, článek), ne jen název – čtenář ho ověří jedním klikem. Kde jde jen snímek obrazovky (např. archivní mapy ČÚZK), nesnímej zdálky:
   přibliž tak, aby byla čísla domů čitelná, nasnímej překrývající se díly (okno např. 3000×2000, posun o známý počet
   bodů, ovládací prvky skryj, překryv aspoň ~400 bodů) a slep je `python3 -I tools/slep_mapu.py dily.json mapa.png` – díly
   zarovná podle obsahu (tažení myší v prohlížeči map posun nedodrží přesně); švy zkontroluj. Na stránce ji dej do

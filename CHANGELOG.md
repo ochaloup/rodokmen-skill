@@ -6,6 +6,26 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-d – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3 – postupy a opravy z projektu.
+
+Nové
+- Skill `rodokmen-badatelna`: živá podpora v knihovně nebo archivu – hlídá složku s fotkami z mobilu, každou
+  fotku hned zařadí, přečte a poradí, co fotit dál (volitelně přenos z Androidu kabelem, `adb-sync.sh`).
+- Stálé adresy osob na webu: `data/adresy.json` drží jednou přidělenou adresu, takže ji nezmění jmenovec ani
+  doplněný rok a staré odkazy v příbězích nevedou na jinou osobu.
+- `cache.py`: `RODOKMEN_SNIMKY_GB=0` = mezipaměť se nikdy nemaže; `stav` to vypíše.
+- Návody: ohleduplné čtení archivů (ochrana proti robotům míří na hromadné stahování, čtení pro rodokmen tempem
+  člověka je v pořádku) a stažení celé knihy, kde ho archiv nabízí; AHMP jen v novém katalogu (postup jako
+  ZA Opava); ZA Opava – výběr snímku přes `form_input`, skryté pole Signatura, FamilySearch 1475346; SOA
+  Litoměřice – `page=` v adrese detailu, po 429 nejdřív zmenšený snímek; Porta fontium – kroniky přes
+  `data-iip-path`, neúplné rejstříky; josefský katastr po domech v archivech obcí; dům ze skici přes adresní
+  body RÚIAN; počeštěná jména; „Script injection timed out“ v Claude in Chrome; NDK přímé odkazy; zdroje jako
+  odkazy; doslovné přepisy knih jen lokálně; úpravy `osoby.py` skriptem.
+
+Opravy
+- `mista.py` odmítne neznámý přepínač (dřív se např. `--dotaz` uložil jako výraz).
+
 ## 0.12.3-c – 11. 12. 2026
 Úprava forku ochaloup nad 0.12.3 – úpravy vyzkoušené v delším projektu.
 

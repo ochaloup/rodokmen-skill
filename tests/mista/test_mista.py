@@ -53,6 +53,12 @@ def spust_mista(cache, argv, odpovedi):
     return vystup.getvalue(), json.load(open(out, encoding="utf-8")), dotazy
 
 
+try:
+    spust_mista({}, ["pridej", "Andělka", "--dotaz", "Andělka, Frýdlant"], {})
+    ok("main: neznámý přepínač --dotaz odmítne", False, "neskončil chybou")
+except SystemExit as e:
+    ok("main: neznámý přepínač --dotaz odmítne", "--dotaz" in str(e.code), e.code)
+
 # vyber(): první sídlo, jinak první výsledek s příznakem
 ok("vyber: bar přeskočí, vezme ves", mista.vyber([BAR, VES]) == (VES, True), mista.vyber([BAR, VES]))
 ok("vyber: boundary je obec", mista.vyber([OBEC]) == (OBEC, True))

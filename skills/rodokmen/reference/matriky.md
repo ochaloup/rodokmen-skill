@@ -241,7 +241,12 @@ a obec“ bez vysvětlení nestačí.
 - Sňatek pár měsíců před porodem nebo po něm – není chyba, jen „svatba na poslední chvíli“; zajímavost pro web.
 - Nemanželské dítě nese příjmení matky; otec chybí nebo je dopsán později (legitimace na okraji).
 - Stejný předek dvakrát v rodokmenu (vzdálení příbuzní se vzali) – v datech `SAME`.
-- Index nenašel ≠ zápis neexistuje. Zapiš, co přesně jsi prošel.
+- Index nenašel ≠ zápis neexistuje. Zapiš, co přesně jsi prošel. A naopak: kandidáta z rejstříku vždy otevři
+  v zápisu – rejstřík plete podobná příjmení, rok i folio; úmrtí bývá i za předpokládaným koncem hledaného úseku.
+- **Počeštěná a přeložená jména (hlavně po 1918):** ve sčítání nebo v pozdějších dokladech může mít člověk jiné
+  křestní jméno než v matrice – překlad nebo počeštění (Florián → Květoslav, Gottlieb / Theophil → Bohumil,
+  Adalbert → Vojtěch, Wenzel → Václav) nebo zdrobnělinu. Neznámého člena domácnosti nejdřív porovnej
+  podle data narození se známými osobami, než z něj uděláš nového sourozence.
 - Oddací zápis uvádí „narozen dle mat. IV f. 149“ – podle folia najdeš křest jedním stažením (folio ≈ snímek − posun knihy).
 - Čtení pomocníků (subagentů) i jiných nástrojů na čtení písma vždy ověř sám na snímku (princip čtyř očí, SKILL.md → Pomocníci).
 

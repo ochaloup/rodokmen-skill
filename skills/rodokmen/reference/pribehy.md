@@ -93,3 +93,8 @@ U velkých událostí (svatba, úmrtí, převzetí gruntu) stačí věk v závor
 Volitelný `data/rodina_a_archiv.md`: co říkají rodinné doklady a co matriky, kde se liší a co rodina nevěděla.
 Když existuje, stránka Zajímavosti se jmenuje „Zajímavosti a archiv“ a tento text je nahoře.
 
+## Knihy a literatura
+Doslovný přepis knihy (kronika obce, monografie, edice) z knihovny nebo Krameria nech jen v `pracovni/` pro vlastní
+čtení, i když ho knihovna dovolí. Na web patří jen výpisky vlastními slovy a krátké citace s odkazem na zdroj
+(autor, název, strana, odkaz do knihovny).
+

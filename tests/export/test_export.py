@@ -119,5 +119,31 @@ else:
     obec = next(p for p in site["places"] if p["name"] == "Holice")
     ma("pole „stranka“ určí stránku obce", obec["page"] == "holice-v-dejinach", obec["page"])
 
+# stálé adresy osob (data/adresy.json)
+tmp = tempfile.mkdtemp(prefix="adresy_test_")
+puvodni_data = export_web.DATA
+try:
+    export_web.DATA = tmp
+    A = {4: o("Anna Malá"), 6: o("Jan Novák", y="1801")}
+    s1 = export_web.stable_slugs(A, {})
+    ulozeno = json.load(open(os.path.join(tmp, "adresy.json"), encoding="utf-8"))
+    ma("první běh: adresy jako dřív a uložené", s1 == {4: "anna-mala", 6: "jan-novak-1801"}
+       and ulozeno == {"4": "anna-mala", "6": "jan-novak-1801"}, (s1, ulozeno))
+    A[2] = o("Anna Malá")
+    A[6] = o("Jan Novák", y="1801–1860")
+    A[3] = o("Jan Novák", y="1801")
+    s2 = export_web.stable_slugs(A, {})
+    ma("jmenovec s nižším číslem nepřebere adresu", s2[4] == "anna-mala" and s2[2] == "anna-mala-2", s2)
+    ma("stejné jméno i rok: nová osoba dostane -číslo", s2[6] == "jan-novak-1801" and s2[3] == "jan-novak-1801-3", s2)
+    del A[4]
+    A[5] = o("Anna Malá")
+    s3 = export_web.stable_slugs(A, {})
+    ma("adresa smazané osoby zůstane rezervovaná", s3[5] == "anna-mala-5" and 4 not in s3, s3)
+    s4 = export_web.stable_slugs(A, {5: 2})
+    ma("alias SAME nedostane vlastní adresu", 5 not in s4 and s4[2] == "anna-mala-2", s4)
+finally:
+    export_web.DATA = puvodni_data
+    shutil.rmtree(tmp, ignore_errors=True)
+
 print(f"\n{sum(VYSLEDKY)} z {len(VYSLEDKY)} v pořádku")
 sys.exit(0 if all(VYSLEDKY) else 1)

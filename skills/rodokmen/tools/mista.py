@@ -124,6 +124,10 @@ def main():
             sys.exit("--souradnice potřebuje zeměpisnou šířku a délku v desetinných stupních, např. --souradnice 49.6512,15.2031")
         souradnice = (round(float(m.group(1)), 4), round(float(m.group(2)), 4))
         sys.argv = argv = argv[:i] + argv[i + 2:]
+    nezname = [a for a in argv[1:] if a.startswith("--")]
+    if nezname:
+        sys.exit(f"Neznámý přepínač {nezname[0]} – výraz a dotaz se zadávají bez přepínače: "
+                 'mista.py pridej "Název" ["výraz"] ["dotaz"] (viz --help)')
     if souradnice and argv[1:2] != ["pridej"]:
         sys.exit('--souradnice jen s „pridej“: mista.py pridej "Název" --souradnice 49.6512,15.2031')
     if len(sys.argv) > 2 and sys.argv[1] == "pridej":

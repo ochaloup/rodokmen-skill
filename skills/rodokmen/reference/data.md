@@ -61,6 +61,9 @@ P = {
   Jde na web – nepiš sem citlivé věci (příčiny úmrtí, rodinné spory) bez souhlasu.
 - `HYPOTEZY` – `dict(rod=8, nadpis="…", text="…", polozky=[("jméno", "text")], zaznamy=[klíče])` → stránka rodu.
 - `SAME = {350: 140}` – předek, který je v rodokmenu dvakrát (alias → hlavní číslo; alias v `P` může mít `f=["TÁŽ OSOBA jako 140"]`).
+- **Úprava skriptem:** `str.replace` na celém `osoby.py` zasáhne i jinou osobu se stejným textem (jmenovec, stejný fakt)
+  a potichu nic nezmění, když hledaný text v souboru není. Nahrazuj jen uvnitř řádku osoby (začíná `    <číslo>: dict(`)
+  a každou změnu ověř (počet nahrazení = 1); `kontrola.py` takovou chybu nepozná.
 
 ## `zaznamy.json` – zápisy
 ```json
@@ -121,8 +124,10 @@ Viz `web.md`.
 - `archivni_dotazy.md`, `udaje_od_rodiny.md` – volný text.
 
 ## Odkazy na osoby (slug)
-Slug = jméno bez diakritiky + rok, např. `jan-novak-1890`; při kolizi přidá číslo osoby. Přesné slugy po `npm run data`
-v `web/src/data/site.json` (`people`). Při přejmenování osoby se slug změní – oprav odkazy v textech.
+Slug = jméno bez diakritiky + rok, např. `jan-novak-1890`; při kolizi přidá číslo osoby. Jednou přidělený slug drží
+`data/adresy.json` (číslo osoby → slug, vznikne při prvním `npm run data`), takže ho nezmění jmenovec ani doplněný rok
+a adresa smazané osoby se nikomu jinému nepřidělí. Po přejmenování osoby zůstává starý slug (export na to upozorní);
+nový dostane po smazání jejího řádku v `adresy.json` – pak oprav odkazy v textech.
 
 ## Import rodinného stromu (Fáze 1)
 - **GEDCOM** (`.ged`, export z MyHeritage/Geni/FamilySearch): `python3 -I tools/ged_import.py dokumenty/strom.ged "Jméno Příjmení"`
