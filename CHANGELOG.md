@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-b – 11. 12. 2026
+Úprava forku ochaloup nad **0.12.3** (fork převeden na novou oficiální verzi; obsahuje vše z 0.12.3 i z 0.12.1-d).
+
 ## 0.12.3 – 9. 12. 2026
 
 **Nové**
