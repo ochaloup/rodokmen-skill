@@ -185,13 +185,15 @@ def main():
             vzory += [re.compile(e.get("re") or re.escape(n))] if "lat" in e else []
         except re.error:   # špatný výraz hlásí kontrola míst níž
             pass
+    bez_obce_ok = set(jload("web.json", {}).get("mapa_bez_obce_schvaleno") or [])   # obec v zápisu nejistá
     bez_mista = [k for k, p in sorted(P.items()) if isinstance(k, int) and p.get("st") == "doc" and p.get("f")
-                 and not any(rx.search(" ".join(p["f"])) for rx in vzory)]
+                 and k not in bez_obce_ok and not any(rx.search(" ".join(p["f"])) for rx in vzory)]
     if bez_mista:   # mapa na webu ukáže jen obce z data/mista.json
         ukazka = ", ".join(f"{k} {P[k].get('n', '?')}" + (f" [{', '.join(s)}]" if (s := slova_obce(P[k]["f"])) else "")
                            for k in bez_mista[:3])
         warn.append(f"mapa: {len(bez_mista)} doložených předků nemá v údajích žádnou obec z data/mista.json (např. {ukazka})"
-                    " – přidej jejich obce: tools/mista.py pridej \"Obec\", pak tools/mista.py")
+                    " – přidej jejich obce: tools/mista.py pridej \"Obec\", pak tools/mista.py; když obec v zápisu"
+                    " nejde přečíst, dej číslo osoby do web.json „mapa_bez_obce_schvaleno“")
 
     def kmeny(s):   # první 4 písmena slov bez diakritiky; text v závorce se nepočítá
         s = "".join(c for c in unicodedata.normalize("NFD", re.sub(r"\(.*?\)", "", s).lower())
@@ -244,7 +246,8 @@ def main():
             continue
         kandidati = {k ^ 1} | {a ^ 1 for a, c in SAME.items() if c == k and isinstance(a, int)}
         partneri = {sp for sp in {SAME.get(sp, sp) for sp in kandidati} if sp in P and not neznamy(P[sp])}
-        if partneri and not any(kmeny(P[sp].get("n", "")) & s for sp in partneri for s in satky):
+        nesezdani = [kmeny(f) for f in p.get("f", []) if isinstance(f, str) and "nesezdán" in f]
+        if partneri and not any(kmeny(P[sp].get("n", "")) & s for sp in partneri for s in satky + nesezdani):
             sp = min(partneri)
             warn.append(f"osoba {k} ({p.get('n')}): žádný sňatek (×) nejmenuje partnera {sp} ({P[sp].get('n')})"
                         " – patří sňatek k této osobě, je číslo správně?")
@@ -338,8 +341,8 @@ def main():
         dolozena = set().union(*(cisla_zaz.get(r, set()) | cisla_domu(str(prep.get(r, {}).get("orig", "")))
                                  | cisla_domu(str(prep.get(r, {}).get("cs", ""))) for r in zapisy))
         fakta = [f for f in p.get("f", []) if isinstance(f, str)   # „(podle stromu)“, „(z vyprávění)“ = zdroj označený
-                 and not re.search(r"\([^)]*\b(?:strom|vyprávění|rodin|pozemkov|kronik|PK \d|kniha|literatur)"
-                                   r"|\([NOZ] [^)]*\b(?:pag|str|sn)\.", f, re.I)]
+                 and not re.search(r"\([^)]*\b(?:strom|vyprávění|rodin|pozemkov|kronik|PK \d|kniha|knize|literatur)"
+                                   r"|\([NOZ] [^)]*\b(?:pag|str|sn)\.|\([^)]*,\s*s\.\s*\d", f, re.I)]
         for c in sorted(set(re.findall(r"čp\.\s*(\d+)", " ".join(fakta))) - dolozena, key=int):
             warn.append(f"osoba {k} ({p.get('n')}): čp. {c} není v žádném citovaném zápisu – ověřit, "
                         "nebo označit zdroj (strom, vyprávění)")

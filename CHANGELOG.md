@@ -6,6 +6,25 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-c – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3 – úpravy vyzkoušené v delším projektu.
+
+Nové
+- Zajímavosti: export sám doplní odkaz na osobu při první zmínce v oddílu (celé jméno v 1.–5. pádě) a na obec,
+  která má vlastní stránku. Jmenovce propojí jen s rokem v závorce za jménem, žijící osoby ne.
+- Stránka místa odkazuje na stránku obce (`data/stranky/`); jiný název stránky zadá pole `stranka` v `mista.json`.
+- Nesezdaní rodiče: fakt „nesezdán, Jméno Partnera“ (bez „×“). Rodina na webu ho ukáže místo cizího sňatku
+  a kontrola partnera ho uzná.
+- `web.json` → `mapa_bez_obce_schvaleno`: předci s nečitelnou obcí, které kontrola mapy už nehlásí.
+- `aron_img.py`: `ARON_INSECURE=1` pro prošlý certifikát ARONu – jen s výslovným souhlasem uživatele, jen čtení.
+
+Opravy
+- Časová osa obce: kmotr, svědek nebo porodní bába z obce už neudělá z osoby obyvatele obce.
+- Rodina na webu: když žádný sňatek nejmenuje partnera, nevezme sňatek s pořadím na začátku („× 2) 1920 …“ =
+  další manželství s někým jiným).
+- `kontrola.py`: čp. s citací knihy („…, s. 85“, „v knize“) už nehlásí jako nedoložené.
+- Brzda: SOA Litoměřice 5 s mezi dotazy a 1,5 s mezi dlaždicemi (dřív 0,1 s, server vracel 429).
+
 ## 0.12.3-b – 11. 12. 2026
 Úprava forku ochaloup nad **0.12.3** (fork převeden na novou oficiální verzi; obsahuje vše z 0.12.3 i z 0.12.1-d).
 

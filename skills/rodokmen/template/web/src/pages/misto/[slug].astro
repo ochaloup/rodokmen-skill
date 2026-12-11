@@ -34,6 +34,7 @@ const events = pl.timeline
   .flatMap((t) => t.events.map((e) => ({ ...e, p: people[t.slug] })))
   .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999));
 const lineList = pl.lines.map((l) => lineOf(l.k));
+const stranky = Object.fromEntries(Object.keys(import.meta.glob('../../generated/stranky/*.md')).map((p) => [p.split('/').pop().replace(/\.md$/, ''), true]));
 const SIGN = { '*': 'narození', '×': 'sňatek', '†': 'úmrtí', '·': 'zmínka' };
 ---
 <Base title={pl.name} wider>
@@ -46,6 +47,7 @@ const SIGN = { '*': 'narození', '×': 'sňatek', '†': 'úmrtí', '·': 'zmín
       <>{i > 0 && ', '}<span class="pdot" style={`background:${l.color}`}></span>{l.slug ? <a href={href.line(l.slug)}>{l.name}</a> : l.name}</>
     ))}
   </p>
+  {stranky[pl.page] && <p><strong><a href={`/stranka/${pl.page}/`}>{pl.name}: stránka o obci →</a></strong></p>}
   <p class="small"><a href={`https://www.openstreetmap.org/?mlat=${pl.lat}&mlon=${pl.lon}#map=13/${pl.lat}/${pl.lon}`}>Ukázat na mapě OpenStreetMap</a></p>
 
   {pl.hypothesis ? (

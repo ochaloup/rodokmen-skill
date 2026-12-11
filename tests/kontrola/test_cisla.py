@@ -19,7 +19,7 @@ def zapis(cesta, text):
         f.write(text)
 
 
-def kontrola(P, SAME=None, zaznamy=(), prepisy=None, ukazka=(), mista=None):
+def kontrola(P, SAME=None, zaznamy=(), prepisy=None, ukazka=(), mista=None, web=None):
     """Postaví projekt a vrátí výstup kontrola.py; zápisy s klíčem v `ukazka` jsou vymyšlené (jako v ukázce).
     Když kontrola neskončí kódem 0 (chyba v datech, pád), výstup začíná „NÁVRATOVÝ KÓD“ a případ neprojde."""
     tmp = tempfile.mkdtemp(prefix="kontrola_cisla_")
@@ -27,6 +27,8 @@ def kontrola(P, SAME=None, zaznamy=(), prepisy=None, ukazka=(), mista=None):
         zapis(os.path.join(tmp, "data", "osoby.py"), f"P = {P!r}\nSAME = {SAME or {}!r}\n")
         if mista:
             zapis(os.path.join(tmp, "data", "mista.json"), json.dumps(mista, ensure_ascii=False))
+        if web:
+            zapis(os.path.join(tmp, "data", "web.json"), json.dumps(web, ensure_ascii=False))
         zaz = [dict(klic=k, druh="křest", datum="1900", nazev=k, shrnuti=s, odkaz="https://example.org/snimek",
                     **({"ukazka": True} if k in ukazka else {})) for k, s in zaznamy]
         zapis(os.path.join(tmp, "data", "zaznamy.json"), json.dumps(zaz, ensure_ascii=False))
@@ -278,6 +280,33 @@ for fakt in ("† 1944 Ústí nad Orlicí", "* 1890 v Holicích", "† 1944 Holi
              "† 1944 Lhota na Moravě", "* 1908 Praha XVI – Smíchov čp. 618, pokřtěna",
              "* 15. 8. 1899 Neděliště č. 1"):
     ma(f"„{fakt}“ – bez upozornění", kontrola({1: osoba("Jan Novák", fakt)}), DOPLNEK, False)
+
+# Nesezdaní rodiče: fakt „nesezdán, jméno“ jmenuje partnera, i když osoba má sňatek s někým jiným
+P = {1: osoba("Petr Novák"), 2: osoba("Jan Novák", "× 1960 Holice, Marie Hrubá"), 3: osoba("Anna Malá")}
+ma("sňatek s jinou ženou bez „nesezdán“ – upozornění", kontrola(P),
+   "osoba 2 (Jan Novák): žádný sňatek (×) nejmenuje partnera 3", True)
+P[2] = osoba("Jan Novák", "nesezdán, Anna Malá", "× 1960 Holice, Marie Hrubá")
+ma("„nesezdán, Anna Malá“ – bez upozornění", kontrola(P), PARTNER, False)
+P[2] = osoba("Jan Novák", "nesezdán, Marie Králová", "× 1960 Holice, Marie Hrubá")
+ma("„nesezdán“ s jiným jménem – upozornění", kontrola(P), "osoba 2 (Jan Novák): žádný sňatek", True)
+
+# Citace knihy se stránkou („…, s. 85“) a „v knize“ jsou označený zdroj čísla domu
+P = {1: osoba("Jan Novák", "* 3. 5. 1900 Holice čp. 36 (J. Malý, Dějiny Holic, s. 85)",
+              "rolník, Holice čp. 41 (výpis v pamětní knize obce)", "chalupník, Holice čp. 52 (sn. 85)",
+              st="doc", r=["krest_jan_1900"])}
+out = kontrola(P, zaznamy=ZAZ, prepisy=PRE)
+ma("citace knihy „…, s. 85“ – bez upozornění", out, "čp. 36 " + CP, False)
+ma("„v pamětní knize“ – bez upozornění", out, "čp. 41 " + CP, False)
+ma("„(sn. 85)“ bez signatury zdroj neoznačuje – upozornění", out, "čp. 52 " + CP, True)
+
+# Předek bez obce na mapě: hlásí se, dokud ho uživatel neschválí v web.json
+BEZ_OBCE = "doložených předků nemá v údajích žádnou obec"
+P = {1: osoba("Jan Novák", "* 1900 Nikde", st="doc")}
+ma("doložený předek bez obce z mista.json – upozornění", kontrola(P, mista=MISTA), BEZ_OBCE, True)
+ma("schválený v „mapa_bez_obce_schvaleno“ – bez upozornění",
+   kontrola(P, mista=MISTA, web={"mapa_bez_obce_schvaleno": [1]}), BEZ_OBCE, False)
+ma("schválený jiný předek – upozornění zůstane",
+   kontrola(P, mista=MISTA, web={"mapa_bez_obce_schvaleno": [2]}), BEZ_OBCE, True)
 
 print(f"\n{sum(VYSLEDKY)} z {len(VYSLEDKY)} v pořádku")
 sys.exit(0 if all(VYSLEDKY) else 1)

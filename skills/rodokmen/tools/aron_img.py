@@ -40,10 +40,13 @@ def magick():
     return m
 
 
+CTX = ssl._create_unverified_context() if os.environ.get("ARON_INSECURE") == "1" else None   # jen se souhlasem uživatele
+
+
 def get(url, binary=False, tries=4):
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=90) as r:
+            with urllib.request.urlopen(url, timeout=90, context=CTX) as r:
                 data = r.read()
             return data if binary else data.decode("utf-8")
         except OSError:
@@ -180,7 +183,8 @@ def chyba_archivu(e):
     if isinstance(duvod, ssl.SSLError) or isinstance(e, ET.ParseError):
         sys.exit("ARON: obrázkový server má neplatný certifikát nebo místo snímku vrací jinou stránku – chyba na straně "
                  f"archivu ({type(duvod).__name__}). Zkus to později; info a link fungují dál, svazky jde plánovat. "
-                 "Kontrolu certifikátu nevypínej.")
+                 "Kontrolu certifikátu sám nevypínej; jen když uživatel výslovně souhlasí, spusť nástroj znovu "
+                 "s ARON_INSECURE=1 (jen čtení snímků).")
     if isinstance(e, urllib.error.HTTPError):
         sys.exit(f"ARON vrátil chybu HTTP {e.code} – chyba na straně archivu, zkus to později.")
     sys.exit(f"ARON neodpovídá ({duvod}) – zkus to později.")

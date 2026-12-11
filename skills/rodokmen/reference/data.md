@@ -32,7 +32,8 @@ P = {
   Názvy obcí ve faktech používá mapa (`mista.json` → `re`).
   Tvar: **`značka datum místo [čp. N], doplněk (poznámka)`** – doplněk vždy **za čárkou**: u sňatku partner
   (`× 1919 Ústí nad Orlicí, Josefa Pokorná`, bez místa `× 1919 Josefa Pokorná`, další údaj za další čárkou
-  `…, Josefa Pokorná, vdova`), u úmrtí příčina **vždy s „příčina:“** (`† 1850 Holice, příčina: cholera` – jen tak ji export GEDCOM dá do příčiny úmrtí, jiný doplněk jako věk je poznámka), u narození třeba `* 1890 Holice, nemanželský`.
+  `…, Josefa Pokorná, vdova`), u úmrtí příčina **vždy s „příčina:“** (`† 1850 Holice, příčina: cholera` – jen tak ji export GEDCOM dá do příčiny úmrtí, jiný doplněk jako věk je poznámka), u narození třeba `* 1890 Holice, nemanželský`. Nesezdaní rodiče: fakt bez „×“ se slovem „nesezdán“ a jménem
+  partnera (`nesezdán, Anna Nováková`) – fakt s „×“ by web i export GEDCOM vzaly jako sňatek.
   Poznámka ke zdroji do závorky. Bez čárky export GEDCOM u obce mimo `mista.json` nepozná, kde obec končí.
   Piš jednotně, ať z faktů jde strojově skládat životní osa, domy a povolání: **dům vždy „Obec čp. N“**
   („1930 rolník, majitel domu Holice čp. 57“; samotné „čp. N“ se vztáhne k poslední zmíněné obci), **rok nebo datum
@@ -89,6 +90,10 @@ Zapisuje `ramecek.py`. Rámeček má obepnout celý čtený zápis (ne jen jmén
 `{"Holice": {"re": "Holic", "dotaz": "Holice, Česko", "lat": 50.066, "lon": 15.986}}` – `re` je regulární výraz hledaný
 ve faktech osob (kmen slova, aby sedělo skloňování: „Holic“ najde Holice i v Holicích). Spravuje `mista.py`.
 Pozor na kolize (Hradec Králové × Nový Hradec Králové – použij `(?<!Nový )Hradec`; krátká jména jako `\bBuku?\b`).
+Do časové osy obce se počítají jen vlastní události osoby: zmínka v úseku faktu s kmotrem, svědkem nebo porodní
+bábou (od posledního „;“ nebo „(“) se nepočítá – původ kmotra piš proto do závorky nebo za středník.
+Stránka obce (`data/stranky/<adresa>.md`) se ukáže na stránce místa, když se adresa shoduje s názvem obce bez
+diakritiky; jinak ji zadej polem `"stranka": "<adresa>"`.
 Hypotéza: `"hypoteza": true, "rod": 8`. Když OpenStreetMap obec nenajde („Žár“, malé osady), zkus třetí parametr – dotaz: `mista.py pridej "Žár" "Žár" "Žár, Zdíkov, okres Prachatice"`
 nebo dotaz s větší obcí či okresem. U **víceznačných názvů** (Podolí, Dub, Lhota) vezme OpenStreetMap kteroukoli ves
 („Podolí, Česko“ = Podolí u Brna) – v posledním sloupci výpisu zkontroluj okres a dej dotaz se sousední obcí
