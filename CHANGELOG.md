@@ -6,6 +6,14 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-h – 13. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Skill `rodokmen-podcast`: příprava rodinného podcastu – projde data, udělá rešerši s více agenty, navrhne řadu dílů
+  a napíše podrobný sumář dílu, ze kterého scénář píše jiný model; kontrola scénáře a seznam částí, které je po změně
+  potřeba znovu namluvit.
+
 ## 0.12.3-g – 11. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 

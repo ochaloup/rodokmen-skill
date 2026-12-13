@@ -1,0 +1,99 @@
+"""Kontrola a stav dílu podcastu.
+
+python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
+python3 -I podcast.py namluveno <složka dílu> [část…]   zapamatuje texty, ke kterým je hotový zvuk
+python3 -I podcast.py stav      <složka dílu>   co je potřeba znovu namluvit
+"""
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+SLOV_ZA_MINUTU = 130
+VELKE = "A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ"
+MALE = "a-záčďéěíňóřšťúůýž"
+JMENO = re.compile(rf"\b[{VELKE}][{MALE}]+(?: [{VELKE}][{MALE}]+)+")
+ROK = re.compile(
+    r"\b(?:(?:čtrnáct|patnáct|šestnáct|sedmnáct|osmnáct|devatenáct) set|1[4-9]\d\d\b|20\d\d\b)", re.I)
+
+
+def casti(dil):
+    soubory = sorted((dil / "scenar").glob("*.txt"))
+    if not soubory:
+        sys.exit(f"V {dil / 'scenar'} nejsou žádné části (*.txt).")
+    return soubory
+
+
+def otisk(soubor):
+    return hashlib.sha256(" ".join(soubor.read_text(encoding="utf-8").split()).encode()).hexdigest()[:12]
+
+
+def kontrola(dil):
+    videna, celkem = set(), 0
+    print(f"{'část':<34}{'slov':>6}{'min':>6}{'roky':>6}{'nová jména':>12}")
+    for soubor in casti(dil):
+        text = soubor.read_text(encoding="utf-8")
+        slov = len(text.split())
+        nova = set(JMENO.findall(text)) - videna
+        videna |= nova
+        celkem += slov
+        print(f"{soubor.stem:<34}{slov:>6}{slov / SLOV_ZA_MINUTU:>6.1f}{len(ROK.findall(text)):>6}{len(nova):>12}")
+    print(f"celkem {celkem} slov, asi {celkem / SLOV_ZA_MINUTU:.0f} minut")
+
+
+def zapis(dil):
+    return dil / "zvuk" / "otisky.json"
+
+
+def nacti(dil):
+    return json.loads(zapis(dil).read_text(encoding="utf-8")) if zapis(dil).exists() else {}
+
+
+def namluveno(dil, vybrane):
+    soubory = {s.stem: s for s in casti(dil)}
+    nezname = set(vybrane) - set(soubory)
+    if nezname:
+        sys.exit(f"Neznámé části: {', '.join(sorted(nezname))}")
+    data = nacti(dil)
+    for nazev in vybrane or soubory:
+        if not (dil / "zvuk" / f"{nazev}.wav").exists():
+            print(f"{nazev}: chybí zvuk/{nazev}.wav, nezapsáno")
+            continue
+        data[nazev] = otisk(soubory[nazev])
+        print(f"{nazev}: zapsáno")
+    zapis(dil).parent.mkdir(exist_ok=True)
+    zapis(dil).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def stav(dil):
+    data = nacti(dil)
+    nazvy = set()
+    for soubor in casti(dil):
+        nazvy.add(soubor.stem)
+        if not (dil / "zvuk" / f"{soubor.stem}.wav").exists():
+            vysledek = "NAMLUVIT (zvuk chybí)"
+        elif soubor.stem not in data:
+            vysledek = "NEZNÁMÝ (spusť namluveno, pokud zvuk odpovídá textu)"
+        elif data[soubor.stem] != otisk(soubor):
+            vysledek = "NAMLUVIT ZNOVU (text se změnil)"
+        else:
+            vysledek = "v pořádku"
+        print(f"{soubor.stem}: {vysledek}")
+    for wav in sorted((dil / "zvuk").glob("*.wav")):
+        if wav.stem not in nazvy:
+            print(f"{wav.stem}: zvuk bez textu (část zrušená nebo přejmenovaná)")
+
+
+def main():
+    if len(sys.argv) < 3 or sys.argv[1] not in ("kontrola", "namluveno", "stav"):
+        sys.exit(__doc__)
+    dil = Path(sys.argv[2])
+    if sys.argv[1] == "namluveno":
+        namluveno(dil, sys.argv[3:])
+    else:
+        {"kontrola": kontrola, "stav": stav}[sys.argv[1]](dil)
+
+
+if __name__ == "__main__":
+    main()
