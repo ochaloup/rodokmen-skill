@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.1 – 13. 12. 2026
+- Vysvětlená událost má mít i roky obratů a říct, co její konec znamenal pro naši zemi. Bez toho autor scénáře musel místo důvodu napsat prázdnou větu.
+
 ## 0.3.0 – 13. 12. 2026
 Podle prvního skutečného posluchače: příběhy předků se líbily, kontext doby chyběl.
 - Každá velká událost se vysvětluje celá (co, proč, kdo, jak dopadla, co udělala s krajem a s člověkem). Vzor je v `sumar.md`, hlídá ho `podcast.py sumar`.

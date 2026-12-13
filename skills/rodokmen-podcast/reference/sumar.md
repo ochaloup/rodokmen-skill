@@ -70,7 +70,7 @@ všechny řádky, i když jsou to věci, které „každý zná“. Platí i pro
 - co to bylo: … (K, zdroj)
 - proč vznikla: … (K, zdroj)
 - kdo: strany a hlavní lidé, u každého kdo to byl a co chtěl (K, zdroj)
-- průběh a konec: jak to šlo za sebou, kdo vyhrál, co se změnilo (K, zdroj)
+- průběh a konec: jak to šlo za sebou a ve kterých letech, kdo vyhrál, co konec války nebo sporu znamenal pro naši zemi (K, zdroj)
 - v našem kraji: kudy vojsko táhlo, co tu nechalo, co bylo vidět a slyšet (O, zdroj)
 - pro obyčejného člověka: co musel dát, strpět nebo změnit (O, zdroj)
 ```
