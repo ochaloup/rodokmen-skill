@@ -1,5 +1,10 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.3 – 13. 12. 2026
+Při přepisování se ztrácely věci, které už dřív zazněly a líbily se.
+- Krok 5: soupis `co_bylo_drive.md`, každá věc ze starší verze má rozhodnutí. Bez něj `podcast.py sumar` neprojde.
+- Krok 7: kontrola souvislostí mezi místy, pány a stavbami; připomínky z poslechu v `poslech_N.md`, před odevzdáním se projdou všechny.
+
 ## 0.3.2 – 13. 12. 2026
 - Letopočty se nevynechávají: každá událost i zlom v životě hlavní postavy má rok. U každé změny, třeba nového pána, patří věta proč.
 

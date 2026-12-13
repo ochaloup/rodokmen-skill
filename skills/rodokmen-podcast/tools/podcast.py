@@ -65,6 +65,8 @@ def sumar(dil):
         chyby += [f"{nazev}, {jmeno}: chybí „{r.split('[')[0]}“" for jmeno, telo in udalosti for r in chybi(telo, UDALOST)]
         if not re.search(r"^#### (?!Událost:)", text, re.M):
             chyby.append(f"{nazev}: chybí událost rodiny (####)")
+    if not (dil / "co_bylo_drive.md").exists():
+        chyby.append("chybí co_bylo_drive.md: co zaznělo ve starší verzi a kam to přišlo (krok 5)")
     if chyby:
         sys.exit("CHYBA:\n" + "\n".join(chyby))
     print(f"{len(obdobi)} období, každé má Čechy, místo, život lidí, dopad na člověka, rodinu a vysvětlenou událost.")

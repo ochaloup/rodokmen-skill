@@ -146,6 +146,11 @@ se dělá, asi 4–6 minut. U dalších rodů ta část zůstává, ale kratší
 starší nenajdeme a co je u nich jiné. Každý pramen se jen ukotví jednou větou a na podrobnosti se odkáže.
 
 ## Krok 5 – Sumář
+**Nic nesmí zmizet potichu.** Existuje-li starší verze dílu (scénář, sumář, nahrávka, i z jiného členění řady), projdi ji větu po větě
+a do `podcast/<rod>/<díl>/co_bylo_drive.md` zapiš každou věc, která v ní zazněla: o rodině, o době i o kraji. Ke každé napiš „je“, „vráceno“,
+„jinam“ nebo „vynechat“ a důvod. Co se vynechává, řekni uživateli. Když starší verze není, napiš to do souboru jednou větou. Totéž udělej
+před každým dalším přepsáním: porovnej nový text s posledním, který uživatel slyšel.
+
 Jeden díl = jeden sumář. `python3 -I PODCAST_DIR/tools/podcast.py sumar podcast/<rod>/<díl>` ověří, že každé období má Čechy,
 místo, život lidí, ženy a děti, dopad na člověka a rodinu, a že první díl má oddíl „Jak jsme předky našli“; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec projdi `podcast/REJSTRIK.md` (není-li, založ ho z hotových dílů všech rodů)
 a vyplň oddíl 9: u každé věci, která v dílu zazní, buď „vyložit podrobně tady“, nebo „ukotvit větou a odkázat na díl …“.
@@ -188,7 +193,11 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    `podcast.py pomer podcast/<rod>/<díl>` spočítá podíly slov. Je to orientace, ne cíl:
    podle poměru se nic nepřidává ani neškrtá. Hledání se do něj nepočítá.
 6. **První poslech** novým agentem bez sumáře, viz `reference/mereni.md`. Pak `podcast.py mereni podcast/<rod>/<díl>`.
-7. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. **Po každé opravě porovnej změněné věty se sumářem
+7. **Souvislosti.** Vypiš místa, pány, stavby a předměty, které v dílu zazní, a u každého zkontroluj, jestli je řečeno, jak souvisí s ostatními
+   (kostel – farnost – majitel panství – co se v něm dá vidět dodnes). Souvislost, která je v pramenech a v textu chybí, doplň.
+8. **Připomínky uživatele** zapisuj při poslechu do `<díl>/poslech_N.md` jako tabulku: co řekl, co se s tím udělalo. Před odevzdáním nové verze
+   projdi všechny dosavadní `poslech_*.md`; žádná připomínka se nesmí vrátit podruhé.
+9. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. **Po každé opravě porovnej změněné věty se sumářem
    znovu.** Při žádosti o víc obrazu si autor rád přimyslí drobnost, a škrtáním výhrad vznikají falešné jistoty. Pak doplň `podcast/REJSTRIK.md`.
 
 ## Krok 8 – Zvuk
