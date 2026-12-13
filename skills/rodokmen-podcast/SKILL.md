@@ -1,6 +1,6 @@
 ---
 name: rodokmen-podcast
-description: Příprava rodinného podcastu z rodokmenu. Projde data projektu, udělá velkou rešerši (závěrečné práce, knihy, archivy, web, Gemini), navrhne řadu dílů, probere ji s uživatelem a napíše velmi podrobný sumář dílu, ze kterého jiný model napíše scénář. Na přání scénář sám zadá vhodnému modelu, zkontroluje ho a po změnách v rodokmenu díl aktualizuje. Spuštění „/rodokmen-podcast <rod>“. Spouštěcí fráze: „udělej podcast“, „podcast o rodu“, „sumář podcastu“, „aktualizuj podcast“.
+description: Příprava rodinného podcastu z rodokmenu. Projde data projektu, udělá velkou rešerši (závěrečné práce, knihy, archivy, web, Gemini), navrhne řadu dílů, probere ji s uživatelem a napíše velmi podrobný sumář dílu, ze kterého jiný model napíše scénář. Umí i rychlou ukázku: jeden krátký díl asi za hodinu. Na přání scénář sám zadá vhodnému modelu, zkontroluje ho a po změnách v rodokmenu díl aktualizuje. Spuštění „/rodokmen-podcast <rod>“. Spouštěcí fráze: „udělej podcast“, „podcast o rodu“, „sumář podcastu“, „ukázka podcastu“, „aktualizuj podcast“.
 ---
 
 # Podcast o rodu
@@ -14,6 +14,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 
 | Návod | Kdy | Co v něm je |
 |---|---|---|
+| `reference/ukazka.md` | uživatel chce rychlou ukázku | zkrácený postup na jeden díl asi za hodinu |
 | `reference/reserse.md` | kroky 0, 2 a 5 | kde a jak hledat, pomocníci, přenos nálezů do rodokmenu, otázky ke každé události, převody, kola s oponentem |
 | `reference/dejepis.md` | kroky 2, 4 a 5 | osa dějin, podle které se vymezí díly a jejich části; co posluchač zná ze školy |
 | `reference/sumar.md` | krok 5 | co je sumář, druhy tvrzení, osnova |
@@ -84,9 +85,14 @@ do `RADA.md`, a to rovnou na správné místo: zastaralé rozhodnutí přepiš, 
 
 ## Krok 0 – Příprava
 1. Existuje-li `RADA.md`, přečti ho a pokračuj tam, kde se skončilo.
-2. Udělej inventuru: předci, zdroje, které už máme, dosavadní podcasty.
-3. Projdi po generacích, co rodina měla, co získala a co ztratila.
-4. Polož generace na osu z `dejepis.md`: kdo prožil kterou velkou událost a kolik mu bylo. Tím vzniknou první hranice dílů
+2. **Nejdřív nech uživatele zvolit rozsah**, ještě před jakoukoli rešerší. Neřekl-li ho sám, dej mu tři možnosti:
+   - **Rychlá ukázka** (doporuč, kdo ještě žádný díl neslyšel): jeden krátký díl, asi hodina, hlavně z toho, co v rodokmenu už je.
+     Dál postupuj **jen podle `reference/ukazka.md`**.
+   - **Jeden díl pořádně:** celý postup, ale rešerše jen pro dobu toho dílu. Krok 4 se zúží na jeho podobu. Několik hodin.
+   - **Celá řada:** rešerše pro celý rod, návrh všech dílů. Práce na víc sezení, stahování a čtení závěrečných prací a knih.
+3. Udělej inventuru: předci, zdroje, které už máme, dosavadní podcasty.
+4. Projdi po generacích, co rodina měla, co získala a co ztratila.
+5. Polož generace na osu z `dejepis.md`: kdo prožil kterou velkou událost a kolik mu bylo. Tím vzniknou první hranice dílů
    a seznam otázek „jak tohle dolehlo na jejich ves“.
 
 ## Krok 1 – Doptání, kolo první
@@ -100,7 +106,7 @@ Pak najdi 2–3 ukázky a nech ho vybrat poslechem. Jen volné dílo nebo volná
 - Vlastní ulož jako `podcast/znelka.wav`. Popis, původ a rozhodnutí patří do `podcast/ZNELKA.md`, oba soubory platí pro všechny rody.
 
 ## Krok 2 – Rešerše
-Nejdůležitější a nejdelší krok, nezkracuj ho. Dějiny, místo a život té doby se zkoumají stejně důkladně jako rodina. Končí obrazy doby,
+Nejdůležitější a nejdelší krok, nezkracuj ho (výjimkou je rychlá ukázka). Dějiny, místo a život té doby se zkoumají stejně důkladně jako rodina. Končí obrazy doby,
 časovou osou a listy předků, které prošly oponentem, a nálezy doplněnými do rodokmenu.
 
 ## Krok 3 – Knihy k naskenování

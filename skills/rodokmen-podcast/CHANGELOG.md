@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.14 – 13. 12. 2026
+- Na začátku se volí rozsah: rychlá ukázka (jeden krátký díl asi za hodinu), jeden díl pořádně, nebo celá řada. Ukázka má vlastní návod
+  `reference/ukazka.md`. Odhad času zatím není vyzkoušený.
+
 ## 0.2.13 – 13. 12. 2026
 - Znělka: na styl a délku se ptáme autora, výchozí je jedna pro celý rodokmen; `slep.py --znelka` vezme vlastní soubor.
 - Návod na slepení dílu a nový nástroj `nahravky.py`: pozná stažené nahrávky podle začátku a konce a uloží je pod názvy částí.
