@@ -1,4 +1,4 @@
-"""Použití: python3 -I podcast/slep.py <vystup.mp3> <cast1.wav> <cast2.wav> ..."""
+"""Použití: python3 -I slep.py <vystup.mp3> <cast1.wav> <cast2.wav> ..."""
 import subprocess
 import sys
 

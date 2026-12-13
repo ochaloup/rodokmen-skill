@@ -4,17 +4,17 @@ Pomůcka pro výběr velkých událostí, na které se dá pověsit příběh ro
 ukázek učebnic a volných výukových textů. Další měřítko: Dějiny udatného českého národa (seznam dílů,
 https://cs.wikipedia.org/wiki/Seznam_d%C3%ADl%C5%AF_po%C5%99adu_D%C4%9Bjiny_udatn%C3%A9ho_%C4%8Desk%C3%A9ho_n%C3%A1roda).
 
-**Není to zdroj pro podcast.** Údaj, který se použije, dohledej a ocituj z odborného textu. Známost „C“ vždy vysvětli jednou větou.
+**Není to zdroj pro podcast.** Údaj, který se použije, dohledej v odborném textu.
 
-**Co si posluchač nese ze školy:** Bílá hora, třicetiletá válka, Komenský, Marie Terezie, Josef II., Napoleon, národní obrození, rok 1848, první světová válka, 28. říjen, Mnichov, Heydrich, únor 1948, srpen 1968, listopad 1989. Na tyhle body se dá věšet děj. Ostatní je třeba v příběhu jednou větou vysvětlit.
+**Co si posluchač nese ze školy:** Bílá hora, třicetiletá válka, Komenský, Marie Terezie, Josef II., Napoleon, národní obrození, rok 1848, první světová válka, 28. říjen, Mnichov, Heydrich, únor 1948, srpen 1968, listopad 1989. Na tyhle body se dá věšet děj. Ostatní v příběhu krátce vysvětli.
 
 ## Jak číst známost
 
 - **A** = zná skoro každý. Téma je v rámcovém programu nebo v ŠVP, ve většině učebnic a okruhů, často i v ČT edu.
 - **B** = slyšel o tom. Téma mají jen některé zdroje, nebo je to podrobnost většího tématu.
 - **C** = spíš ne. Téma má jen jeden či dva podrobnější zdroje.
-- Známost je můj odhad podle toho, v kolika zdrojích téma je. Neměří ji žádný průzkum. Výjimkou jsou údaje CVVM [P1–P3].
-- „Ověřit v rešerši“ = žádný přečtený zdroj o dopadu na vesnici nemluví. Do podcastu jen po vlastním ověření.
+- Známost je odhad podle toho, v kolika zdrojích téma je. Změřené jsou jen údaje CVVM [P1–P4].
+- „Ověřit v rešerši“ = o dopadu na vesnici tu žádný zdroj nemluví.
 
 Opakování témat v 15 školních textech (2 rámcové programy, modelový ŠVP, 4 maturitní seznamy, 2 přehledy Fraus, učebnice Taktik, 3 příručky Fragment, 2 školní opakování; hledáno podle klíčových slov, hrubé číslo): baroko 12, Napoleon 12, Francouzská revoluce 11, rok 1848 10, průmyslová revoluce 10, třicetiletá válka 9, Marie Terezie 7, národní obrození 7, protektorát 7, Josef II. 6, Vídeňský kongres 6, vyrovnání 1867 6, legie 6, 1968 6, Mnichov 5, nevolnictví 4, robota 3. Chodové, hladomor 1771 a rok 1866 nejsou v žádném z nich.
 Obsahy učebnic U5–U10 a U15–U18 jsou naskenované obrázky. V počtech nejsou, ale odpovídají jim: třicetiletá válka, osvícenství, Francouzská revoluce, Napoleon, rok 1848 a první světová válka mají kapitolu téměř ve všech.
@@ -75,7 +75,7 @@ Rozsah čtení: **celé** = celý text; **část** = jen kapitoly nebo strany k 
 
 ### Volné výukové texty
 
-Všechny stránky dejepis.com jsou přečtené jako výtah. Moje výpisky jsou v souboru `dejepis_com.md`.
+Všechny stránky dejepis.com jsou přečtené jako výtah.
 
 | Kód | Téma | URL |
 |---|---|---|
@@ -102,7 +102,6 @@ Všechny stránky dejepis.com jsou přečtené jako výtah. Moje výpisky jsou v
 | D21 | Heydrichiáda | https://www.dejepis.com/ucebnice/domaci-odboj-po-roce-1941-heydrichiada/ |
 | D22 | Konec odboje, květen 1945 | https://www.dejepis.com/ucebnice/vyvrcholeni-ceskeho-odboje/ |
 | D23 | Košický program, odsun | https://www.dejepis.com/ucebnice/kosicky-vladni-program/ |
-
 | D24 | ČSR 1946–1948 | https://www.dejepis.com/ucebnice/ceskoslovensko-v-letech-1946-1948-posledni-leta-demokracie/ |
 | D25 | Únor 1948 a 50. léta | https://www.dejepis.com/ucebnice/prevrat-roku-1948-a-50-leta/ |
 | D26 | 60. léta | https://www.dejepis.com/ucebnice/60-leta-v-ceskoslovensku-prazske-jaro-1968/ |
@@ -332,7 +331,6 @@ Všechny stránky dejepis.com jsou přečtené jako výtah. Moje výpisky jsou v
 
 - **Obsahy učebnic přímo pro 9. ročník.** Dějiny 20. století stojí na rámcových programech, maturitních okruzích, obsahu U19, ČT edu a dejepis.com.
 - **Tituly většiny učebnic U5–U10, U15, U16, U18 a U19.** Na skenu obsahu název není.
-- **Dopad na vesnici bez zdroje:** napoleonské války, cholera před rokem 1866, číslování domů, stabilní katastr, odvody v 18. století. Pro okolí Slavkova 1805 existuje bakalářská práce M. Modrláka o vesničanech na Brněnsku: https://theses.cz/id/l8j9qe/ . Soubor se stáhl prázdný, nepřečteno.
+- **Dopad na vesnici bez zdroje:** napoleonské války, cholera před rokem 1866, číslování domů, stabilní katastr, odvody v 18. století. Pro okolí Slavkova 1805 existuje bakalářská práce M. Modrláka o vesničanech na Brněnsku: https://theses.cz/id/l8j9qe/ . Nepřečteno.
 - **Ukázky nakladatelů** pokrývají jen malou část knih. Kapitoly o třicetileté válce a o osvícenství v nich nejsou.
-- **Nepoužité stažené soubory:** toc_978472 (dějiny do 16. století), toc_411005 (středověk), toc_872502 (obal DVD Marie Terezie 3).
 - **Nedostupné:** katalog ŠVP na webu České školní inspekce (neodpovídá), elektronická knihovna Masarykovy univerzity (CAPTCHA, neobcházeno), kurzy UK (přihlášení, neobcházeno), maturitní okruhy Gymnázia Kadaň (stránka neexistuje).
