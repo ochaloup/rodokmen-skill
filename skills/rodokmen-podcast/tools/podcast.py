@@ -1,6 +1,7 @@
 """Kontrola a stav dílu podcastu.
 
 python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře Čechy, místo, život lidí, dopad na člověka a rodinu?
+python3 -I podcast.py opakovani <složka dílu>   kde scénář mluví o věcech podrobně vyložených v jiném dílu
 python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
 python3 -I podcast.py namluveno <složka dílu> [část…]   zapamatuje texty, ke kterým je hotový zvuk
 python3 -I podcast.py stav      <složka dílu>   co je potřeba znovu namluvit
@@ -75,6 +76,22 @@ def kontrola(dil):
     print(f"celkem {celkem} slov, asi {celkem / SLOV_ZA_MINUTU:.0f} minut")
 
 
+def opakovani(dil):
+    dil = dil.resolve()
+    tady = f"{dil.parent.name}/{dil.name}"
+    for radek in (dil.parent.parent / "REJSTRIK.md").read_text(encoding="utf-8").splitlines():
+        pole = [p.strip() for p in radek.strip().strip("|").split("|")]
+        if not radek.startswith("|") or len(pole) != 4 or pole[0] == "věc" or set(pole[0]) <= set("-: ") or pole[2] == tady:
+            continue
+        slova = [s.strip().lower() for s in pole[1].split(",") if s.strip()]
+        for soubor in casti(dil):
+            vety = re.split(r"(?<=[.!?])\s+", soubor.read_text(encoding="utf-8"))
+            nalez = [v for v in vety if any(s in v.lower() for s in slova)]
+            if nalez:
+                print(f"{'PŘEČÍST' if len(nalez) > 2 else 'v pořádku?'} | {pole[0]} | {soubor.stem} | vět: {len(nalez)} "
+                      f"| podrobně v {pole[2]} | {nalez[0][:90]}")
+
+
 def zapis(dil):
     return dil / "zvuk" / "otisky.json"
 
@@ -119,13 +136,13 @@ def stav(dil):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "kontrola", "namluveno", "stav"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "namluveno", "stav"):
         sys.exit(__doc__)
     dil = Path(sys.argv[2])
     if sys.argv[1] == "namluveno":
         namluveno(dil, sys.argv[3:])
     else:
-        {"sumar": sumar, "kontrola": kontrola, "stav": stav}[sys.argv[1]](dil)
+        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "stav": stav}[sys.argv[1]](dil)
 
 
 if __name__ == "__main__":

@@ -43,7 +43,10 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   každém skoku znovu, pokaždé trochu jinak. Připomínání je vítané, vycpávka ne.
 - **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny, odhad
   („necelou hodinu chůze“) stačí.
-- **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Později stačí krátce připomenout.
+- **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,
+  tedy knihy o tom, kdo který dům držel“.
+- **Podrobně vykládej jen to, co má sumář v oddílu 9 označené „vyložit podrobně tady“.** U ostatního řekni tu jednu větu
+  a odkaž: „Podrobně jsme o tom mluvili v podcastu o …“.
 - **U větší skupiny připomínej, že je v ní náš člověk:** pluk, továrna, loď, škola („pátý pluk, ve kterém sloužil náš Matěj“).
 - **Vynech, co si posluchač nezapamatuje a nebude potřebovat.** Jména dětí až tehdy, když začnou hrát roli. Kdo se už nevrátí,
   obejde se beze jména („soused z horní části vsi“).

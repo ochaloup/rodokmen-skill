@@ -36,7 +36,7 @@ tema: věcná otázka na dobu, ke které se díl vrací
 ## 6. Jak se tehdy žilo         co platí pro celý díl: dům, jídlo, práce, dávky, peníze, svatba, dědění, nemoc, víra; koho se to týkalo a koho ne
 ## 7. Míry a peníze             každé číslo z dílu a jeho převody
 ## 8. Návrhy vyprávění          2–3 možné začátky, závěr, pořadí, co kde připomenout
-## 9. Co už zaznělo jinde       výklad → díl
+## 9. Co vyložit a co jen ukotvit  tabulka: věc | vyložit podrobně tady / jen ukotvit | ukotvující věta | na který díl odkázat (z `podcast/REJSTRIK.md`)
 ## 10. Nejistoty a zákazy       otázky bez odpovědi, sporné věci, co neříkat, citlivé věci, časté omyly
 ## 11. Zdroje                   úplný seznam s odkazy
 ## 12. Změny                    od druhé verze: co je nové a kterých částí scénáře se to týká
@@ -56,7 +56,8 @@ kontroluje je `podcast.py sumar`. Pod řádkem může být, kolik odrážek lát
 ```
 
 ## Vzor „Jak jsme předky našli“ (první díl řady, oddíl 5)
-Vychází z `PRAMENY.md`. Nadpis a názvy řádků zachovej, kontroluje je `podcast.py sumar`. V oddílu 8 navrhni, kde ve vyprávění
+Má ho první díl každé řady. Podrobný výklad o druzích pramenů ale patří jen do prvního rodu, u dalších je v řádku „prameny“
+jen ukotvující věta a odkaz (oddíl 9). Vychází z `PRAMENY.md`. Nadpis a názvy řádků zachovej, kontroluje je `podcast.py sumar`. V oddílu 8 navrhni, kde ve vyprávění
 zazní, obvykle u nejstaršího předka. Vykládej na vlastním nálezu rodu, ne obecně.
 ```
 ### Jak jsme předky našli
@@ -66,6 +67,14 @@ zazní, obvykle u nejstaršího předka. Vykládej na vlastním nálezu rodu, ne
 - proč ne dál: matriky fary začínají 1676, soupis nepsal děti, urbář nepsal podruhy (D, zdroj)
 - omyly a nejistoty: koho jsme měli za předka a proč to neplatí
 - co by ještě pomohlo: co zbývá projít a jakou to má naději
+```
+
+## Vzor rejstříku (`podcast/REJSTRIK.md`)
+Jeden řádek na věc. „Hledat“ jsou začátky slov oddělené čárkou, podle nich hledá `podcast.py opakovani`.
+```
+| věc | hledat | podrobně v | ukotvení jednou větou |
+|---|---|---|---|
+| gruntovní knihy | gruntovní knih, pozemkov | novakovi/d1-1651-1760 | knihy o tom, kdo který dům držel a za kolik ho koupil |
 ```
 
 ## Vzor jedné události (oddíl 5)

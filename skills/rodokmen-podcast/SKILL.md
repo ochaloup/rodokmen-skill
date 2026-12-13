@@ -47,9 +47,15 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
    hnala touha po vlastní půdě“ ne: s těmi lidmi nikdo nemluvil a každá generace žila v jiných podmínkách.
    Nehledej jeden smysl, povahu ani osud celého rodu.
 7. **U každé události se ptej „proč“ a „jak“** a odpověď hledej sám, nečekej, až se zeptá uživatel.
-8. **Ohled na lidi.** Žijící osoby a jejich soukromí vynech. Bolestné věci zemřelých (nemanželské dítě, rozvod, trest, nemoc)
+8. **Ukotvit vždy, podrobně vysvětlit jen jednou.** Platí přes všechny díly i všechny rody, které si rodina může pustit.
+   - **Ukotvení jednou větou** patří do každého dílu, kde věc zazní: „našli jsme je v gruntovních knihách, to jsou knihy
+     o tom, kdo který dům držel“. Bez něj se posluchač ztratí. To není opakování.
+   - **Podrobný výklad** (jaké druhy těch knih byly, kdo je psal, co se v nich najde a co ne) je jen v jednom dílu. Jinde
+     stačí ukotvení a odkaz: „Podrobně jsme o tom mluvili v podcastu o Bartošových.“
+   - Co je kde vyložené, vede `podcast/REJSTRIK.md`. Týká se to pramenů, robotních pravidel, měr, stavů na vsi i dějinných událostí.
+9. **Ohled na lidi.** Žijící osoby a jejich soukromí vynech. Bolestné věci zemřelých (nemanželské dítě, rozvod, trest, nemoc)
    řekni věcně, bez hodnocení, a jen když s tím uživatel souhlasí.
-9. **Podcast není nikdy hotový.** Všechno ukládej tak, aby šel sumář později doplnit.
+10. **Podcast není nikdy hotový.** Všechno ukládej tak, aby šel sumář později doplnit.
 
 ## Soubory
 | Kde | Co |
@@ -61,7 +67,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `podcast/<rod>/<díl>/scenar/` | scénář po částech a `poznamky.md` od autora |
 | `podcast/<rod>/<díl>/kontrola.md` | nálezy z kontroly scénáře |
 | `podcast/<rod>/<díl>/zvuk/` | namluvené části |
-| `podcast/REJSTRIK.md` | co bylo v kterém díle vysvětleno, za všechny rody na webu |
+| `podcast/REJSTRIK.md` | který díl kterého rodu co vysvětluje podrobně a jaká věta stačí jinde; jeden pro všechny rody |
 | `pracovni/podcast/<rod>/zdroje/` | stažené originály; není v gitu ani v záloze |
 
 Všechno o konkrétní rodině patří do jejího projektu, nikdy do tohoto skillu. Prameny, na kterých díl stojí, zkopíruj z `pracovni/` i do `dokumenty/archiv/` podle pravidel projektu.
@@ -104,21 +110,23 @@ téma, co se v rodině změnilo, nejsilnější příběhy, slabá místa, délk
 **Téma** patří dílu, ne celé řadě. Je to věcná otázka na dobu, například „jak těžké bylo tehdy získat dům a jak si
 s tím poradila naše rodina“. Vychází z doložených událostí a v dalším díle může být jiné.
 
-**První díl řady musí říct, odkud to všechno víme.** Je to povinná část o nejstarším předkovi, 4–6 minut. Posluchač se z ní dozví:
+**První díl řady musí říct, odkud to všechno víme.** Povinná část o nejstarším předkovi, jen v tomhle jednom dílu řady.
+Posluchač se z ní dozví:
 - kdo je nejstarší doložený předek, proč zrovna on a jak se k němu došlo, krok za krokem od známých lidí zpátky,
 - jaké prameny o rodině jsou (matriky, pozemkové knihy, soupisy, urbáře, rodinné knihy), k čemu je kdo psal, koho zapsaly
   a koho vynechaly, od kterého roku jsou a kde dnes leží,
 - proč se staršího předka nejspíš už nedohledá: co začíná pozdě, shořelo, ztratilo se nebo chudé lidi nezapisovalo,
 - co je u něj jisté a co domněnka, kde jsme se spletli a jestli ještě existuje něco, co by pomohlo.
 
-Každý rod to vykládá **na vlastním nálezu a jiným
-způsobem**: obecný úvod, který by šel přehrát i u jiného rodu, je chyba.
+**Výklad o archivech samých** (druhy knih, kdo a proč je psal, jak se v nich hledá) zazní podrobně jen u prvního rodu, který
+se dělá, asi 4–6 minut. U dalších rodů ta část zůstává, ale kratší, 2–3 minuty: kde jsme našli právě tyhle předky, proč
+starší nenajdeme a co je u nich jiné. Každý pramen se jen ukotví jednou větou a na podrobnosti se odkáže.
 
 ## Krok 5 – Sumář
 Jeden díl = jeden sumář. `python3 -I PODCAST_DIR/tools/podcast.py sumar podcast/<rod>/<díl>` ověří, že každé období má Čechy,
-místo, život lidí, dopad na člověka a rodinu, a že první díl má oddíl „Jak jsme předky našli“; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec ho porovnej s `podcast/REJSTRIK.md`: co je vyložené
-v jiném díle, označ „jen připomenout, viz díl …“. U prvního dílu řady přečti i první díly ostatních rodů a vypiš, které
-části výkladu o pátrání už zazněly a čím se má tenhle lišit.
+místo, život lidí, dopad na člověka a rodinu, a že první díl má oddíl „Jak jsme předky našli“; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec projdi `podcast/REJSTRIK.md` (není-li, založ ho z hotových dílů všech rodů)
+a vyplň oddíl 9: u každé věci, která v dílu zazní, buď „vyložit podrobně tady“, nebo „ukotvit větou a odkázat na díl …“.
+Co se vykládá podrobně tady, zapiš do rejstříku hned, ať to další díl nepřevezme.
 
 ## Krok 6 – Scénář
 Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
@@ -134,10 +142,16 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    U prvního dílu: ví posluchač, jak jsme nejstaršího předka našli, z jakých pramenů a proč starší nejspíš nebude?
    Dál: je dovozené poznat od doloženého? Je pořád jasné, o kom je řeč, kde a kdy?
    Nezůstalo „a proč?“ bez odpovědi? Nepřipisuje lidem pocity nebo jednu společnou
-   pohnutku? Porovnej ho s díly ostatních rodů na webu, hlavně úvod: stejný výklad jiným slovem je pořád opakování.
-3. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
+   pohnutku?
+3. **Opakování.** `python3 -I PODCAST_DIR/tools/podcast.py opakovani podcast/<rod>/<díl>` vypíše místa, kde se mluví o věcech
+   podrobně vyložených jinde. Ta místa přečti vedle dílu, na který rejstřík ukazuje, a rozhodni:
+   - jedna dvě věty, aby posluchač věděl, o čem je řeč → nechat; když chybí, doplnit,
+   - druhy, postupy, výjimky a historie, které už jinde zazněly, i jinými slovy → zkrátit na ukotvení a odkaz,
+   - nový případ z téhle rodiny → nechat, ale bez opakovaného výkladu kolem.
+   Porovnej i úvody prvních dílů všech rodů.
+4. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.
-4. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
+5. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
 
 ## Krok 8 – Zvuk
 Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`. Pak:

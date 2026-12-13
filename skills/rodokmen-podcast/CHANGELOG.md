@@ -1,5 +1,10 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.3 – 13. 12. 2026
+- Ukotvit vždy, podrobně vysvětlit jen jednou, i přes díly různých rodů. Výklad o archivech je podrobně jen u prvního rodu,
+  další rody řeknou, kde našly své předky a proč ne dál, a na podrobnosti odkážou.
+- `podcast/REJSTRIK.md` má pevnou podobu a nový příkaz `podcast.py opakovani` podle něj najde místa ke kontrole.
+
 ## 0.2.2 – 13. 12. 2026
 - První díl řady má povinnou část „Jak jsme předky našli“: nejstarší předek, cesta k němu, prameny, proč se dál nedojde, omyly
   a co by ještě pomohlo. Podklad vzniká v rešerši jako `PRAMENY.md` a kontrola bez ní sumář nepustí.
