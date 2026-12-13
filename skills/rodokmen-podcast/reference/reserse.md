@@ -63,7 +63,7 @@ odkaz · staženo DD. MM. RRRR · soubor · přečteno: celé / s. 12–48 / jen
 důvěryhodnost: pramen / odborná práce / populární text
 ## O čem to je (3–5 vět)
 ## Údaje
-- s. 34 | 1693 | Lhota | co v textu stojí (kde záleží na slovech, krátká citace) | koho se týká
+- s. 34 | 1712 | Lhota | co v textu stojí (kde záleží na slovech, krátká citace) | koho se týká
 ## Jak se žilo (pro jaký stav, dobu a místo to autor dokládá)
 ## Návrhy do příběhu (předek, proč je to zajímavé, které „proč“ to vysvětluje)
 ## Další zdroje, na které práce odkazuje
@@ -82,10 +82,10 @@ odpověz na otázky, nebo napiš „nezjištěno“. Druh tvrzení označ podle 
 7. **Co bylo potom** a co z toho rodina měla?
 
 **Dívej se na celek, ne jen na řádek o předkovi.** Projdi v prameni stejný druh události u sousedů a spočítej ji po letech.
-Příklad: předek koupil roku 1737 místo na chalupu. Takových prodejů je ten rok na panství přes třicet, jindy nejvýš dva.
+Příklad: předek koupil místo na chalupu. V prameni je takových prodejů ten rok na panství několik desítek, jindy jeden dva.
 Nebyl to tedy jeho nápad a otázka „proč“ se týká celého panství.
 
-Shoda roků není příčina. „Týž rok koupil syn statek“ je fakt, „prodal, aby mu pomohl“ je dovození.
+Shoda roků není příčina. „Otec prodal a týž rok syn koupil“ je fakt, „prodal, aby mu pomohl“ je dovození.
 
 ## Převody na srozumitelné
 Z téže doby a kraje, se zdrojem. Hledej v tomto pořadí:

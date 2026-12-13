@@ -41,19 +41,19 @@ tema: věcná otázka na dobu, ke které se díl vrací
 ```
 
 ## Vzor jedné události (oddíl 5)
-Vychází z listu předka. Údaje jsou ukázka.
+Vychází z listu předka. Rodina, místo i čísla jsou smyšlené.
 ```
-### 1693 – Novákovi přicházejí o statek ve Lhotě
-- D: 16. 5. 1693 ujal Václav Malý statek čp. 7 po Janu Novákovi za 45 kop; dluh 80 strychů ovsa (místopis, s. 61)
-- D: syn Jiří má kolem 17 let (podle věku při úmrtí), vnuk Jan se narodí až 1704 (matrika, s. 12)
-- D: dluh ovsa měl i soused čp. 6, 70 strychů (místopis, s. 61); nebyl to jen jejich problém
-- O: dluhy se strhávaly z ceny, rodina dostala zbytek; na panství doloženo 1760 a 1784 (místopis, s. 46 a 60), pro 1693 ne
-- převody: 26 ročních dávek souseda po 3 strychách (s. 61) / 48 kop po 36 groších, víc než cena statku
-- ukotvení: statek stojí na horním konci vsi, čtvrt hodiny od kostela
-- citát: „…“ (doslova ze zápisu, s. 61)
-- vede k: Jiří se 1701 žení bez gruntu; Jan si 1754 dá do smlouvy pojistku
-- proč je to zajímavé: další grunt má rodina až za šedesát let
-- nevíme: proč dluh vznikl; zda Jan 1693 ještě žil
+### 1712 – Novákovi prodávají grunt ve Lhotě
+- D: 3. 4. 1712 koupil Václav Malý grunt čp. 5 od Jana Nováka za 120 kop; dluh 30 strychů žita (pozemková kniha, s. 88)
+- D: Janovi je 51 let, synovi Matějovi 19 (matrika, s. 14 a 31)
+- D: týž rok prodali pro dluhy i dva sousedé, čp. 3 a 9 (pozemková kniha, s. 85 a 90)
+- O: dluhy se strhávaly z ceny; na panství doloženo 1735 (pozemková kniha, s. 102), pro 1712 ne
+- převody: 10 ročních dávek téhož gruntu po 3 strychách (urbář, s. 7) / čtvrtina ceny gruntu (cena žita: s. 89)
+- ukotvení: grunt stojí na horním konci vsi, čtvrt hodiny od kostela
+- citát: „…“ (doslova ze zápisu, s. 88)
+- vede k: Matěj se 1715 žení jako podruh
+- proč je to zajímavé: další grunt koupí až Matějův syn
+- nevíme: proč dluh vznikl; kde rodina bydlela po prodeji
 ```
 
 Hotový sumář projde koly s oponentem (`reserse.md`).

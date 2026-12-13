@@ -26,8 +26,8 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 3. **Místo se řídí rodinou.** V každé době se mluví o vsi, kde rodina tehdy žila. Pozdější bydliště se nepředbíhá.
 4. **Dovozovat se smí a má**, když to zdroj dokládá pro lidi stejného stavu, místa a doby. Vylož, jak věc fungovala,
    že to předek nejspíš dělal a kdy by nemusel.
-5. **Dovozují se skutky a podmínky, ne pocity a pohnutky.** „Na robotu nejspíš chodil“ ano. „Rodinou se tři století táhl
-   strach o střechu nad hlavou“ ne: s těmi lidmi nikdo nemluvil a každá generace žila v jiných podmínkách.
+5. **Dovozují se skutky a podmínky, ne pocity a pohnutky.** „Na robotu nejspíš chodil“ ano. „Celý rod
+   hnala touha po vlastní půdě“ ne: s těmi lidmi nikdo nemluvil a každá generace žila v jiných podmínkách.
    Nehledej jeden smysl, povahu ani osud celého rodu.
 6. **U každé události se ptej „proč“ a „jak“** a odpověď hledej sám, nečekej, až se zeptá uživatel.
 7. **Podcast není nikdy hotový.** Všechno ukládej tak, aby šel sumář později doplnit.
@@ -44,7 +44,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `podcast/REJSTRIK.md` | co bylo v kterém díle vysvětleno, za všechny rody na webu |
 | `pracovni/podcast/<rod>/zdroje/` | stažené originály; není v gitu ani v záloze |
 
-Prameny, na kterých díl stojí, zkopíruj z `pracovni/` i do `dokumenty/archiv/` podle pravidel projektu.
+Všechno o konkrétní rodině patří do jejího projektu, nikdy do tohoto skillu. Prameny, na kterých díl stojí, zkopíruj z `pracovni/` i do `dokumenty/archiv/` podle pravidel projektu.
 
 **Doptávání (kroky 1 a 4):** na nic se neptej naprázdno. Ke každé otázce dej zjištění z dat, možnosti a svoje doporučení.
 Vynech, co už víš z dat nebo z `RADA.md`. Na konci vždy nabídni **„Souhlasím se všemi návrhy, pokračuj.“** Odpovědi zapiš
