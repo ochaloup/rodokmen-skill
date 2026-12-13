@@ -154,7 +154,14 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 5. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
 
 ## Krok 8 – Zvuk
-Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`. Pak:
+Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`.
+
+**Doporučení: Google AI Studio**, zdarma v prohlížeči po přihlášení účtem Google, https://aistudio.google.com/generate-speech.
+Osvědčil se model `gemini-3.8-flash-tts` s hlasem **Algieba** (jeden mluvčí, prosinec 2026). Části se vkládají ručně a stahují
+jako WAV. Přes API klíč je totéž placené. Modely, hlasy i limity se mění: před prací ověř, co je právě k dispozici, a nech
+uživatele poslechnout minutu na zkoušku. Celý rod nechej jedním hlasem i modelem, jinak je přechod mezi částmi slyšet.
+
+Pak:
 1. Porovnej začátek a konec každé nahrávky s textem (stačí přepsat prvních a posledních deset vteřin).
 2. `podcast.py namluveno podcast/<rod>/<díl>` zapamatuje texty, ke kterým je zvuk hotový.
 3. `slep.py <výstup.mp3> <části…>` přidá znělku a spojí části.

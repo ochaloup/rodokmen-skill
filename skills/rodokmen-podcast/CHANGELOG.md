@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.4 – 13. 12. 2026
+- Doporučení, čím díl namluvit: Google AI Studio, model a hlas, které se osvědčily.
+
 ## 0.2.3 – 13. 12. 2026
 - Ukotvit vždy, podrobně vysvětlit jen jednou, i přes díly různých rodů. Výklad o archivech je podrobně jen u prvního rodu,
   další rody řeknou, kde našly své předky a proč ne dál, a na podrobnosti odkážou.

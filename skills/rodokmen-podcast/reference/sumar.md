@@ -74,7 +74,7 @@ Jeden řádek na věc. „Hledat“ jsou začátky slov oddělené čárkou, pod
 ```
 | věc | hledat | podrobně v | ukotvení jednou větou |
 |---|---|---|---|
-| gruntovní knihy | gruntovní knih, pozemkov | novakovi/d1-1651-1760 | knihy o tom, kdo který dům držel a za kolik ho koupil |
+| gruntovní knihy | gruntov, pozemkov | novakovi/d1-1651-1760 | knihy o tom, kdo který dům držel a za kolik ho koupil |
 ```
 
 ## Vzor jedné události (oddíl 5)
