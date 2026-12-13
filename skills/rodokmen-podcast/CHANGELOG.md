@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.6 – 13. 12. 2026
+- Měření, jestli se podcast daří (`reference/mereni.md`): počítadlo, první poslech čerstvým agentem a známky posluchačů.
+  Výsledky všech dílů a rodů jsou v jedné tabulce (`podcast.py mereni`) a podle nich se mění další díly, nejvýš dvě věci naráz.
+
 ## 0.2.5 – 13. 12. 2026
 - Měří se poměr rodiny, místa, života lidí, Čech a světa ve scénáři (`podcast.py pomer`). Po poslechu prvního dílu se podle
   naměřených čísel nastaví cíl pro další díly.

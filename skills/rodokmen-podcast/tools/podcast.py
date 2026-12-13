@@ -4,13 +4,16 @@ python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře �
 python3 -I podcast.py opakovani <složka dílu>   kde scénář mluví o věcech podrobně vyložených v jiném dílu
 python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
 python3 -I podcast.py pomer     <složka dílu>   kolik slov má která vrstva, podle vrstvy.txt
+python3 -I podcast.py mereni    <složka dílu>   změří díl a zapíše ho do podcast/MERENI.csv (viz reference/mereni.md)
 python3 -I podcast.py namluveno <složka dílu> [část…]   zapamatuje texty, ke kterým je hotový zvuk
 python3 -I podcast.py stav      <složka dílu>   co je potřeba znovu namluvit
 """
+import csv
 import hashlib
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 SLOV_ZA_MINUTU = 130
@@ -20,6 +23,11 @@ JMENO = re.compile(rf"\b[{VELKE}][{MALE}]+(?: [{VELKE}][{MALE}]+)+")
 ROK = re.compile(
     r"\b(?:(?:čtrnáct|patnáct|šestnáct|sedmnáct|osmnáct|devatenáct) set|1[4-9]\d\d\b|20\d\d\b)", re.I)
 
+CISLO = re.compile(
+    r"\b(?:\d+|(?:dva|tři|čtyři|pět|šest|sedm|osm|devět)(?:cet|cát|desát|náct)?\w*|deset\w*|jedenáct\w*|čtrnáct\w*|patnáct\w*"
+    r"|devatenáct\w*|sto|stě|sta|set|tisíc\w*)\b", re.I)
+HODNOCENI = ("typ", "zmena", "porozumeni", "ztraceno", "bez_opory", "posluchacu", "nit", "pozornost", "vtazeni", "lide", "dejiny",
+             "pomer", "dalsi")
 
 VRSTVY = ("Čechy", "místo", "jak se žilo", "co to znamenalo pro člověka", "most k rodině")
 HLEDANI = "Jak jsme předky našli"
@@ -96,22 +104,65 @@ def opakovani(dil):
 PISMENA = {"S": "svět", "C": "Čechy", "M": "místo", "Z": "život", "R": "rodina", "H": "hledání"}
 
 
-def pomer(dil):
+def odstavce(dil):
     radky = dict(r.split(":", 1) for r in (dil / "vrstvy.txt").read_text(encoding="utf-8").splitlines() if ":" in r)
+    for soubor in casti(dil):
+        texty = [o for o in re.split(r"\n\s*\n", soubor.read_text(encoding="utf-8")) if o.strip()]
+        znacky = radky.get(soubor.stem, "").split()
+        if len(znacky) != len(texty) or set(znacky) - set(PISMENA):
+            sys.exit(f"{soubor.stem}: {len(texty)} odstavců, ve vrstvy.txt {len(znacky)} značek {' '.join(PISMENA)}")
+        yield soubor.stem, [(z, len(o.split())) for z, o in zip(znacky, texty)]
+
+
+def pomer(dil):
     celkem = dict.fromkeys(PISMENA, 0)
     print(f"{'část':<34}" + "".join(f"{n:>9}" for n in PISMENA.values()))
-    for soubor in casti(dil):
-        odstavce = [o for o in re.split(r"\n\s*\n", soubor.read_text(encoding="utf-8")) if o.strip()]
-        znacky = radky.get(soubor.stem, "").split()
-        if len(znacky) != len(odstavce) or set(znacky) - set(PISMENA):
-            sys.exit(f"{soubor.stem}: {len(odstavce)} odstavců, ve vrstvy.txt {len(znacky)} značek {' '.join(PISMENA)}")
+    for nazev, dvojice in odstavce(dil):
         slova = dict.fromkeys(PISMENA, 0)
-        for znacka, odstavec in zip(znacky, odstavce):
-            slova[znacka] += len(odstavec.split())
+        for znacka, pocet in dvojice:
+            slova[znacka] += pocet
         for z in PISMENA:
             celkem[z] += slova[z]
-        print(f"{soubor.stem:<34}" + "".join(f"{100 * v / sum(slova.values()):>8.0f}%" for v in slova.values()))
+        print(f"{nazev:<34}" + "".join(f"{100 * v / sum(slova.values()):>8.0f}%" for v in slova.values()))
     print(f"{'celkem':<34}" + "".join(f"{100 * v / sum(celkem.values()):>8.0f}%" for v in celkem.values()))
+
+
+def mereni(dil):
+    dil = dil.resolve()
+    text = "\n\n".join(s.read_text(encoding="utf-8") for s in casti(dil))
+    slov = len(text.split())
+    na_5min = slov / (5 * SLOV_ZA_MINUTU)
+    radek = {"dil": f"{dil.parent.name}/{dil.name}", "text": hashlib.sha256(" ".join(text.split()).encode()).hexdigest()[:8],
+             "datum": date.today().isoformat(), "minut": round(slov / SLOV_ZA_MINUTU),
+             "roky_5min": round(len(ROK.findall(text)) / na_5min, 1), "cisla_5min": round(len(CISLO.findall(text)) / na_5min)}
+    if (dil / "vrstvy.txt").exists():
+        slova, bez, nejdelsi = dict.fromkeys(PISMENA, 0), 0, 0
+        for _, dvojice in odstavce(dil):
+            for znacka, pocet in dvojice:
+                slova[znacka] += pocet
+                bez = 0 if znacka in "RH" else bez + pocet
+                nejdelsi = max(nejdelsi, bez)
+        zaklad = (sum(slova.values()) - slova["H"]) / 100
+        radek |= {"rodina": round(slova["R"] / zaklad), "misto_zivot": round((slova["M"] + slova["Z"]) / zaklad),
+                  "cechy": round(slova["C"] / zaklad), "svet": round(slova["S"] / zaklad),
+                  "bez_rodiny_min": round(nejdelsi / SLOV_ZA_MINUTU, 1)}
+    hodnoceni = dil / "hodnoceni.txt"
+    if hodnoceni.exists():
+        udaje = dict(r.split(":", 1) for r in hodnoceni.read_text(encoding="utf-8").splitlines() if ":" in r)
+        if set(udaje) - set(HODNOCENI):
+            sys.exit(f"hodnoceni.txt: neznámé klíče {sorted(set(udaje) - set(HODNOCENI))}")
+        radek |= {k: v.strip() for k, v in udaje.items()}
+    sloupce = ["dil", "text", "datum", "minut", "roky_5min", "cisla_5min", "rodina", "misto_zivot", "cechy", "svet",
+               "bez_rodiny_min", *HODNOCENI]
+    tabulka = dil.parent.parent / "MERENI.csv"
+    radky = list(csv.DictReader(tabulka.open(encoding="utf-8"))) if tabulka.exists() else []
+    radky = [r for r in radky if (r["dil"], r["text"]) != (radek["dil"], radek["text"])] + [radek]
+    with tabulka.open("w", encoding="utf-8", newline="") as vystup:
+        zapisovac = csv.DictWriter(vystup, sloupce, restval="", lineterminator="\n")
+        zapisovac.writeheader()
+        zapisovac.writerows(radky)
+    for klic in sloupce:
+        print(f"{klic}: {radek.get(klic, '–')}")
 
 
 def zapis(dil):
@@ -158,13 +209,13 @@ def stav(dil):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "pomer", "namluveno", "stav"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "pomer", "mereni", "namluveno", "stav"):
         sys.exit(__doc__)
     dil = Path(sys.argv[2])
     if sys.argv[1] == "namluveno":
         namluveno(dil, sys.argv[3:])
     else:
-        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "pomer": pomer, "stav": stav}[sys.argv[1]](dil)
+        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "pomer": pomer, "mereni": mereni, "stav": stav}[sys.argv[1]](dil)
 
 
 if __name__ == "__main__":

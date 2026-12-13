@@ -67,6 +67,8 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `podcast/<rod>/<díl>/scenar/` | scénář po částech a `poznamky.md` od autora |
 | `podcast/<rod>/<díl>/kontrola.md` | nálezy z kontroly scénáře |
 | `podcast/<rod>/<díl>/zvuk/` | namluvené části |
+| `podcast/<rod>/<díl>/hodnoceni.txt`, `vrstvy.txt` | první poslech, známky posluchačů, značky vrstev |
+| `podcast/MERENI.csv` | měření všech dílů všech rodů |
 | `podcast/REJSTRIK.md` | který díl kterého rodu co vysvětluje podrobně a jaká věta stačí jinde; jeden pro všechny rody |
 | `pracovni/podcast/<rod>/zdroje/` | stažené originály; není v gitu ani v záloze |
 
@@ -153,9 +155,10 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    Jsou to ukazatele, ne zákazy.
 5. **Poměr vrstev.** Do `<díl>/vrstvy.txt` dej ke každé části řádek `01_petr: S C M R R Z`, jednu značku na odstavec podle toho,
    o čem hlavně je: `S` svět, `C` Čechy, `M` místo, `Z` život lidí, `R` rodina, `H` hledání předků. Značkuje kontrolor, ne autor.
-   `podcast.py pomer podcast/<rod>/<díl>` spočítá podíly slov. Výchozí cíl: rodina 40–60 %, svět do 3 % a jen v první části,
+   `podcast.py pomer podcast/<rod>/<díl>` spočítá podíly slov. Svět je jen v první části,
    v každé části jsou Čechy, místo nebo život i rodina. Hledání se do poměru nepočítá.
-6. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
+6. **První poslech** novým agentem bez sumáře, viz `reference/mereni.md`. Pak `podcast.py mereni podcast/<rod>/<díl>`.
+7. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
 
 ## Krok 8 – Zvuk
 Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`.
@@ -170,8 +173,8 @@ Pak:
 2. `podcast.py namluveno podcast/<rod>/<díl>` zapamatuje texty, ke kterým je zvuk hotový.
 3. `slep.py <výstup.mp3> <části…>` přidá znělku a spojí části.
 
-**Po poslechu prvního dílu** se zeptej, čeho bylo moc a čeho málo, a kde posluchač ztratil nit. Odpověď zapiš do `RADA.md` vedle
-naměřených čísel (poměr vrstev, délka, jména a letopočty na pět minut). Z nich nastav cíl pro další díly té řady.
+**Po poslechu každého dílu** polož uživateli otázky z `reference/mereni.md`, zapiš známky a znovu spusť `podcast.py mereni`.
+Než začneš další díl nebo další rod, přečti `podcast/MERENI.csv` a podle `mereni.md` rozhodni, které nejvýš dvě věci změnit.
 
 ## Krok 9 – Aktualizace
 Spouštěč: nový údaj v rodokmenu, naskenovaná kniha, připomínka posluchače.

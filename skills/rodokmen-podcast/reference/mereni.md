@@ -1,0 +1,72 @@
+# Měření: daří se nám podcast?
+
+Každý díl se měří stejně a výsledek zůstává v `podcast/MERENI.csv`, společném pro všechny rody. Podle něj se rozhoduje, co
+změnit v dalším dílu a co si vzít do podcastu o dalším rodu.
+
+Jsou tři druhy měření. Když si odporují, platí **posluchač > první poslech > počítadlo**.
+
+## 1. Počítadlo
+`podcast.py mereni <díl>` spočítá z textu a z `vrstvy.txt`:
+
+| Údaj | Co hlídá | Výchozí hodnota |
+|---|---|---|
+| `roky_5min` | letopočty na pět minut | do 8; nad 12 je to výčet |
+| `cisla_5min` | všechna čísla na pět minut | do 55; nad 75 je to výčet |
+| `rodina`, `misto_zivot`, `cechy`, `svet` (v %) | poměr vrstev | 40–60, 30–50, 5–20, do 3 |
+| `bez_rodiny_min` | nejdelší úsek, kde rodina nezazní | do 4 minut |
+
+Hranice čísel jsou z devíti dílů dvou rodů: u dílů, které posluchač označil za „jedno datum za druhým“, vycházelo 15 letopočtů
+a 80 čísel na pět minut, u pochválených 11 a 71, po přepsání 5–7 a 35–53. Délka vět a počet jmen je nerozlišily, proto se podle
+nich nerozhoduje. Hranice poměru vrstev jsou zatím jen odhad.
+
+## 2. První poslech
+Nový agent, který díl nepsal a nezná sumář, přečte scénář **jednou** od začátku do konce a odpovídá zpaměti, bez vracení.
+Kontrolor mu předem připraví ze sumáře deset otázek: 3 rodina (kdo, čí syn, co se mu stalo), 3 místo a život lidí,
+2 Čechy, 2 „proč“. Do `hodnoceni.txt` zapiš:
+- `porozumeni`: kolik z deseti odpověděl správně. Cíl 8.
+- `ztraceno`: kolikrát nevěděl, o kom, kde nebo kdy je řeč. Cíl 0, každé místo se opraví.
+- `bez_opory`: kolik tvrzení nemá oporu v sumáři (z kroku 7.1). Musí být 0, jinak díl nejde ven.
+
+Agent není člověk: pamatuje si víc a nenudí se. Špatný výsledek je varování, dobrý není důkaz.
+
+## 3. Posluchač
+Po poslechu celého dílu se zeptej uživatele, a kdo další z rodiny bude chtít, ať odpoví taky. Známky 1 (vůbec) až 5 (úplně):
+
+| Klíč | Otázka |
+|---|---|
+| `nit` | Věděl/a jsi pořád, o kom je řeč, kde a kdy? |
+| `pozornost` | Udržel tě díl, aniž ses myšlenkami zatoulal/a? |
+| `vtazeni` | Uměl/a sis to místo a život v něm představit? |
+| `lide` | Zajímalo tě, jak to s těmi lidmi dopadne? |
+| `dejiny` | Dozvěděl/a ses něco nového o té době a kraji? |
+| `pomer` | Kolik bylo rodiny? 1 málo, 3 tak akorát, 5 moc. |
+| `dalsi` | Pustil/a by sis další díl? |
+
+K tomu tři otevřené: Které tři věci ti utkvěly? Kde ses ztratil/a nebo nudil/a (stačí přibližná minuta)? Co bys chtěl/a víc?
+První čtyři známky odpovídají čtyřem stránkám, které měří ověřený dotazník poutavosti příběhu (Busselle – Bilandzic 2009:
+porozumění, pozornost, vtažení, citové zapojení), https://opus.bibliothek.uni-augsburg.de/opus4/files/39512/39512.pdf.
+Z víc posluchačů zapiš průměr a jejich počet (`posluchacu`).
+
+## Zápis
+`<díl>/hodnoceni.txt`, řádky `klíč: hodnota`; `typ` je `casovy` nebo `podrobny`, `zmena` říká, co se proti minulému dílu zkouší.
+`podcast.py mereni <díl>` je spojí s počítadlem a uloží. Nová verze textu dostane nový řádek, stará zůstane. Známky patří
+k té verzi, kterou posluchač slyšel. Otevřené odpovědi napiš do `RADA.md`.
+
+## Jak podle toho rozhodovat
+1. Porovnávej jen díly stejného typu a nejdřív v jednom rodu.
+2. **Mezi dvěma díly změň nejvýš dvě věci** a předem napiš do `zmena`, co má stoupnout. Jinak nepoznáš, co pomohlo.
+3. Kde hledat příčinu:
+
+| Slabé | Nejdřív zkontroluj |
+|---|---|
+| `nit`, `ztraceno` | ukotvování osob a skoky v čase, pak `roky_5min` |
+| `pozornost` | místa, která posluchač jmenoval; `cisla_5min`; jestli události spojuje příčina |
+| `vtazeni` | podíl `misto_zivot`, konkrétní obrazy místa |
+| `lide` | `bez_rodiny_min`, jestli je u lidí řečeno proč a co je to stálo |
+| `dejiny` | jestli u událostí zaznělo, co znamenaly pro člověka |
+
+4. Co zabralo, zapiš do `RADA.md` jako pravidlo řady. **Do skillu patří, až když to vyjde i u druhého rodu.** Do té doby je to
+   vkus jednoho posluchače nebo vlastnost jedné látky.
+5. Nový rod začíná s hodnotami nejlépe hodnoceného dílu téhož typu. Po jeho prvním dílu se porovná, jestli platí i tam.
+6. Čísla nejsou cíl. Autor je nedostává jako zadání nad rámec `pro_autora.md`, jinak bude psát pro počítadlo. Z několika dílů
+   nejde počítat statistika, jen poznat směr.
