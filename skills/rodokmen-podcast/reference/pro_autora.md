@@ -23,6 +23,10 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Od velkého k malému.** Evropa pár větami, pak Čechy, kraj, ves a náš předek. Opři se o to, co posluchač zná ze školy.
 - **Odpovídej na „proč“.** Když někdo prodá, odejde nebo se ožení, posluchač chce vědět proč zrovna tehdy. Když to nevíme,
   řekni, co se tehdy dělo a co lidi k takovému kroku vedlo.
+- **Vyprávěj, co člověk udělal, ne co stojí v papíru.** „Prodal bratrovi chalupu,“ ne „v knize je zápis o prodeji“. O pramenech
+  mluv jen tam, kde je díl o hledání předků, nebo když si prameny odporují.
+- **Obecný výklad jen v míře, kterou příběh potřebuje.** Vedlejší věc se vejde do dvou tří vět. Řekni i to, v čem to jinde nebo
+  podle zažité představy bylo jinak.
 - **Střídej** děj, vysvětlení a krátký citát. Po hustém místě dej klidnější. Co si zaslouží prostor, nezkracuj.
 - Osvědčený začátek: kdo je první a poslední předek dílu a kolik let mezi nimi uplynulo. „A to je tenhle díl.“
 
@@ -31,6 +35,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   každém skoku znovu, pokaždé trochu jinak. Připomínání je vítané, vycpávka ne.
 - **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny, odhad
   („necelou hodinu chůze“) stačí.
+- **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Později stačí krátce připomenout.
+- **U větší skupiny připomínej, že je v ní náš člověk:** pluk, továrna, loď, škola („pátý pluk, ve kterém sloužil náš Matěj“).
 - **Vynech, co si posluchač nezapamatuje a nebude potřebovat.** Jména dětí až tehdy, když začnou hrát roli. Kdo se už nevrátí,
   obejde se beze jména („soused z horní části vsi“).
 

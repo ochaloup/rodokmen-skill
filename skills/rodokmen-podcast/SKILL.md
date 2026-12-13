@@ -30,7 +30,9 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
    hnala touha po vlastní půdě“ ne: s těmi lidmi nikdo nemluvil a každá generace žila v jiných podmínkách.
    Nehledej jeden smysl, povahu ani osud celého rodu.
 6. **U každé události se ptej „proč“ a „jak“** a odpověď hledej sám, nečekej, až se zeptá uživatel.
-7. **Podcast není nikdy hotový.** Všechno ukládej tak, aby šel sumář později doplnit.
+7. **Ohled na lidi.** Žijící osoby a jejich soukromí vynech. Bolestné věci zemřelých (nemanželské dítě, rozvod, trest, nemoc)
+   řekni věcně, bez hodnocení, a jen když s tím uživatel souhlasí.
+8. **Podcast není nikdy hotový.** Všechno ukládej tak, aby šel sumář později doplnit.
 
 ## Soubory
 | Kde | Co |
@@ -47,7 +49,8 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 Všechno o konkrétní rodině patří do jejího projektu, nikdy do tohoto skillu. Prameny, na kterých díl stojí, zkopíruj z `pracovni/` i do `dokumenty/archiv/` podle pravidel projektu.
 
 **Doptávání (kroky 1 a 4):** na nic se neptej naprázdno. Ke každé otázce dej zjištění z dat, možnosti a svoje doporučení.
-Vynech, co už víš z dat nebo z `RADA.md`. Na konci vždy nabídni **„Souhlasím se všemi návrhy, pokračuj.“** Odpovědi zapiš
+Vynech, co už víš z dat, z `RADA.md` nebo z úkolů
+projektu, a co si můžeš ověřit sám (přihlášení, hotový soubor). Na konci vždy nabídni **„Souhlasím se všemi návrhy, pokračuj.“** Odpovědi zapiš
 do `RADA.md`, a to rovnou na správné místo: zastaralé rozhodnutí přepiš, nepřidávej pod něj opravu.
 
 ## Krok 0 – Příprava
@@ -105,6 +108,7 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 
 ## Krok 8 – Zvuk
 Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`. Pak spusť
+porovnej začátek a konec každé nahrávky s textem (stačí přepsat prvních a posledních deset vteřin), zavolej
 `podcast.py namluveno podcast/<rod>/<díl>` (zapamatuje texty) a `slep.py <výstup.mp3> <části…>` (znělka a spojení).
 
 ## Krok 9 – Aktualizace
