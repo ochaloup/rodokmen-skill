@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.8 – 13. 12. 2026
+- Seznam odmítnutých věcí se zakládá ze všech dosavadních poslechů řádek po řádku. Výtka je vyřízená, až když věta zmizí ze všech textů.
+
 ## 0.3.7 – 13. 12. 2026
 - Orientační bod: na začátku části, u nového tématu a u velké události zazní rok a kdo z rodiny tehdy žil. Sumář má tabulku „Kdo z nás tehdy žil“, nový příkaz `podcast.py kotvy` to kontroluje.
 

@@ -203,6 +203,8 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    projdi všechny dosavadní `poslech_*.md`; žádná připomínka se nesmí vrátit podruhé.
    **Co uživatel odmítl, oprav hned ve všech textech**, tedy ve scénáři, v návrzích i v sumáři, ne až při příštím přepisu. Stará věta v sumáři se jinak
    do textu vrátí. Zároveň ji zapiš do `<díl>/zakazy.txt` (řádek `výraz | části, kde smí zaznít, nebo nikde | proč`).
+   Seznam zakládej ze všech `poslech_*.md` a odpovědí uživatele od prvního, řádek po řádku, ne jen z poslední zprávy. Do `poslech_N.md` ke každé
+   výtce napiš, kde všude je opravená. „Opraví se při přepisu“ není vyřízeno.
    Zakaž jen to, co řekl: „tady to nedává smysl“ neznamená pryč z celého dílu.
    `podcast.py zakazy podcast/<rod>/<díl>` musí projít před každým odevzdáním.
 9. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. **Po každé opravě porovnej změněné věty se sumářem
