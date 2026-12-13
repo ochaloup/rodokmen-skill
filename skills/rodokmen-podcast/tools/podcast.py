@@ -3,6 +3,7 @@
 python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře Čechy, místo, život lidí, dopad na člověka a rodinu?
 python3 -I podcast.py opakovani <složka dílu>   kde scénář mluví o věcech podrobně vyložených v jiném dílu
 python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
+python3 -I podcast.py zakazy    <složka dílu>   není v dílu něco, co uživatel odmítl (zakazy.txt)?
 python3 -I podcast.py zlozvyky  <složka dílu>   slova a obraty, které se v dílu opakují
 python3 -I podcast.py pomer     <složka dílu>   kolik slov má která vrstva, podle vrstvy.txt
 python3 -I podcast.py mereni    <složka dílu>   změří díl a zapíše ho do podcast/MERENI.csv (viz reference/mereni.md)
@@ -101,6 +102,25 @@ def kontrola(dil):
         celkem += slov
         print(f"{soubor.stem:<34}{slov:>6}{slov / SLOV_ZA_MINUTU:>6.1f}{len(ROK.findall(text)):>6}{len(nova):>12}")
     print(f"celkem {celkem} slov, asi {celkem / SLOV_ZA_MINUTU:.0f} minut")
+
+
+def zakazy(dil):
+    soubor, poruseno = dil / "zakazy.txt", []
+    if not soubor.exists():
+        sys.exit("CHYBA: chybí zakazy.txt, co uživatel v dílu nechce (krok 7).")
+    for radek in soubor.read_text(encoding="utf-8").splitlines():
+        if not radek.strip() or radek.startswith("#"):
+            continue
+        vyraz, kde, proc = (p.strip() for p in radek.split(" | "))
+        for cast in casti(dil):
+            if kde != "nikde" and re.search(kde, cast.stem):
+                continue
+            for veta in re.split(r"(?<=[.!?“])\s+", cast.read_text(encoding="utf-8")):
+                if re.search(vyraz, veta, re.I):
+                    poruseno.append(f"{cast.stem}: {veta[:110]} ({proc})")
+    if poruseno:
+        sys.exit("CHYBA, tohle uživatel nechce:\n" + "\n".join(poruseno))
+    print("Nic, co uživatel odmítl, v dílu není.")
 
 
 def zlozvyky(dil):
@@ -258,13 +278,13 @@ def stav(dil):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "zlozvyky", "pomer", "mereni", "namluveno", "stav"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "zakazy", "zlozvyky", "pomer", "mereni", "namluveno", "stav"):
         sys.exit(__doc__)
     dil = Path(sys.argv[2])
     if sys.argv[1] == "namluveno":
         namluveno(dil, sys.argv[3:])
     else:
-        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "zlozvyky": zlozvyky, "pomer": pomer, "mereni": mereni, "stav": stav}[sys.argv[1]](dil)
+        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "zakazy": zakazy, "zlozvyky": zlozvyky, "pomer": pomer, "mereni": mereni, "stav": stav}[sys.argv[1]](dil)
 
 
 if __name__ == "__main__":

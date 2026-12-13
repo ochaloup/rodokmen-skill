@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.5 – 13. 12. 2026
+- Odmítnuté věci: opravit hned ve všech textech a zapsat do `zakazy.txt`. Nový příkaz `podcast.py zakazy` díl s nimi nepustí dál.
+
 ## 0.3.4 – 13. 12. 2026
 - Událost se vždy jmenuje celá: „po třicetileté válce“, ne „po válce“. Holé zmínky vypíše `podcast.py zlozvyky`.
 - Rok se říká číslem, ne odkazem „ve stejném roce jako …“.

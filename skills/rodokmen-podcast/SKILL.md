@@ -199,6 +199,10 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    (kostel – farnost – majitel panství – co se v něm dá vidět dodnes). Souvislost, která je v pramenech a v textu chybí, doplň.
 8. **Připomínky uživatele** zapisuj při poslechu do `<díl>/poslech_N.md` jako tabulku: co řekl, co se s tím udělalo. Před odevzdáním nové verze
    projdi všechny dosavadní `poslech_*.md`; žádná připomínka se nesmí vrátit podruhé.
+   **Co uživatel odmítl, oprav hned ve všech textech**, tedy ve scénáři, v návrzích i v sumáři, ne až při příštím přepisu. Stará věta v sumáři se jinak
+   do textu vrátí. Zároveň ji zapiš do `<díl>/zakazy.txt` (řádek `výraz | části, kde smí zaznít, nebo nikde | proč`).
+   Zakaž jen to, co řekl: „tady to nedává smysl“ neznamená pryč z celého dílu.
+   `podcast.py zakazy podcast/<rod>/<díl>` musí projít před každým odevzdáním.
 9. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. **Po každé opravě porovnej změněné věty se sumářem
    znovu.** Při žádosti o víc obrazu si autor rád přimyslí drobnost, a škrtáním výhrad vznikají falešné jistoty. Pak doplň `podcast/REJSTRIK.md`.
 
