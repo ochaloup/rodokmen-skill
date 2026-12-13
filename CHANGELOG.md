@@ -6,6 +6,12 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-j – 13. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Web: obce na stránce Statistiky odkazují na stránku o obci; když napsaná není, na časovou osu obce.
+
 ## 0.12.3-i – 13. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import st from '../data/statistiky.json';
+import site from '../data/site.json';
 import { root, href, config } from '../lib/data.js';
 
 const p = st.prehled;
@@ -12,6 +13,15 @@ const groupColor = { 'zemědělství': '#7a9a4a', 'řemeslo': '#8a5a2b', 'doprav
 // jména mohou pocházet z importu GEDCOM – do HTML jen escapovaná
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const person = (r) => `<a href="${href.person(r.slug)}">${esc(r.name)}</a>`;
+const stranky = new Set(Object.keys(import.meta.glob('../generated/stranky/*.md')).map((f) => f.split('/').pop().replace(/\.md$/, '')));
+/** Odkaz na stránku obce: napsaná stránka o obci, jinak její časová osa; null = obec není na mapě nebo je jméno nejednoznačné. */
+const obecHref = (name) => {
+  const podobne = site.places.filter((pl) => pl.name.split(' (')[0] === name);
+  const pl = site.places.find((x) => x.name === name) ?? (podobne.length === 1 ? podobne[0] : null);
+  if (!pl) return null;
+  return stranky.has(pl.page) ? `/stranka/${pl.page}/` : href.place(pl.slug);
+};
+const mista = st.mista.map((m) => ({ ...m, url: obecHref(m.name) }));
 const wedM = st.snatek_vek.M, wedF = st.snatek_vek.F;
 const allWed = [...wedM.list, ...wedF.list];
 const youngestBride = wedF.list[0], oldestGroom = wedM.list[wedM.list.length - 1];
@@ -57,9 +67,9 @@ const youngestBride = wedF.list[0], oldestGroom = wedM.list[wedM.list.length - 1
 
   <h2>Kde se narodili</h2>
   <div class="bars">
-    {st.mista.map((m) => (
+    {mista.map((m) => (
       <div class="bar-row">
-        <span class="lbl">{m.name}</span>
+        <span class="lbl">{m.url ? <a href={m.url}>{m.name}</a> : m.name}</span>
         <span class="bar"><span class="fill" style={`width:${pct(m.count, maxOf(st.mista))}%`}></span></span>
         <span class="val">{m.count}</span>
       </div>
