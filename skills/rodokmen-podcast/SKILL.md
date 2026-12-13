@@ -104,13 +104,19 @@ téma, co se v rodině změnilo, nejsilnější příběhy, slabá místa, délk
 **Téma** patří dílu, ne celé řadě. Je to věcná otázka na dobu, například „jak těžké bylo tehdy získat dům a jak si
 s tím poradila naše rodina“. Vychází z doložených událostí a v dalším díle může být jiné.
 
-**První díl řady** začíná nejstarším předkem, krátce. Na něm vysvětli, jak se předkové hledají, jaké prameny jsou, co v nich
-stojí a proč se dál nedošlo. Je-li jeho vazba nejistá, řekni to. Každý rod to vykládá **na vlastním nálezu a jiným
+**První díl řady musí říct, odkud to všechno víme.** Je to povinná část o nejstarším předkovi, 4–6 minut. Posluchač se z ní dozví:
+- kdo je nejstarší doložený předek, proč zrovna on a jak se k němu došlo, krok za krokem od známých lidí zpátky,
+- jaké prameny o rodině jsou (matriky, pozemkové knihy, soupisy, urbáře, rodinné knihy), k čemu je kdo psal, koho zapsaly
+  a koho vynechaly, od kterého roku jsou a kde dnes leží,
+- proč se staršího předka nejspíš už nedohledá: co začíná pozdě, shořelo, ztratilo se nebo chudé lidi nezapisovalo,
+- co je u něj jisté a co domněnka, kde jsme se spletli a jestli ještě existuje něco, co by pomohlo.
+
+Každý rod to vykládá **na vlastním nálezu a jiným
 způsobem**: obecný úvod, který by šel přehrát i u jiného rodu, je chyba.
 
 ## Krok 5 – Sumář
 Jeden díl = jeden sumář. `python3 -I PODCAST_DIR/tools/podcast.py sumar podcast/<rod>/<díl>` ověří, že každé období má Čechy,
-místo, život lidí, dopad na člověka a rodinu; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec ho porovnej s `podcast/REJSTRIK.md`: co je vyložené
+místo, život lidí, dopad na člověka a rodinu, a že první díl má oddíl „Jak jsme předky našli“; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec ho porovnej s `podcast/REJSTRIK.md`: co je vyložené
 v jiném díle, označ „jen připomenout, viz díl …“. U prvního dílu řady přečti i první díly ostatních rodů a vypiš, které
 části výkladu o pátrání už zazněly a čím se má tenhle lišit.
 
@@ -125,6 +131,7 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 2. Projdi ho podle `pro_autora.md`. U každé části si odpověz: Ví posluchač, jaká je doba a co se děje v Čechách?
    Umí si představit místo a ví, co se tam tehdy dělo? Dozvěděl se, jak lidé žili a co pro ně události znamenaly? Je řečeno, čím se to dotklo rodiny?
    Část, které některá odpověď chybí, se přepíše. Světové dějiny mimo začátek dílu škrtni.
+   U prvního dílu: ví posluchač, jak jsme nejstaršího předka našli, z jakých pramenů a proč starší nejspíš nebude?
    Dál: je dovozené poznat od doloženého? Je pořád jasné, o kom je řeč, kde a kdy?
    Nezůstalo „a proč?“ bez odpovědi? Nepřipisuje lidem pocity nebo jednu společnou
    pohnutku? Porovnej ho s díly ostatních rodů na webu, hlavně úvod: stejný výklad jiným slovem je pořád opakování.

@@ -20,20 +20,30 @@ ROK = re.compile(
 
 
 VRSTVY = ("Čechy", "místo", "jak se žilo", "co to znamenalo pro člověka", "most k rodině")
+HLEDANI = "Jak jsme předky našli"
+KROKY_HLEDANI = ("nejstarší předek", "cesta k němu", "prameny", "proč ne dál", "omyly a nejistoty", "co by ještě pomohlo")
+
+
+def chybi(text, radky):
+    return [r for r in radky if not re.search(rf"^- (?:\*\*)?{r}:(?:\*\*)? *\S", text, re.M)]
 
 
 def sumar(dil):
-    latka = re.search(r"^## 5\..*?(?=^## 6\.)", (dil / "sumar.md").read_text(encoding="utf-8"), re.M | re.S)
+    cely = (dil / "sumar.md").read_text(encoding="utf-8")
+    latka = re.search(r"^## 5\..*?(?=^## 6\.)", cely, re.M | re.S)
     obdobi = re.split(r"^### ", latka.group() if latka else "", flags=re.M)[1:]
+    hledani = [t for t in obdobi if t.startswith(HLEDANI)]
+    obdobi = [t for t in obdobi if t not in hledani]
     if not obdobi:
         sys.exit("CHYBA: oddíl 5 nemá žádné „### Období …“.")
-    chyby = []
+    chyby = [f"{HLEDANI}: chybí „{r}“" for t in hledani for r in chybi(t, KROKY_HLEDANI)]
+    if re.search(r"\bdil: *1\b", cely) and not hledani:
+        chyby.append(f"první díl řady nemá „### {HLEDANI}“")
     for text in obdobi:
         nazev = text.splitlines()[0]
         if not nazev.startswith("Období"):
             chyby.append(f"{nazev}: nadpis má začínat „Období“")
-        chyby += [f"{nazev}: chybí „{v}“" for v in VRSTVY
-                  if not re.search(rf"^- (?:\*\*)?{v}:(?:\*\*)? *\S", text, re.M)]
+        chyby += [f"{nazev}: chybí „{v}“" for v in chybi(text, VRSTVY)]
         if not re.search(r"^#### ", text, re.M):
             chyby.append(f"{nazev}: chybí událost rodiny (####)")
     if chyby:

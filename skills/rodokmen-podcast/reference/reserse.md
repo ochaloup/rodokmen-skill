@@ -26,6 +26,14 @@ Na začátek `DOBA.md` dej 3–4 světové události, které posluchač zná a k
 
 Období bez mostu je mezera v rešerši. Hledej dál, nebo napiš, co se hledalo.
 
+## Jak jsme předky našli (pro první díl)
+Do `PRAMENY.md` sepiš z deníku a dat projektu:
+- cestu k nejstaršímu předkovi po krocích, u každého kroku zápis, který ho dokládá, a jak jistý je,
+- každý pramen o rodině: co to je, kdo a proč ho psal, koho zapsal a koho ne, od kdy do kdy se dochoval, kde leží, co v něm o nás stojí,
+- **hranici:** co starší chybí a proč (kniha začíná pozdě, shořela, ztratila se, podruhy nepsala). Příčinu ztráty doložit, jinak „nevíme“,
+- kde se hledalo marně, omyly a opravy, jména, která vypadala jako předek a nebyla,
+- co se ještě projít dá a jakou má naději.
+
 ## Kde hledat
 Projdi všechno a zapiš i to, co nic nepřineslo.
 - **Projekt:** `data/osoby.py`, `data/pribehy_osob.md`, `data/pribeh.md`, `data/zajimavosti.md`, `data/stranky/`,

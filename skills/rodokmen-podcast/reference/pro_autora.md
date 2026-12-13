@@ -29,7 +29,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Odpovídej na „proč“.** Když někdo prodá, odejde nebo se ožení, posluchač chce vědět proč zrovna tehdy. Když to nevíme,
   řekni, co se tehdy dělo a co lidi k takovému kroku vedlo.
 - **Vyprávěj, co člověk udělal, ne co stojí v papíru.** „Prodal bratrovi chalupu,“ ne „v knize je zápis o prodeji“. O pramenech
-  mluv jen tam, kde je díl o hledání předků, nebo když si prameny odporují.
+  mluv v části „Jak jsme předky našli“ a tam, kde si prameny odporují. V prvním dílu ta část nesmí chybět: kdo je nejstarší
+  předek, jak jsme k němu došli, z jakých zápisů a proč starší nejspíš nenajdeme. Vyprávěj ji jako pátrání, ne jako seznam knih.
 - **Místo ať je vidět.** Krajina, domy, kostel, kolik lidí, co se tam zrovna stalo a co z toho stojí dodnes.
 - **Jak se žilo a proč, vylož pořádně.** Jídlo, dům, robota, daně, válka a víra jsou polovina toho, proč díl posloucháme. Výklad
   pokaždé doveď k rodině. Co s dobou ani s rodinou nesouvisí, vynech. Řekni i to, v čem to jinde nebo podle zažité představy

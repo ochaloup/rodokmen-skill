@@ -55,6 +55,19 @@ kontroluje je `podcast.py sumar`. Pod řádkem může být, kolik odrážek lát
 - most k rodině: příčina / podmínky / souběh – jednou větou, proč tohle vyprávíme u Nováků
 ```
 
+## Vzor „Jak jsme předky našli“ (první díl řady, oddíl 5)
+Vychází z `PRAMENY.md`. Nadpis a názvy řádků zachovej, kontroluje je `podcast.py sumar`. V oddílu 8 navrhni, kde ve vyprávění
+zazní, obvykle u nejstaršího předka. Vykládej na vlastním nálezu rodu, ne obecně.
+```
+### Jak jsme předky našli
+- nejstarší předek: kdo to je, kde a kdy je zapsaný, jak jistá je vazba (D/O, zdroj)
+- cesta k němu: krok 1 … krok 4, u každého zápis, který ho dokládá (D, zdroj)
+- prameny: matriky / pozemková kniha / soupis: kdo je psal a proč, koho vynechal, odkdy jsou, kde leží (K/D, zdroj)
+- proč ne dál: matriky fary začínají 1676, soupis nepsal děti, urbář nepsal podruhy (D, zdroj)
+- omyly a nejistoty: koho jsme měli za předka a proč to neplatí
+- co by ještě pomohlo: co zbývá projít a jakou to má naději
+```
+
 ## Vzor jedné události (oddíl 5)
 Vychází z listu předka. Rodina, místo i čísla jsou smyšlené.
 ```

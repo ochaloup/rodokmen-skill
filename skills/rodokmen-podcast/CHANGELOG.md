@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.2 – 13. 12. 2026
+- První díl řady má povinnou část „Jak jsme předky našli“: nejstarší předek, cesta k němu, prameny, proč se dál nedojde, omyly
+  a co by ještě pomohlo. Podklad vzniká v rešerši jako `PRAMENY.md` a kontrola bez ní sumář nepustí.
+
 ## 0.2.1 – 13. 12. 2026
 - Vrstvy mají různou váhu. Svět je jen pár vět na začátku dílu, Čechy se připomínají v každém období, těžiště je v místě,
   v životě lidí a v rodině.
