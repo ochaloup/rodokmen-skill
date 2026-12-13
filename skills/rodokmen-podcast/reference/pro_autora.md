@@ -14,6 +14,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 2. **Rozlišuj, co je jisté.** `D` a `K` řekni rovnou. `O` vylož na lidech té doby a řekni, že náš předek to nejspíš dělal taky
    a kdy by nemusel. `R` uveď jako rodinné vyprávění. Stačí jedno „nejspíš“, nevysvětluj, proč si nejsi jistý. Jen když na
    dohadu stojí celý příběh nebo příbuzenství, řekni to jednou celou větou. Na dohadu nestav další dohad.
+   „Nevíme“ řekni jen tam, kde by se posluchač sám zeptal, nejvýš jednou dvakrát na část. Jinak řekni, co víme. Výhradou
+   odstavec nekonči.
 3. **Veď posluchače od českých dějin přes místo k člověku.** V každé části musí být jasné, co se zrovna děje v Čechách, co se dělo
    v místě, kde rodina žila, jak tam lidé žili a **co pro ně nařízení nebo událost znamenaly**. Těžiště je v místě, v životě lidí
    a v rodině. Rodina je linka, nikdy nesmí zmizet na dlouho ani ona, ani místo. **Svět jen ukotví: pár vět na začátku dílu**,
@@ -35,6 +37,7 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Jak se žilo a proč, vylož pořádně.** Jídlo, dům, robota, daně, válka a víra jsou polovina toho, proč díl posloucháme. Výklad
   pokaždé doveď k rodině. Co s dobou ani s rodinou nesouvisí, vynech. Řekni i to, v čem to jinde nebo podle zažité představy
   bylo jinak.
+- **Na jednu myšlenku jeden příklad odjinud**, ten nejsilnější, a hned zpátky k rodině. Jméno cizí vsi většinou není potřeba.
 - **Střídej** děj, vysvětlení a krátký citát. Po hustém místě dej klidnější. Co si zaslouží prostor, nezkracuj.
 - Osvědčený začátek: kdo je první a poslední předek dílu a kolik let mezi nimi uplynulo. „A to je tenhle díl.“
 

@@ -26,6 +26,7 @@ ROK = re.compile(
 CISLO = re.compile(
     r"\b(?:\d+|(?:dva|tři|čtyři|pět|šest|sedm|osm|devět)(?:cet|cát|desát|náct)?\w*|deset\w*|jedenáct\w*|čtrnáct\w*|patnáct\w*"
     r"|devatenáct\w*|sto|stě|sta|set|tisíc\w*)\b", re.I)
+NEVIME = re.compile(r"\b(?:nevíme|neví se|neumíme|neříkají?|neuvádí|nikde nestojí|mlčí|(?:se|ho|ji|je) nenaš\w+)\b", re.I)
 HODNOCENI = ("typ", "zmena", "porozumeni", "ztraceno", "bez_opory", "posluchacu", "nit", "pozornost", "vtazeni", "lide", "dejiny",
              "pomer", "dalsi")
 
@@ -134,7 +135,8 @@ def mereni(dil):
     na_5min = slov / (5 * SLOV_ZA_MINUTU)
     radek = {"dil": f"{dil.parent.name}/{dil.name}", "text": hashlib.sha256(" ".join(text.split()).encode()).hexdigest()[:8],
              "datum": date.today().isoformat(), "minut": round(slov / SLOV_ZA_MINUTU),
-             "roky_5min": round(len(ROK.findall(text)) / na_5min, 1), "cisla_5min": round(len(CISLO.findall(text)) / na_5min)}
+             "roky_5min": round(len(ROK.findall(text)) / na_5min, 1), "cisla_5min": round(len(CISLO.findall(text)) / na_5min),
+             "nevime_5min": round(len(NEVIME.findall(text)) / na_5min, 1)}
     if (dil / "vrstvy.txt").exists():
         slova, bez, nejdelsi = dict.fromkeys(PISMENA, 0), 0, 0
         for _, dvojice in odstavce(dil):
@@ -152,7 +154,7 @@ def mereni(dil):
         if set(udaje) - set(HODNOCENI):
             sys.exit(f"hodnoceni.txt: neznámé klíče {sorted(set(udaje) - set(HODNOCENI))}")
         radek |= {k: v.strip() for k, v in udaje.items()}
-    sloupce = ["dil", "text", "datum", "minut", "roky_5min", "cisla_5min", "rodina", "misto_zivot", "cechy", "svet",
+    sloupce = ["dil", "text", "datum", "minut", "roky_5min", "cisla_5min", "nevime_5min", "rodina", "misto_zivot", "cechy", "svet",
                "bez_rodiny_min", *HODNOCENI]
     tabulka = dil.parent.parent / "MERENI.csv"
     radky = list(csv.DictReader(tabulka.open(encoding="utf-8"))) if tabulka.exists() else []

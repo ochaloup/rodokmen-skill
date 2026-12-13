@@ -12,6 +12,7 @@ Jsou tři druhy měření. Když si odporují, platí **posluchač > první posl
 |---|---|---|
 | `roky_5min` | letopočty na pět minut | do 8; nad 12 je to výčet |
 | `cisla_5min` | všechna čísla na pět minut | do 55; nad 75 je to výčet |
+| `nevime_5min` | „nevíme“, „zápis neříká“ a podobné na pět minut | do 2; při 5 to posluchač čeká předem |
 | `rodina`, `misto_zivot`, `cechy`, `svet` (v %) | poměr vrstev | 40–60, 30–50, 5–20, do 3 |
 | `bez_rodiny_min` | nejdelší úsek, kde rodina nezazní | do 4 minut |
 
