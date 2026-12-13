@@ -1,6 +1,7 @@
 # Co je nového ve skillu rodokmen-podcast
 
 ## 0.3.8 – 13. 12. 2026
+- Náhodná shoda dat do dílu nepatří.
 - Seznam odmítnutých věcí se zakládá ze všech dosavadních poslechů řádek po řádku. Výtka je vyřízená, až když věta zmizí ze všech textů.
 
 ## 0.3.7 – 13. 12. 2026

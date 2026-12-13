@@ -42,6 +42,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   bylo jinak.
 - **Jak to v kraji chodilo, řekni obecně a bohatě.** Osudy cizích lidí jménem nevyprávěj, vytáhni z nich pravidlo: „Kdo utekl, uvolnil
   grunt jinému.“ Jméno dostane jen ten, kdo patří k rodině nebo s ní přímo jednal.
+- **Shoda dat není zajímavost.** Že se dvě nesouvisející věci staly ve stejný týden („jedenáct dní před svatbou přišla splátka za oves“),
+  do dílu nepatří. Událost zazní, jen když vysvětluje dobu, nebo se rodiny opravdu dotkla.
 - **Nic nenakousni, co nevysvětlíš.** Zajímavost z pozdější části („nechal si do smlouvy napsat švestky“) předem nezmiňuj, posluchač jí
   bez souvislosti nerozumí. Řekni ji, až na ni přijde čas.
 - **Střídej** děj, vysvětlení a krátký citát. Po hustém místě dej klidnější. Co si zaslouží prostor, nezkracuj.
