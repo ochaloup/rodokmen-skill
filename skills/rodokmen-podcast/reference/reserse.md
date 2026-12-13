@@ -28,7 +28,7 @@ Projdi všechno a zapiš i to, co nic nepřineslo.
    přihlášení platí; uživatele popros, jen když neplatí,
 3. když nejde nic z toho, dej dotazy uživateli k vložení a zapiš, že polovina hledání chybí.
 
-Ptej se na názvy, autory a odkazy, ne na fakta. Žijící osoby a osobní údaje do dotazu nepatří. Odkaz od Gemini může být
+Ptej se na názvy, autory a odkazy, ne na fakta, a v každém dotazu jen na jednu věc. Žijící osoby a osobní údaje do dotazu nepatří. Odkaz od Gemini může být
 vymyšlený, platí, až když se otevře.
 
 **Stahování:** do `pracovni/podcast/<rod>/zdroje/`, archivy a knihovny přes brzdu projektu (`tools/slusne.py`). Přihlášení
