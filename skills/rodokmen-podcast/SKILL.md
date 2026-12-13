@@ -164,7 +164,8 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    `podcast.py pomer podcast/<rod>/<díl>` spočítá podíly slov. Svět je jen v první části,
    v každé části jsou Čechy, místo nebo život i rodina. Hledání se do poměru nepočítá.
 6. **První poslech** novým agentem bez sumáře, viz `reference/mereni.md`. Pak `podcast.py mereni podcast/<rod>/<díl>`.
-7. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
+7. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. **Po každé opravě porovnej změněné věty se sumářem
+   znovu.** Při žádosti o víc obrazu si autor rád přimyslí drobnost, a škrtáním výhrad vznikají falešné jistoty. Pak doplň `podcast/REJSTRIK.md`.
 
 ## Krok 8 – Zvuk
 Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`.
@@ -173,6 +174,8 @@ Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<n
 Osvědčil se model `gemini-3.8-flash-tts` s hlasem **Algieba** (jeden mluvčí, prosinec 2026). Části se vkládají ručně a stahují
 jako WAV. Přes API klíč je totéž placené. Modely, hlasy i limity se mění: před prací ověř, co je právě k dispozici, a nech
 uživatele poslechnout minutu na zkoušku. Celý rod nechej jedním hlasem i modelem, jinak je přechod mezi částmi slyšet.
+
+První část nechej namluvit zkusmo, hned jak je zkontrolovaná. Ukáže tón, tempo a jména, která hlas komolí, dřív než je hotový celek.
 
 Pak:
 1. Porovnej začátek a konec každé nahrávky s textem (stačí přepsat prvních a posledních deset vteřin).

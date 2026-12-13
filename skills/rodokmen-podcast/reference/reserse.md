@@ -11,6 +11,8 @@ Veď je pro každé období, ve kterém rodina žila. Nejvíc práce patří vrs
    řemesla, sousední vsi, německé okolí. Jak místo tehdy vypadalo a co z toho stojí dodnes.
 3. **Život stejného stavu** – jak žil sedlák, chalupník, podruh, řemeslník, voják nebo služka na tomto panství či
    v podobném kraji: bydlení, jídlo, práce v roce, dávky a robota, dluhy, svatba, dědění, stáří, nemoc, víra, škola.
+   **Zvlášť ženy a děti.** Prameny je skoro vynechávají, a bez cíleného hledání z nich v dílu zbudou jen jména: práce doma a na
+   poli, porody, vdovství a věno, služba děvčat, druhé sňatky, kolik dětí se dožilo dospělosti.
 4. **Rodina** – data projektu a originály zápisů.
 
 ## Obrazy doby
@@ -153,7 +155,23 @@ Dělají se dvakrát: na obrazech doby, listech předků a časové ose (konec k
    - U každé události projde otázky z listu předka jako zvědavý příbuzný a chybějící odpovědi **sám dohledá**: výpisky →
      stažené zdroje → pramen jako celek → nové hledání podle oddílu Kde hledat.
    - Odevzdá: chyby | otázka a odpověď se zdrojem | nenalezeno a kde hledal. Samotný text neopravuje.
-2. **Oprava.** Hlavní relace nálezy zkontroluje a zapracuje. Nenalezené zapíše do `OTAZKY.md`.
+   - Projde oddíl „Chyby, které se opakují“ níže.
+2. **Oprava.** Hlavní relace každý závažný nález i každý navržený doplněk ověří v prameni a teprve pak zapracuje. Mýlí se i oponent. Nenalezené zapíše do `OTAZKY.md`.
 3. **Návrat.** Tentýž oponent projde opravený text: je vše vyřešené, nevznikla nová chyba, nezapomnělo se na něco z výpisků?
 4. **Konec**, když kolo nepřinese opravu ani novou odpověď. Obvykle po dvou kolech, nejvýš po čtyřech. Zbylé otázky řekni
    uživateli: kde se hledalo a co by pomohlo.
+
+### Chyby, které se opakují
+Vznikají, i když má každý údaj zdroj a stranu. Hledej je cíleně:
+1. **Cizí místo místo našeho.** Patřila ta ves tehdy k témuž panství? Místopis bývá podle pozdějšího okresu. Případ odjinud řekni
+   jako „na sousedním panství“ a dodej, jestli totéž známe u nás.
+2. **Pravidlo z jiné doby.** U každého „platilo se“, „počítalo se“, „nesmělo se“ napiš, od kdy do kdy to platilo.
+3. **Čísla, která se nedají srovnat.** Nezměnil se mezi dvěma roky způsob počítání, míra nebo měna? Když ano, žádné násobky.
+4. **Průměr kraje proti svědectví z místa.** Přednost má svědectví o našem panství, průměr ukáže rozdíl.
+5. **Vysvětlení, které vyvrací jiný doklad.** Požár nezničil matriky, když starší svazek dodnes existuje.
+6. **Slovo, které přidává viníka.** „Vypálený“ není „vyhořelý“, „vyhnaný“ není „odešel“.
+7. **Dva zápisy, jeden člověk?** Stejné jméno ve dvou pramenech je „nejspíš tentýž“. Koupě „do roka“ jen z letopočtu nevyplývá.
+8. **Sumář si odporuje.** Co oddíl 10 zakazuje, nesmí stát v osách, tabulkách ani v ukázkách tónu. Domněnka v ukázce zní jako fakt.
+
+**Nejlepší obraz místa bývá v prameni, který už máš.** Když období nemá silnou scénu z místa, přečti znovu celý soupis, zprávu
+nebo kroniku, ze kterých se zatím vzal jen řádek o předkovi.

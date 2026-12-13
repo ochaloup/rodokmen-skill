@@ -42,6 +42,12 @@ tema: věcná otázka na dobu, ke které se díl vrací
 ## 12. Změny                    od druhé verze: co je nové a kterých částí scénáře se to týká
 ```
 
+**Stejná jména (oddíl 3).** Když se jméno v dílu opakuje, dej každému pevné označení, které autor drží od začátku do konce
+(„Jan z Loukoviček“, „mladší Jan“, „syn Jan“). Vedlejší osoby téhož jména vynech, nebo je nech beze jména.
+
+**Jedna měna (oddíl 7).** Vyber jednu, ve které se počítají všechny ceny dílu, a ostatní částky do ní převeď. Posluchači se dvě
+měny a tři míry slijí.
+
 ## Vzor období (oddíl 5)
 Vychází z `DOBA.md`. Každé období ho má celý, i když se rodiny dotkl jen nepřímo. Nadpis `### Období` a názvy řádků zachovej,
 kontroluje je `podcast.py sumar`. Pod řádkem může být, kolik odrážek látka unese. Události rodiny jsou pod tím jako `####`.

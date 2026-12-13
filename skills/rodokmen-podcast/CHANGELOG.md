@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.11 – 13. 12. 2026
+- Poučení z tvorby prvního dílu: osm chyb, které se opakují i u údajů se zdrojem, ověřování nálezů oponenta, zvlášť hledat život
+  žen a dětí, pevná označení lidí stejného jména, jedna měna v dílu, znovu kontrolovat po každé opravě, zkušební namluvení.
+
 ## 0.2.10 – 13. 12. 2026
 - Kontrola jazykových zlozvyků scénáře: nový příkaz `podcast.py zlozvyky` a postup v kroku 7.
 
