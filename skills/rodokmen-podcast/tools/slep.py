@@ -1,4 +1,6 @@
-"""Použití: python3 -I slep.py <vystup.mp3> <cast1.wav> <cast2.wav> ..."""
+"""Použití: python3 -I slep.py [--znelka <soubor>] <vystup.mp3> <cast1.wav> <cast2.wav> ...
+
+Bez --znelka se použije vestavěná: závěr Menuetu G dur na cembalo, asi 5 vteřin."""
 import subprocess
 import sys
 
@@ -63,16 +65,24 @@ def rms(x):
     return np.sqrt(np.mean(x ** 2))
 
 
+def decode(path):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ar", str(SR),
+                          "-ac", "1", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768
+
+
 def main():
-    out_path, parts = sys.argv[1], sys.argv[2:]
-    speech = []
-    for path in parts:
-        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ar", str(SR),
-                              "-ac", "1", "-"], capture_output=True, check=True).stdout
-        speech.append(np.frombuffer(raw, dtype=np.int16).astype(np.float64) / 32768)
+    args = sys.argv[1:]
+    own_jingle = None
+    if args[:1] == ["--znelka"]:
+        own_jingle, args = args[1], args[2:]
+    if len(args) < 2:
+        sys.exit(__doc__)
+    out_path, parts = args[0], args[1:]
+    speech = [decode(path) for path in parts]
     rng = np.random.default_rng(1)
     target = rms(np.concatenate(speech)) * 10 ** (-JINGLE_DB_BELOW_SPEECH / 20)
-    tune = jingle([15, 16], rng)
+    tune = decode(own_jingle) if own_jingle else jingle([15, 16], rng)
     tune *= target / rms(tune)
     gap = np.zeros(int(0.8 * SR))
     seq = [tune, gap]

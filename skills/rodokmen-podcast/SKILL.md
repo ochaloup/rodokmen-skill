@@ -72,6 +72,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `podcast/<rod>/NAVAZAT.md` | stav práce, další kroky a kde co je. Přepiš ho po každém kroku a před koncem práce, ať jde navázat po pádu |
 | `podcast/MERENI.csv` | měření všech dílů všech rodů |
 | `podcast/REJSTRIK.md` | který díl kterého rodu co vysvětluje podrobně a jaká věta stačí jinde; jeden pro všechny rody |
+| `podcast/ZNELKA.md`, `znelka.wav` | jaká znělka platí pro celý rodokmen a odkud je; soubor jen u vlastní znělky |
 | `pracovni/podcast/<rod>/zdroje/` | stažené originály; není v gitu ani v záloze |
 
 Všechno o konkrétní rodině patří do jejího projektu, nikdy do tohoto skillu. Prameny, na kterých díl stojí, zkopíruj z `pracovni/` i do `dokumenty/archiv/` podle pravidel projektu.
@@ -90,6 +91,13 @@ do `RADA.md`, a to rovnou na správné místo: zastaralé rozhodnutí přepiš, 
 
 ## Krok 1 – Doptání, kolo první
 Rod a větev, představa o dílech, podrobné díly, rodinná vyprávění, citlivé věci.
+
+**Znělka (jingle):** hraje na začátku dílu a jako přechod mezi částmi. Autora se zeptej jednou, u prvního podcastu rodokmenu:
+jaký styl (dobová hudba, lidová, klidná, žádná), jaký nástroj, jak dlouhá (doporuč 3–6 vteřin) a jestli má v ruce vlastní nahrávku.
+Pak najdi 2–3 ukázky a nech ho vybrat poslechem. Jen volné dílo nebo volná licence, a to **i u nahrávky**, nejen u skladby; autora a licenci zapiš.
+- **Výchozí: jedna znělka pro celý rodokmen**, pro všechny díly a všechny rody. Jinou dej, jen když si o ni autor řekne.
+- Neřekne-li nic, platí vestavěná v `slep.py`: závěr Menuetu G dur (Petzold, volné dílo) na syntetické cembalo, asi 5 vteřin.
+- Vlastní ulož jako `podcast/znelka.wav`. Popis, původ a rozhodnutí patří do `podcast/ZNELKA.md`, oba soubory platí pro všechny rody.
 
 ## Krok 2 – Rešerše
 Nejdůležitější a nejdelší krok, nezkracuj ho. Dějiny, místo a život té doby se zkoumají stejně důkladně jako rodina. Končí obrazy doby,
@@ -168,7 +176,7 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    znovu.** Při žádosti o víc obrazu si autor rád přimyslí drobnost, a škrtáním výhrad vznikají falešné jistoty. Pak doplň `podcast/REJSTRIK.md`.
 
 ## Krok 8 – Zvuk
-Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`.
+Uživatel části namluví v převodníku textu na řeč a stáhne nahrávky kamkoli.
 
 **Doporučení: Google AI Studio**, zdarma v prohlížeči po přihlášení účtem Google, https://aistudio.google.com/generate-speech.
 Osvědčil se model `gemini-3.8-flash-tts` s hlasem **Algieba** (jeden mluvčí, prosinec 2026). Části se vkládají ručně a stahují
@@ -177,10 +185,18 @@ uživatele poslechnout minutu na zkoušku. Celý rod nechej jedním hlasem i mod
 
 První část nechej namluvit zkusmo, hned jak je zkontrolovaná. Ukáže tón, tempo a jména, která hlas komolí, dřív než je hotový celek.
 
-Pak:
-1. Porovnej začátek a konec každé nahrávky s textem (stačí přepsat prvních a posledních deset vteřin).
-2. `podcast.py namluveno podcast/<rod>/<díl>` zapamatuje texty, ke kterým je zvuk hotový.
-3. `slep.py <výstup.mp3> <části…>` přidá znělku a spojí části.
+### Slepení dílu
+Má to být rychlé, celý přepis nedělej. Zeptej se jen, kam uživatel nahrávky stáhl; na jménech souborů a pořadí nezáleží.
+1. `python PODCAST_DIR/tools/nahravky.py podcast/<rod>/<díl> <model> <nahrávky…>` přepíše prvních a posledních deset vteřin každé nahrávky,
+   pozná podle nich část, vynechá stejné soubory a uloží je jako `zvuk/<název části>.wav`. Když něco chybí, nesedí nebo je
+   část namluvená dvakrát různě, neuloží nic a vypíše proč. Přepisy přelétni očima: utržený konec řekni uživateli.
+   Potřebuje `faster-whisper` a `ffmpeg`; `<model>` je název (`large-v3-turbo`) nebo složka už staženého modelu. Kde je na
+   tomto počítači, patří do poznámek projektu, ne sem.
+2. `python3 -I PODCAST_DIR/tools/podcast.py namluveno podcast/<rod>/<díl>` zapamatuje texty, ke kterým je zvuk hotový.
+3. `python3 -I PODCAST_DIR/tools/slep.py podcast/<rod>/<díl>/<název>.mp3 podcast/<rod>/<díl>/zvuk/*.wav` spojí části v pořadí čísel, na začátek a mezi ně
+   dá znělku podle `podcast/ZNELKA.md` a vypíše časy kapitol. Vlastní znělku přidej jako `--znelka podcast/znelka.wav` hned za
+   `slep.py`, hlasitost se srovná sama. Potřebuje `ffmpeg` a `numpy`.
+4. Ověř, že délka odpovídá součtu částí, a pošli uživateli cestu k souboru a časy kapitol.
 
 **Po poslechu každého dílu** polož uživateli otázky z `reference/mereni.md`, zapiš známky a znovu spusť `podcast.py mereni`.
 Než začneš další díl nebo další rod, přečti `podcast/MERENI.csv` a podle `mereni.md` rozhodni, které nejvýš dvě věci změnit.

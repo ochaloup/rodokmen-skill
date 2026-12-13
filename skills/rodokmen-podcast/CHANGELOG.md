@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.13 – 13. 12. 2026
+- Znělka: na styl a délku se ptáme autora, výchozí je jedna pro celý rodokmen; `slep.py --znelka` vezme vlastní soubor.
+- Návod na slepení dílu a nový nástroj `nahravky.py`: pozná stažené nahrávky podle začátku a konce a uloží je pod názvy částí.
+
 ## 0.2.12 – 13. 12. 2026
 - Život žen a dětí je povinná část každého období, hlídá ji `podcast.py sumar`. Díl může mít až hodinu, když to látka potřebuje.
 
