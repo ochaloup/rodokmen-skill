@@ -29,7 +29,7 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   proč mu to říkáš.
 - **Téma dílu je věcná otázka** („jak těžké bylo tehdy získat dům“). Zazní brzy, vrací se a na konci dostane odpověď.
 - **Od velkého k malému.** Každé nové období otevři několika větami o Čechách, pak kraj, ves, obyčejný den, a tak dojdi k předkovi.
-  Opři se o to, co posluchač zná ze školy, a přidej, co neví. Dobu vyprávěj jako děj, ne jako výčet letopočtů. Když se něco
+  Opři se o to, co posluchač zná ze školy, a přidej, co neví. Dobu vyprávěj jako děj, ale vždy s rokem: bez něj posluchač neví, kde v dějinách je. U každé změny (nový pán, odměna, pád, zákaz) řekni aspoň jednou větou proč. Když se něco
   dělo jen ve stejné době, řekni to tak („Téhož jara, kdy…“), příčinu si nevymýšlej.
 - **Odpovídej na „proč“.** Když někdo prodá, odejde nebo se ožení, posluchač chce vědět proč zrovna tehdy. Když to nevíme,
   řekni, co se tehdy dělo a co lidi k takovému kroku vedlo.
@@ -71,7 +71,7 @@ Orientační míra. Je to pomůcka, ne pravidlo. Kvůli ní nic dobrého nevyhaz
 | | v jednom místě | na 5 minut |
 |---|---|---|
 | nová jména | jedno ve větě | asi 3 |
-| letopočty | jeden nový v odstavci | opakovat co nejčastěji, nových málo |
+| letopočty | každá událost a každý zlom v životě hlavní postavy má svůj rok | den a měsíc jen výjimečně; „za dva roky“ rok nenahradí, když od posledního letopočtu uběhlo víc vět |
 | převod peněz nebo míry | jeden | asi 1 |
 
 ## Jazyk a převod na řeč

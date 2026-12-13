@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.2 – 13. 12. 2026
+- Letopočty se nevynechávají: každá událost i zlom v životě hlavní postavy má rok. U každé změny, třeba nového pána, patří věta proč.
+
 ## 0.3.1 – 13. 12. 2026
 - Vysvětlená událost má mít i roky obratů a říct, co její konec znamenal pro naši zemi. Bez toho autor scénáře musel místo důvodu napsat prázdnou větu.
 - Svět se říká obecně: dvě tři velké změny století, bez jmen a drobných příběhů.
