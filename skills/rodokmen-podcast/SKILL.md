@@ -174,6 +174,8 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    dopadlo, co to udělalo s krajem.** Chybí-li odpověď, doplň ji. Agent ani ty to sami nepoznáte, dějiny znáte; proto po jedné a písemně do `kontrola.md`.
    U prvního dílu: ví posluchač, jak jsme nejstaršího předka našli, z jakých pramenů a proč starší nejspíš nebude?
    Dál: je dovozené poznat od doloženého? Je pořád jasné, o kom je řeč, kde a kdy?
+   **Orientační body:** `podcast.py kotvy podcast/<rod>/<díl>` najde části, které nezačínají rokem a někým z rodiny, a úseky, kde
+   to dlouho nezaznělo. Pak projdi každý přechod na jiné téma a každou velkou událost sám: ví posluchač, který je rok a kdo z našich tehdy žil?
    Nezůstalo „a proč?“ bez odpovědi? Nepřipisuje lidem pocity nebo jednu společnou
    pohnutku?
 3. **Opakování.** `python3 -I PODCAST_DIR/tools/podcast.py opakovani podcast/<rod>/<díl>` vypíše místa, kde se mluví o věcech

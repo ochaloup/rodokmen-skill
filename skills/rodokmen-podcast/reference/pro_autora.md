@@ -48,12 +48,16 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - Osvědčený začátek: kdo je první a poslední předek dílu a kolik let mezi nimi uplynulo. „A to je tenhle díl.“
 
 ## Aby se posluchač neztratil
-- **Ukotvuj pořád:** kdo to je, čí je syn nebo bratr, kolik mu je, kde je doma a který je rok. Na začátku každé části, pokaždé,
-  když na scénu přijde člověk, a po každém skoku **řekni letopočet znovu**, i když už zazněl. Pokaždé trochu jinak. Připomínání je vítané, vycpávka ne.
+- **Orientační bod: rok + událost + kdo z rodiny tehdy žil.** Jedna věta, ať posluchač ví, kde v čase je a u koho z našich:
+  „Bylo to roku šestnáct set padesát tři, pět let po třicetileté válce. Petrovi by bylo devětačtyřicet, jestli ještě žil.“
+  - **Kdy:** v prvních větách každé části, při přechodu na jiné téma, po skoku v čase a u každé velké události. Jinak vydrží
+    minutu dvě, nepřidávej ho do každého odstavce.
+  - **Kdo:** jeden člověk, nejvýš dva, a v jakém věku nebo chvíli života („mladší Jan byl ještě kluk“). Ne výčet, kdo všechno žil. Když o
+    nikom nevíme, řekni posledního známého. Kdo to je, bereš ze sumáře, oddíl 4 „Kdo z nás tehdy žil“.
+  - **Rok číslem, i když už zazněl.** „Dva roky po soupisu“, „ve stejném roce jako soused“ nebo „toho roku“ samo nestačí. Pokaždé to řekni trochu jinak.
+- **U člověka, který přijde na scénu,** řekni, čí je syn nebo bratr, kolik mu je a kde je doma.
 - **Událost vždy pojmenuj.** Ne „po válce“, ale „po třicetileté válce“ nebo „za sedmileté války“. Platí to i pro povstání, mír, hlad, soupis
   a nařízení, a to i když jsi o nich mluvil před chvílí. Holé „válka“ smí stát jen hned za větou, která ji jménem řekla.
-- **Rok řekni číslem, ne odkazem.** „Ve stejném roce jako soused“, „rok předtím“ nebo „toho roku“ posluchači nic neřekne, když letopočet
-  nezazněl ve větě těsně před tím. Místo toho: „Roku šestnáct set padesát jedna byl podruhem i …“.
 - **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny, odhad
   („necelou hodinu chůze“) stačí.
 - **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,

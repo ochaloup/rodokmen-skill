@@ -3,6 +3,7 @@
 python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře Čechy, místo, život lidí, dopad na člověka a rodinu?
 python3 -I podcast.py opakovani <složka dílu>   kde scénář mluví o věcech podrobně vyložených v jiném dílu
 python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
+python3 -I podcast.py kotvy     <složka dílu>   ví posluchač na začátku částí i během nich, jaký je rok a kdo z rodiny žil?
 python3 -I podcast.py zakazy    <složka dílu>   není v dílu něco, co uživatel odmítl (zakazy.txt)?
 python3 -I podcast.py zlozvyky  <složka dílu>   slova a obraty, které se v dílu opakují
 python3 -I podcast.py pomer     <složka dílu>   kolik slov má která vrstva, podle vrstvy.txt
@@ -32,9 +33,10 @@ CISLO = re.compile(
 NEVIME = re.compile(r"\b(?:nevíme|neví se|neumíme|neříkají?|neuvádí|nikde nestojí|mlčí|(?:se|ho|ji|je) nenaš\w+)\b", re.I)
 CASTKA = re.compile(r"\b(?:kop(?:a|y|u|ou|ách|ami)?|zlat(?:ý|ých|é|ými)|krejcar\w*|groš\w*|korun\w*)\b", re.I)
 KUPNI_SILA = re.compile(r"\b(?:kr[aá]v\w*|mzd\w*|vydělal\w*|měsíc\w* práce|rok\w* práce|dn\w* práce)\b", re.I)
-ODKAZ_NA_ROK = re.compile(r"ve? (?:stejném|témž|tom) roce|(?:téhož|toho) roku|rok (?:předtím|nato|poté)|\bo \w+ (?:rok|roky|let) později", re.I)
+ODKAZ_NA_ROK = re.compile(r"ve? (?:stejném|témž|tom) roce|(?:téhož|toho) roku|rok (?:předtím|nato|poté)|(?:rok|roky|let) (?:po|před) (?!konc)|\bo \w+ (?:rok|roky|let) později", re.I)
 BEZ_JMENA = re.compile(r"\b(?:válk|válc|válek|povstání|mír(?:u|em)?\b)", re.I)
 JMENO_UDALOSTI = re.compile(r"třicetilet|sedmilet|světov|slezsk|prusk|napoleon|dědictví|selské", re.I)
+ZACATEK_SLOV = 70
 VATA = ("tedy", "totiž", "přitom", "ovšem", "však", "vlastně", "nejspíš", "možná", "asi", "prý", "přesto", "také", "ještě")
 HODNOCENI = ("typ", "zmena", "porozumeni", "ztraceno", "bez_opory", "posluchacu", "nit", "pozornost", "vtazeni", "lide", "dejiny",
              "pomer", "vyhrady", "dalsi", "poslech")
@@ -71,6 +73,8 @@ def sumar(dil):
         chyby += [f"{nazev}, {jmeno}: chybí „{r.split('[')[0]}“" for jmeno, telo in udalosti for r in chybi(telo, UDALOST)]
         if not re.search(r"^#### (?!Událost:)", text, re.M):
             chyby.append(f"{nazev}: chybí událost rodiny (####)")
+    if not re.search(r"^- jména pro kontrolu: \S", cely, re.M):
+        chyby.append("oddíl 4: chybí „### Kdo z nás tehdy žil“ s řádkem „- jména pro kontrolu: …“")
     if not re.search(r"^- \*\*Kupní síla", cely, re.M):
         chyby.append("oddíl 7: chybí „- **Kupní síla <roky>:** …“")
     if not (dil / "co_bylo_drive.md").exists():
@@ -102,6 +106,26 @@ def kontrola(dil):
         celkem += slov
         print(f"{soubor.stem:<34}{slov:>6}{slov / SLOV_ZA_MINUTU:>6.1f}{len(ROK.findall(text)):>6}{len(nova):>12}")
     print(f"celkem {celkem} slov, asi {celkem / SLOV_ZA_MINUTU:.0f} minut")
+
+
+def kotvy(dil):
+    m = re.search(r"^- jména pro kontrolu: (.+)$", (dil / "sumar.md").read_text(encoding="utf-8"), re.M)
+    if not m:
+        sys.exit("CHYBA: sumář nemá v oddílu 4 „### Kdo z nás tehdy žil“ s řádkem „- jména pro kontrolu: …“.")
+    rodina, chyby = re.compile(m[1].strip()), []
+    for cast in casti(dil):
+        text = cast.read_text(encoding="utf-8")
+        zacatek = " ".join(text.split()[:ZACATEK_SLOV])
+        for co, vyraz in (("rok", ROK), ("někdo z rodiny", rodina)):
+            if not vyraz.search(zacatek):
+                chyby.append(f"{cast.stem}: na začátku chybí {co}: „{zacatek[:90]}…“")
+            mista = [0] + [len(text[:n.start()].split()) for n in vyraz.finditer(text)] + [len(text.split())]
+            for a, b in zip(mista, mista[1:]):
+                if b - a > 2 * SLOV_ZA_MINUTU:
+                    chyby.append(f"{cast.stem}: {(b - a) / SLOV_ZA_MINUTU:.1f} min nezazní {co}, od „{' '.join(text.split()[a:a + 10])}…“")
+    if chyby:
+        sys.exit("DOPLNIT ORIENTACI:\n" + "\n".join(chyby))
+    print("Každá část začíná rokem a někým z rodiny a nikde nechybí déle než dvě minuty.")
 
 
 def zakazy(dil):
@@ -278,13 +302,13 @@ def stav(dil):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "zakazy", "zlozvyky", "pomer", "mereni", "namluveno", "stav"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "kotvy", "zakazy", "zlozvyky", "pomer", "mereni", "namluveno", "stav"):
         sys.exit(__doc__)
     dil = Path(sys.argv[2])
     if sys.argv[1] == "namluveno":
         namluveno(dil, sys.argv[3:])
     else:
-        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "zakazy": zakazy, "zlozvyky": zlozvyky, "pomer": pomer, "mereni": mereni, "stav": stav}[sys.argv[1]](dil)
+        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "kotvy": kotvy, "zakazy": zakazy, "zlozvyky": zlozvyky, "pomer": pomer, "mereni": mereni, "stav": stav}[sys.argv[1]](dil)
 
 
 if __name__ == "__main__":

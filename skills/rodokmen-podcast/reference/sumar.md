@@ -32,6 +32,8 @@ tema: věcná otázka na dobu, ke které se díl vrací
 ## 3. Kdo je kdo a kde je doma  předci, příbuzní, sousedé (věk, dům, vztah, výslovnost jména); vsi a vzdálenosti
 ## 4. Časová osa                tabulka: rok | Čechy | kraj a panství | rodina (věky)
                                a co posluchač zná ze školy
+                               a pod tím „### Kdo z nás tehdy žil“: ke každé velké události jeden, nejvýš dva předci a jejich věk nebo chvíle života,
+                               nad tabulkou řádek „- jména pro kontrolu: …“ (výraz se jmény rodiny, bez cizích jmenovců)
 ## 5. Látka                     po obdobích: nejdřív obraz doby, pak předci a události, viz vzory
 ## 6. Jak se tehdy žilo         co platí pro celý díl: dům, jídlo, práce, dávky, peníze, svatba, dědění, nemoc, víra; koho se to týkalo a koho ne
 ## 7. Míry a peníze             každé číslo z dílu a jeho převody; pro každou dobu řádek „- **Kupní síla <roky>:** …“ (kráva, roční mzda čeledína)

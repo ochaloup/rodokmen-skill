@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.7 – 13. 12. 2026
+- Orientační bod: na začátku části, u nového tématu a u velké události zazní rok a kdo z rodiny tehdy žil. Sumář má tabulku „Kdo z nás tehdy žil“, nový příkaz `podcast.py kotvy` to kontroluje.
+
 ## 0.3.6 – 13. 12. 2026
 - První poslech má nový úkol „A proč mi to říkáš?“: po každé části vypsat věci, které zazněly bez vysvětlení. Na zkoušku, porovná se s výtkami uživatele.
 
