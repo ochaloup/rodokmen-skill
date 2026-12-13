@@ -1,6 +1,6 @@
 """Kontrola a stav dílu podcastu.
 
-python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře svět, Čechy, místo, život lidí a rodinu?
+python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře Čechy, místo, život lidí, dopad na člověka a rodinu?
 python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
 python3 -I podcast.py namluveno <složka dílu> [část…]   zapamatuje texty, ke kterým je hotový zvuk
 python3 -I podcast.py stav      <složka dílu>   co je potřeba znovu namluvit
@@ -19,7 +19,7 @@ ROK = re.compile(
     r"\b(?:(?:čtrnáct|patnáct|šestnáct|sedmnáct|osmnáct|devatenáct) set|1[4-9]\d\d\b|20\d\d\b)", re.I)
 
 
-VRSTVY = ("svět", "Čechy", "místo", "jak se žilo", "most k rodině")
+VRSTVY = ("Čechy", "místo", "jak se žilo", "co to znamenalo pro člověka", "most k rodině")
 
 
 def sumar(dil):
@@ -38,7 +38,7 @@ def sumar(dil):
             chyby.append(f"{nazev}: chybí událost rodiny (####)")
     if chyby:
         sys.exit("CHYBA:\n" + "\n".join(chyby))
-    print(f"{len(obdobi)} období, každé má svět, Čechy, místo, život lidí i rodinu.")
+    print(f"{len(obdobi)} období, každé má Čechy, místo, život lidí, dopad na člověka i rodinu.")
 
 
 def casti(dil):

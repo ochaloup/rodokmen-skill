@@ -5,8 +5,8 @@ description: Příprava rodinného podcastu z rodokmenu. Projde data projektu, u
 
 # Podcast o rodu
 
-Podcast vede **od velkých dějin k osobním příběhům**. Posluchač se dozví, co se dělo v Evropě a v Čechách, co se dělo
-v místě, kde rodina žila, jak tehdy lidé žili a jak to dolehlo na jednu rodinu. Rodina je linka, která ho dějinami provede.
+Podcast vede **od českých dějin přes místo k osobním příběhům**. Posluchač se dozví, co se dělo v Čechách, co se dělo v místě,
+kde rodina žila, jak tam lidé žili a co pro ně nařízení a události doby znamenaly. Rodina je linka, která ho tím provede.
 Posluchači jsou příbuzní, kteří mají dějepis ze základní nebo střední školy. Skill k němu připraví **sumář dílu**: podrobný podklad, ze kterého scénář napíše jiný model.
 
 Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidlům dat a šetrnosti k archivům).
@@ -22,10 +22,19 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 ## Zásady
 1. **Všechno má zdroj, který jsi stáhl a přečetl.** Shrnutí, odpověď Gemini ani paměť zdroj nejsou. Co zdroj nemá,
    je otevřená otázka.
-2. **Od velkých dějin přes místo k člověku. Povinné v každém období dílu:** svět a Čechy → dějiny místa (ves, panství,
-   městečko, kraj) → jak tam lidé téhož stavu žili → co udělal náš předek. Posluchač si má umět představit širší kontext i to
-   místo. Doba a místo nejsou tabulka ani úvodní odstavec, vyprávějí se v celém dílu. **Chybí-li některá ze čtyř vrstev,
-   sumář ani scénář není hotový** a vrací se do rešerše. Dvě chyby jsou stejně velké:
+2. **Od dějin k člověku, s různou vahou vrstev:**
+
+   | Vrstva | Kolik jí je | K čemu je |
+   |---|---|---|
+   | **Svět** | pár vět na začátku dílu, dál už ne | ukotví posluchače: „V té době vládl ve Francii Ludvík XIV.“ |
+   | **Čechy** | krátce v každém období | připomenou, jaká je doba: kdo vládl, co nařídil, válka, daně, víra, úroda |
+   | **Místo a kraj** | podrobně | ves, panství, městečko: co se tam stalo, jak to tam vypadalo, kdo tam byl pánem |
+   | **Život člověka a rodina** | podrobně, těžiště dílu | jak žil, co pro něj nařízení nebo událost znamenaly, co udělal náš předek |
+
+   Svět je pro posluchače daleko, proto se k němu díl nevrací. Válka, která prošla krajem, patří k Čechám a k místu. U každého
+   nařízení a události řekni, **co to znamenalo pro obyčejného člověka**: kolik platil, co musel, co nesměl, co mu přišlo do vsi.
+   Chybí-li v některém období Čechy, místo, život lidí nebo rodina, sumář ani scénář není hotový a vrací se do rešerše.
+   Dvě chyby jsou stejně velké:
    - **samá rodina:** smlouvy, částky a data, ale posluchač neví, v jaké době je a proč se to děje,
    - **samé dějiny:** výklad nebo cizí příběhy, ve kterých se rodina ztratí.
 3. **Linkou je jedna rodina.** Jeden rod, jeho přímí předci a jejich nejbližší. Vedlejší rod jen tam, kde se s hlavním potká.
@@ -100,8 +109,8 @@ stojí a proč se dál nedošlo. Je-li jeho vazba nejistá, řekni to. Každý r
 způsobem**: obecný úvod, který by šel přehrát i u jiného rodu, je chyba.
 
 ## Krok 5 – Sumář
-Jeden díl = jeden sumář. `python3 -I PODCAST_DIR/tools/podcast.py sumar podcast/<rod>/<díl>` ověří, že každé období má všechny
-čtyři vrstvy; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec ho porovnej s `podcast/REJSTRIK.md`: co je vyložené
+Jeden díl = jeden sumář. `python3 -I PODCAST_DIR/tools/podcast.py sumar podcast/<rod>/<díl>` ověří, že každé období má Čechy,
+místo, život lidí, dopad na člověka a rodinu; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec ho porovnej s `podcast/REJSTRIK.md`: co je vyložené
 v jiném díle, označ „jen připomenout, viz díl …“. U prvního dílu řady přečti i první díly ostatních rodů a vypiš, které
 části výkladu o pátrání už zazněly a čím se má tenhle lišit.
 
@@ -113,9 +122,9 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 
 ## Krok 7 – Kontrola scénáře
 1. Přečti díl celý a porovnej se sumářem. Tvrzení, které v něm není, najdi ve zdroji a do sumáře doplň, nebo škrtni.
-2. Projdi ho podle `pro_autora.md`. U každé části si odpověz: Ví posluchač, jaká je doba a co se děje ve světě a v Čechách?
-   Umí si představit místo a ví, co se tam tehdy dělo? Dozvěděl se, jak lidé žili? Je řečeno, čím se to dotklo rodiny?
-   Část, které některá odpověď chybí, se přepíše.
+2. Projdi ho podle `pro_autora.md`. U každé části si odpověz: Ví posluchač, jaká je doba a co se děje v Čechách?
+   Umí si představit místo a ví, co se tam tehdy dělo? Dozvěděl se, jak lidé žili a co pro ně události znamenaly? Je řečeno, čím se to dotklo rodiny?
+   Část, které některá odpověď chybí, se přepíše. Světové dějiny mimo začátek dílu škrtni.
    Dál: je dovozené poznat od doloženého? Je pořád jasné, o kom je řeč, kde a kdy?
    Nezůstalo „a proč?“ bez odpovědi? Nepřipisuje lidem pocity nebo jednu společnou
    pohnutku? Porovnej ho s díly ostatních rodů na webu, hlavně úvod: stejný výklad jiným slovem je pořád opakování.

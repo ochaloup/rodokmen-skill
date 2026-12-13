@@ -1,5 +1,10 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.1 – 13. 12. 2026
+- Vrstvy mají různou váhu. Svět je jen pár vět na začátku dílu, Čechy se připomínají v každém období, těžiště je v místě,
+  v životě lidí a v rodině.
+- Nový povinný řádek období „co to znamenalo pro člověka“: co u lidí na vsi způsobilo nařízení, daň, válka nebo událost v kraji.
+
 ## 0.2.0 – 13. 12. 2026
 - Podcast vede od velkých dějin k osobním příběhům. Platí to teď pro celý postup: vymezení dílů, rešerši, sumář, pokyny
   autorovi i kontrolu. První verze to měla jen jako radu a sumář sklouzl k samým smlouvám a částkám.

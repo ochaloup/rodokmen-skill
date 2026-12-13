@@ -3,9 +3,10 @@
 Cíl: tolik ověřené látky, aby autor vybíral a nemusel nic vymýšlet.
 
 ## Čtyři vrstvy
-Všechny čtyři jsou stejně důležité. Veď je pro každé období, ve kterém rodina žila.
-1. **Čechy a svět** – velké události z `dejepis.md`: co se stalo, proč, kdo vládl, co nařídil a čím se to dotklo vesnice
+Veď je pro každé období, ve kterém rodina žila. Nejvíc práce patří vrstvám 2 až 4.
+1. **Čechy** – velké události z `dejepis.md`: co se stalo, proč, kdo vládl, co nařídil a čím se to dotklo vesnice
    (daně, vojsko, odvody, víra, robota, ceny, obchod, podnebí).
+   Světové dějiny jen 3–4 opěrné body na celý díl, podrobně se nezkoumají.
 2. **Dějiny místa** – ves, panství, městečko a kraj: vrchnost, vojska, požáry, hlad, nemoci, úřady, cesty, trhy, kostel, škola,
    řemesla, sousední vsi, německé okolí. Jak místo tehdy vypadalo a co z toho stojí dodnes.
 3. **Život stejného stavu** – jak žil sedlák, chalupník, podruh, řemeslník, voják nebo služka na tomto panství či
@@ -13,12 +14,13 @@ Všechny čtyři jsou stejně důležité. Veď je pro každé období, ve kter�
 4. **Rodina** – data projektu a originály zápisů.
 
 ## Obrazy doby
-Do `DOBA.md` napiš pro každé období dílu (obvykle 5–8, asi po jedné generaci) obraz doby, všechno se zdroji:
-- **Svět a Evropa:** co se dělo a proč, jedna věc, kterou posluchač zná, a jedna, která ho překvapí.
+Na začátek `DOBA.md` dej 3–4 světové události, které posluchač zná a které mu řeknou, kdy jsme. Pak napiš pro každé období dílu (obvykle 5–8, asi po jedné generaci) obraz doby, všechno se zdroji:
 - **Čechy:** kdo vládl, co nařídil, válka nebo mír, daně, víra, úroda a ceny.
 - **Místo:** co se v té době stalo ve vsi, na panství a v kraji, co sem dolehlo z velkých dějin a jak to tam vypadalo (krajina, domy,
   kostel, kolik lidí). Drobné místní události hledej zvlášť, velké dějiny je nenahradí.
 - **Jak se žilo:** obyčejný den a rok člověka stejného stavu.
+- **Co to znamenalo pro člověka:** ke každému nařízení a události: kolik platil, kolik dní pracoval, co musel hlásit, co nesměl,
+  kdo u něj bydlel, o co přišel, jak se tomu dalo vyhnout. Nejlépe na doloženém případu z panství.
 - **Most k rodině:** čím se to dotklo našeho předka. Označ ho: **příčina** (zdroj to říká), **podmínky** (týkalo se to všech jeho
   stavu, tedy nejspíš i jeho), **souběh** (jen stejný rok). I souběh je dobrý, když se tak řekne: „Téhož jara, kdy…“.
 
@@ -138,7 +140,7 @@ Dělají se dvakrát: na obrazech doby, listech předků a časové ose (konec k
    - Ověří údaje v původních zdrojích: stojí to tam, na té straně a o tom člověku? Sedí druh tvrzení, výpočty a věky?
      Nepomíchaly se doby (popis vsi z jiného desetiletí, než ve kterém se děj odehrává)?
    - **Projde díl očima dějepisu:** má každé období obraz doby, dějiny místa a most k rodině? Není most vymyšlený, sedí jeho druh? Dá se
-     z podkladu vyprávět, jak lidé tehdy žili, jak vypadala ves a co se dělo ve světě, nebo jsou to jen data z tabulky? Nejsou to naopak
+     z podkladu vyprávět, jak lidé tehdy žili, jak vypadala ves a co pro člověka znamenala nařízení a události, nebo jsou to jen data z tabulky? Nejsou to naopak
      samé dějiny bez rodiny?
    - U každé události projde otázky z listu předka jako zvědavý příbuzný a chybějící odpovědi **sám dohledá**: výpisky →
      stažené zdroje → pramen jako celek → nové hledání podle oddílu Kde hledat.

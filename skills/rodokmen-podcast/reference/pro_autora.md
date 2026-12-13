@@ -14,15 +14,16 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 2. **Rozlišuj, co je jisté.** `D` a `K` řekni rovnou. `O` vylož na lidech té doby a řekni, že náš předek to nejspíš dělal taky
    a kdy by nemusel. `R` uveď jako rodinné vyprávění. Stačí jedno „nejspíš“, nevysvětluj, proč si nejsi jistý. Jen když na
    dohadu stojí celý příběh nebo příbuzenství, řekni to jednou celou větou. Na dohadu nestav další dohad.
-3. **Veď posluchače od velkých dějin k člověku.** V každé části musí zaznít, co se dělo ve světě nebo v Čechách, co se
-   dělo v místě, kde rodina žila, jak tam lidé žili a co to znamenalo pro naši rodinu. Rodina je linka, ne jediné téma. Nikdy
-   nesmí zmizet na dlouho ani ona, ani doba, ani místo.
+3. **Veď posluchače od českých dějin přes místo k člověku.** V každé části musí být jasné, co se zrovna děje v Čechách, co se dělo
+   v místě, kde rodina žila, jak tam lidé žili a **co pro ně nařízení nebo událost znamenaly**. Těžiště je v místě, v životě lidí
+   a v rodině. Rodina je linka, nikdy nesmí zmizet na dlouho ani ona, ani místo. **Svět jen ukotví: pár vět na začátku dílu**,
+   pak se k němu nevracej.
 
 ## Příběh
 - **Příběh, ne výčet.** Události spojuj příčinou: protože, a tak, jenže. Každá věta navazuje na předchozí a posluchač ví,
   proč mu to říkáš.
 - **Téma dílu je věcná otázka** („jak těžké bylo tehdy získat dům“). Zazní brzy, vrací se a na konci dostane odpověď.
-- **Od velkého k malému.** Každé nové období otevři obrazem doby: Evropa, Čechy, kraj, ves, obyčejný den, a tak dojdi k předkovi.
+- **Od velkého k malému.** Každé nové období otevři několika větami o Čechách, pak kraj, ves, obyčejný den, a tak dojdi k předkovi.
   Opři se o to, co posluchač zná ze školy, a přidej, co neví. Dobu vyprávěj jako děj, ne jako výčet letopočtů. Když se něco
   dělo jen ve stejné době, řekni to tak („Téhož jara, kdy…“), příčinu si nevymýšlej.
 - **Odpovídej na „proč“.** Když někdo prodá, odejde nebo se ožení, posluchač chce vědět proč zrovna tehdy. Když to nevíme,
@@ -59,7 +60,8 @@ Orientační míra. Je to pomůcka, ne pravidlo. Kvůli ní nic dobrého nevyhaz
 | nová jména | jedno ve větě | asi 3 |
 | letopočty | jeden v odstavci | asi 3, opakování se nepočítá |
 | převod peněz nebo míry | jeden | asi 1 |
-| doba, místo a život lidí : rodina | – | zhruba půl na půl, nic nechybí |
+| světové dějiny | – | pár vět na začátku dílu |
+| Čechy, místo a život lidí : rodina | – | zhruba půl na půl, nic nechybí |
 
 ## Jazyk a převod na řeč
 - Mluv přirozeně a prostě, krátkými, různě dlouhými větami. Jedna myšlenka, jedna věta.
