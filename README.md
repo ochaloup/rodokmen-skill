@@ -140,7 +140,7 @@ skills/rodokmen/
 skills/rodokmen-badatelna/
                      živá podpora v knihovně a archivu: fotky z mobilu hned přečte a poradí, co fotit dál
 skills/rodokmen-podcast/
-                     rodinný podcast: rešerše, návrh řady dílů a podrobný sumář, ze kterého jiný model napíše scénář
+                     rodinný podcast (zkušební 0.1): rešerše, návrh řady dílů a podrobný sumář, ze kterého jiný model napíše scénář
 .claude-plugin/      instalace jako plugin
 ```
 
