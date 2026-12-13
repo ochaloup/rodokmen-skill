@@ -31,6 +31,11 @@ Kontrolor mu předem připraví ze sumáře deset otázek: 3 rodina (kdo, čí s
 - `ztraceno`: kolikrát nevěděl, o kom, kde nebo kdy je řeč. Cíl 0, každé místo se opraví.
 - `bez_opory`: kolik tvrzení nemá oporu v sumáři (z kroku 7.1). Musí být 0, jinak díl nejde ven.
 
+**„A proč mi to říkáš?“** Po každé části, než začne číst další, agent vypíše věci, u kterých se tak zeptal: zajímavost bez vysvětlení, předmět,
+jméno, částku nebo událost, o které v tu chvíli neví, k čemu je. Nehádá, že se to vysvětlí později, a jen cituje větu a dopíše svou otázku. Kontrolor seznam
+zapíše do `kontrola.md` a u každé věty rozhodne: vysvětlit hned, přesunout tam, kde dává smysl, nebo vynechat.
+Je to zkouška: až díl uslyší uživatel, porovnej jeho výtky s tímhle seznamem a do `RADA.md` napiš, kolik jich agent zachytil předem.
+
 Agent není člověk: pamatuje si víc a nenudí se. Špatný výsledek je varování, dobrý není důkaz.
 Ber od něj **místa, kde se ztratil, a obraty, které ruší**. Jeho známky (pozornost, vtažení) se nezapisují: po velké opravě
 prvního dílu zůstaly stejné a radily opačně než skutečný posluchač: agent chtěl víc rodiny, člověk víc dějin. Dva poslechy stačí, pak rozhoduje člověk.

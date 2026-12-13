@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.6 – 13. 12. 2026
+- První poslech má nový úkol „A proč mi to říkáš?“: po každé části vypsat věci, které zazněly bez vysvětlení. Na zkoušku, porovná se s výtkami uživatele.
+
 ## 0.3.5 – 13. 12. 2026
 - Odmítnuté věci: opravit hned ve všech textech a zapsat do `zakazy.txt`. Nový příkaz `podcast.py zakazy` díl s nimi nepustí dál.
 
