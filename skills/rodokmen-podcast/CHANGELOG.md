@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.8 – 13. 12. 2026
+- Dotazník pro posluchače jako soubor, i pro poslech na cestě, s otázkou na časté „nevíme“.
+- `NAVAZAT.md`: kde práce skončila a co dál, ať se dá pokračovat po přerušení.
+
 ## 0.2.7 – 13. 12. 2026
 - Po prvním poslechu prvního dílu: méně „nevíme“ (počítadlo je hlídá) a jeden příklad odjinud na myšlenku.
 

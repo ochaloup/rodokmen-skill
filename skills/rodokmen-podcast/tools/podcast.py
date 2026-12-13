@@ -28,7 +28,7 @@ CISLO = re.compile(
     r"|devatenáct\w*|sto|stě|sta|set|tisíc\w*)\b", re.I)
 NEVIME = re.compile(r"\b(?:nevíme|neví se|neumíme|neříkají?|neuvádí|nikde nestojí|mlčí|(?:se|ho|ji|je) nenaš\w+)\b", re.I)
 HODNOCENI = ("typ", "zmena", "porozumeni", "ztraceno", "bez_opory", "posluchacu", "nit", "pozornost", "vtazeni", "lide", "dejiny",
-             "pomer", "dalsi")
+             "pomer", "vyhrady", "dalsi", "poslech")
 
 VRSTVY = ("Čechy", "místo", "jak se žilo", "co to znamenalo pro člověka", "most k rodině")
 HLEDANI = "Jak jsme předky našli"

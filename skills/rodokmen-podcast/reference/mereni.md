@@ -41,9 +41,13 @@ Po poslechu celého dílu se zeptej uživatele, a kdo další z rodiny bude cht�
 | `lide` | Zajímalo tě, jak to s těmi lidmi dopadne? |
 | `dejiny` | Dozvěděl/a ses něco nového o té době a kraji? |
 | `pomer` | Kolik bylo rodiny? 1 málo, 3 tak akorát, 5 moc. |
+| `vyhrady` | Všiml/a sis, že se často říká „nevíme“ nebo „nejspíš“? 1 rušilo to, 3 všiml/a, ale nevadilo, 5 nevšiml/a. |
 | `dalsi` | Pustil/a by sis další díl? |
 
-K tomu tři otevřené: Které tři věci ti utkvěly? Kde ses ztratil/a nebo nudil/a (stačí přibližná minuta)? Co bys chtěl/a víc?
+Otázky dej do `<díl>/dotaznik.md` se šipkami, ať se dají vyplnit kdykoli nebo nadiktovat. Většina lidí poslouchá na cestě a napůl,
+a tak má díl obstát i tam. Proto se ptej i na `poslech` (na cestě, v klidu, po kouskách) a nejdřív na to, co utkvělo.
+
+Otevřené otázky: Které tři věci ti utkvěly? Kde ses ztratil/a nebo nudil/a (stačí přibližná minuta)? Co bys chtěl/a víc?
 První čtyři známky odpovídají čtyřem stránkám, které měří ověřený dotazník poutavosti příběhu (Busselle – Bilandzic 2009:
 porozumění, pozornost, vtažení, citové zapojení), https://opus.bibliothek.uni-augsburg.de/opus4/files/39512/39512.pdf.
 Z víc posluchačů zapiš průměr a jejich počet (`posluchacu`).

@@ -68,6 +68,8 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `podcast/<rod>/<díl>/kontrola.md` | nálezy z kontroly scénáře |
 | `podcast/<rod>/<díl>/zvuk/` | namluvené části |
 | `podcast/<rod>/<díl>/hodnoceni.txt`, `vrstvy.txt` | první poslech, známky posluchačů, značky vrstev |
+| `podcast/<rod>/<díl>/kontrola.md`, `dotaznik.md` | nálezy a zadání oprav, otázky pro posluchače |
+| `podcast/<rod>/NAVAZAT.md` | stav práce, další kroky a kde co je. Přepiš ho po každém kroku a před koncem práce, ať jde navázat po pádu |
 | `podcast/MERENI.csv` | měření všech dílů všech rodů |
 | `podcast/REJSTRIK.md` | který díl kterého rodu co vysvětluje podrobně a jaká věta stačí jinde; jeden pro všechny rody |
 | `pracovni/podcast/<rod>/zdroje/` | stažené originály; není v gitu ani v záloze |
