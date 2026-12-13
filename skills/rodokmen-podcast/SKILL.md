@@ -107,9 +107,10 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 4. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
 
 ## Krok 8 – Zvuk
-Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`. Pak spusť
-porovnej začátek a konec každé nahrávky s textem (stačí přepsat prvních a posledních deset vteřin), zavolej
-`podcast.py namluveno podcast/<rod>/<díl>` (zapamatuje texty) a `slep.py <výstup.mp3> <části…>` (znělka a spojení).
+Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`. Pak:
+1. Porovnej začátek a konec každé nahrávky s textem (stačí přepsat prvních a posledních deset vteřin).
+2. `podcast.py namluveno podcast/<rod>/<díl>` zapamatuje texty, ke kterým je zvuk hotový.
+3. `slep.py <výstup.mp3> <části…>` přidá znělku a spojí části.
 
 ## Krok 9 – Aktualizace
 Spouštěč: nový údaj v rodokmenu, naskenovaná kniha, připomínka posluchače.
