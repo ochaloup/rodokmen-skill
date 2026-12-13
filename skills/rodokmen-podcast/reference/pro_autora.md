@@ -17,9 +17,12 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
    „Nevíme“ řekni jen tam, kde by se posluchač sám zeptal, nejvýš jednou dvakrát na část. Jinak řekni, co víme. Výhradou
    odstavec nekonči.
 3. **Veď posluchače od českých dějin přes místo k člověku.** V každé části musí být jasné, co se zrovna děje v Čechách, co se dělo
-   v místě, kde rodina žila, jak tam lidé žili a **co pro ně nařízení nebo událost znamenaly**. Těžiště je v místě, v životě lidí
-   a v rodině. Rodina je linka, nikdy nesmí zmizet na dlouho ani ona, ani místo. **Svět jen ukotví: pár vět na začátku dílu**,
-   pak se k němu nevracej.
+   v místě, kde rodina žila, jak tam lidé žili a **co pro ně nařízení nebo událost znamenaly**. Rodina je linka, nikdy nesmí zmizet na dlouho ani ona, ani místo.
+4. **Každou dějinnou událost vysvětli, jen ji nezmiňuj.** Posluchač si ze školy pamatuje název, ne obsah. Dej jí 4–6 vět: co to bylo
+   a proč to vzniklo, kdo stál proti komu a kdo ti lidé byli, jak to probíhalo a dopadlo. Pak co to udělalo s naším krajem a co s obyčejnou
+   vsí. Sumář to má u každé události rozepsané. Na jednu událost, které nemůžeš dát prostor, radši zapomeň.
+5. **Svět zařadí století.** Odstavec na začátku dílu, kratší při přechodu do dalšího století: co velkého se ve světě dělo. Nespojuj ho
+   s rodinou přirovnáním ani shodou věku.
 
 ## Příběh
 - **Příběh, ne výčet.** Události spojuj příčinou: protože, a tak, jenže. Každá věta navazuje na předchozí a posluchač ví,
@@ -37,13 +40,16 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Jak se žilo a proč, vylož pořádně.** Jídlo, dům, robota, daně, válka a víra jsou polovina toho, proč díl posloucháme. Výklad
   pokaždé doveď k rodině. Co s dobou ani s rodinou nesouvisí, vynech. Řekni i to, v čem to jinde nebo podle zažité představy
   bylo jinak.
-- **Na jednu myšlenku jeden příklad odjinud**, ten nejsilnější, a hned zpátky k rodině. Jméno cizí vsi většinou není potřeba.
+- **Jak to v kraji chodilo, řekni obecně a bohatě.** Osudy cizích lidí jménem nevyprávěj, vytáhni z nich pravidlo: „Kdo utekl, uvolnil
+  grunt jinému.“ Jméno dostane jen ten, kdo patří k rodině nebo s ní přímo jednal.
+- **Nic nenakousni, co nevysvětlíš.** Zajímavost z pozdější části („nechal si do smlouvy napsat švestky“) předem nezmiňuj, posluchač jí
+  bez souvislosti nerozumí. Řekni ji, až na ni přijde čas.
 - **Střídej** děj, vysvětlení a krátký citát. Po hustém místě dej klidnější. Co si zaslouží prostor, nezkracuj.
 - Osvědčený začátek: kdo je první a poslední předek dílu a kolik let mezi nimi uplynulo. „A to je tenhle díl.“
 
 ## Aby se posluchač neztratil
-- **Ukotvuj pořád:** kdo to je, čí je syn nebo bratr, kolik mu je, kde je doma a který je rok. Na začátku každé části a po
-  každém skoku znovu, pokaždé trochu jinak. Připomínání je vítané, vycpávka ne.
+- **Ukotvuj pořád:** kdo to je, čí je syn nebo bratr, kolik mu je, kde je doma a který je rok. Na začátku každé části, pokaždé,
+  když na scénu přijde člověk, a po každém skoku **řekni letopočet znovu**, i když už zazněl. Pokaždé trochu jinak. Připomínání je vítané, vycpávka ne.
 - **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny, odhad
   („necelou hodinu chůze“) stačí.
 - **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,
@@ -65,10 +71,8 @@ Orientační míra. Je to pomůcka, ne pravidlo. Kvůli ní nic dobrého nevyhaz
 | | v jednom místě | na 5 minut |
 |---|---|---|
 | nová jména | jedno ve větě | asi 3 |
-| letopočty | jeden v odstavci | asi 3, opakování se nepočítá |
+| letopočty | jeden nový v odstavci | opakovat co nejčastěji, nových málo |
 | převod peněz nebo míry | jeden | asi 1 |
-| světové dějiny | – | pár vět na začátku dílu |
-| Čechy, místo a život lidí : rodina | – | zhruba půl na půl, nic nechybí |
 
 ## Jazyk a převod na řeč
 - Mluv přirozeně a prostě, krátkými, různě dlouhými větami. Jedna myšlenka, jedna věta.

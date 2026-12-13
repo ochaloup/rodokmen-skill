@@ -6,7 +6,9 @@ Cíl: tolik ověřené látky, aby autor vybíral a nemusel nic vymýšlet.
 Veď je pro každé období, ve kterém rodina žila. Nejvíc práce patří vrstvám 2 až 4.
 1. **Čechy** – velké události z `dejepis.md`: co se stalo, proč, kdo vládl, co nařídil a čím se to dotklo vesnice
    (daně, vojsko, odvody, víra, robota, ceny, obchod, podnebí).
-   Světové dějiny jen 3–4 opěrné body na celý díl, podrobně se nezkoumají.
+   **Ke každé velké události dohledej i to, co se zdá samozřejmé:** co to bylo, proč vznikla, kdo proti komu, jak probíhala, jak dopadla
+   (vzor v `sumar.md`). Hledat jen dopad na kraj nestačí, bez toho ostatního není dopad srozumitelný.
+   Ze světa 4–5 velkých věcí na století, jen k zařazení.
 2. **Dějiny místa** – ves, panství, městečko a kraj: vrchnost, vojska, požáry, hlad, nemoci, úřady, cesty, trhy, kostel, škola,
    řemesla, sousední vsi, německé okolí. Jak místo tehdy vypadalo a co z toho stojí dodnes.
 3. **Život stejného stavu** – jak žil sedlák, chalupník, podruh, řemeslník, voják nebo služka na tomto panství či
@@ -16,7 +18,8 @@ Veď je pro každé období, ve kterém rodina žila. Nejvíc práce patří vrs
 4. **Rodina** – data projektu a originály zápisů.
 
 ## Obrazy doby
-Na začátek `DOBA.md` dej 3–4 světové události, které posluchač zná a které mu řeknou, kdy jsme. Pak napiš pro každé období dílu (obvykle 5–8, asi po jedné generaci) obraz doby, všechno se zdroji:
+Na začátek `DOBA.md` dej ke každému století dílu 4–5 velkých věcí ze světa a to, jak spolu souvisely. Pak napiš pro každé období dílu (obvykle 5–8, asi po jedné generaci) obraz doby, všechno se zdroji:
+- **Velké události doby**, každou podle vzoru v `sumar.md`.
 - **Čechy:** kdo vládl, co nařídil, válka nebo mír, daně, víra, úroda a ceny.
 - **Místo:** co se v té době stalo ve vsi, na panství a v kraji, co sem dolehlo z velkých dějin a jak to tam vypadalo (krajina, domy,
   kostel, kolik lidí). Drobné místní události hledej zvlášť, velké dějiny je nenahradí.

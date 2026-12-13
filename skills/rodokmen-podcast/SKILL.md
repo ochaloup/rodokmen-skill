@@ -27,20 +27,24 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 
    | Vrstva | Kolik jí je | K čemu je |
    |---|---|---|
-   | **Svět** | pár vět na začátku dílu, dál už ne | ukotví posluchače: „V té době vládl ve Francii Ludvík XIV.“ |
-   | **Čechy** | krátce v každém období | připomenou, jaká je doba: kdo vládl, co nařídil, válka, daně, víra, úroda |
-   | **Místo a kraj** | podrobně | ves, panství, městečko: co se tam stalo, jak to tam vypadalo, kdo tam byl pánem |
-   | **Život člověka a rodina** | podrobně, těžiště dílu | jak žil, co pro něj nařízení nebo událost znamenaly, co udělal náš předek |
+   | **Svět** | odstavec na začátku dílu (6–8 vět), kratší při přechodu do nového století | zařadí století: co opravdu velkého se v něm ve světě stalo a jak to spolu souviselo |
+   | **Čechy** | každá velká událost 4–6 vět | vysvětlí ji člověku, který ji ze školy zapomněl: co to bylo, proč, kdo proti komu, jak to dopadlo |
+   | **Místo a kraj** | podrobně | jak se ta událost dotkla kraje, co se stalo ve vsi a na panství, jak tam život obecně fungoval |
+   | **Život člověka a rodina** | podrobně | jak žil, co pro něj událost nebo nařízení znamenaly, co udělal náš předek |
 
-   Svět je pro posluchače daleko, proto se k němu díl nevrací. Válka, která prošla krajem, patří k Čechám a k místu. U každého
-   nařízení a události řekni, **co to znamenalo pro obyčejného člověka**: kolik platil, co musel, co nesměl, co mu přišlo do vsi.
+   **Svět je zařazení, ne spojnice.** Vyber věci, které zná každý, ne krále cizí země ani shodu letopočtů s předkem. Nehledej mezi
+   světem a chalupou souvislost, která tam není.
+   **Každá velká událost se vysvětluje, nestačí ji zmínit.** „Byla válka, Valdštejna zavraždili“ posluchači nic neřekne. Totéž platí pro menší
+   věci: misionáři, mor, zlý rok, povstání. Vždy kdo, proč, jak to probíhalo a co to udělalo s vesnicí. U „zlého roku“ proč byl zlý a kde všude.
+   Nepředpokládej, že to posluchač zná, ani když je to v `dejepis.md` označené A.
    Chybí-li v některém období Čechy, místo, život lidí nebo rodina, sumář ani scénář není hotový a vrací se do rešerše.
    Dvě chyby jsou stejně velké:
    - **samá rodina:** smlouvy, částky a data, ale posluchač neví, v jaké době je a proč se to děje,
    - **samé dějiny:** výklad nebo cizí příběhy, ve kterých se rodina ztratí.
 3. **Linkou je jedna rodina.** Jeden rod, jeho přímí předci a jejich nejbližší. Vedlejší rod jen tam, kde se s hlavním potká.
-   Příběh cizího člověka jen jako krátké srovnání, jinak patří do samostatného vedlejšího dílu. Dějiny, místo a život
-   té doby cizí příběh nejsou, ty do dílu patří.
+   **Osud jednoho cizího člověka posluchače nezajímá**, ani když je z vedlejší vsi. Co je na něm cenné, řekni obecně: „kdo utekl, uvolnil
+   grunt jinému“. Kdo převzal dům po našem předkovi, zazní jen kvůli tomu, co to říká o domě, jeho děti ne. Jak fungoval kraj,
+   ves a panství, cizí příběh není a patří do dílu bohatě.
 4. **Které místo, určuje rodina.** V každé době se mluví o vsi, kde rodina tehdy žila. Pozdější bydliště se nepředbíhá.
 5. **Dovozovat se smí a má**, když to zdroj dokládá pro lidi stejného stavu, místa a doby. Vylož, jak věc fungovala,
    že to předek nejspíš dělal a kdy by nemusel.
@@ -53,6 +57,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
      o tom, kdo který dům držel“. Bez něj se posluchač ztratí. To není opakování.
    - **Podrobný výklad** (jaké druhy těch knih byly, kdo je psal, co se v nich najde a co ne) je jen v jednom dílu. Jinde
      stačí ukotvení a odkaz: „Podrobně jsme o tom mluvili v podcastu o Bartošových.“
+   - **Vysvětlení velké události** (4–6 vět, zásada 2) je ukotvení, ne podrobný výklad. Zazní v každém dílu, kterého se týká, i když už bylo jinde.
    - Co je kde vyložené, vede `podcast/REJSTRIK.md`. Týká se to pramenů, robotních pravidel, měr, stavů na vsi i dějinných událostí.
 9. **Ohled na lidi.** Žijící osoby a jejich soukromí vynech. Bolestné věci zemřelých (nemanželské dítě, rozvod, trest, nemoc)
    řekni věcně, bez hodnocení, a jen když s tím uživatel souhlasí.
@@ -147,6 +152,9 @@ a vyplň oddíl 9: u každé věci, která v dílu zazní, buď „vyložit podr
 Co se vykládá podrobně tady, zapiš do rejstříku hned, ať to další díl nepřevezme.
 
 ## Krok 6 – Scénář
+**U prvního dílu rodu nech napsat nejdřív jen první část** a dej ji uživateli přečíst. Teprve podle jeho odpovědi se píše zbytek. Celý díl
+napsaný naslepo se přepisuje celý.
+
 Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 - **Jiný model mimo Claude Code.** Uživatel mu dá jediný soubor `sumar.md`. Řekni mu, jak má výsledek vypadat a kam ho uložit.
 - **Pomocník tady.** Agent s modelem silným na text (doporuč `fable`, jinak `opus`). Dostane cestu k `sumar.md`.
@@ -156,7 +164,9 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 1. Přečti díl celý a porovnej se sumářem. Tvrzení, které v něm není, najdi ve zdroji a do sumáře doplň, nebo škrtni.
 2. Projdi ho podle `pro_autora.md`. U každé části si odpověz: Ví posluchač, jaká je doba a co se děje v Čechách?
    Umí si představit místo a ví, co se tam tehdy dělo? Dozvěděl se, jak lidé žili a co pro ně události znamenaly? Je řečeno, čím se to dotklo rodiny?
-   Část, které některá odpověď chybí, se přepíše. Světové dějiny mimo začátek dílu škrtni.
+   Část, které některá odpověď chybí, se přepíše. 
+   **Vypiš všechny dějinné události, které v dílu zazní, a ke každé najdi větu, která odpovídá na: co to bylo, proč, kdo proti komu, jak to
+   dopadlo, co to udělalo s krajem.** Chybí-li odpověď, doplň ji. Agent ani ty to sami nepoznáte, dějiny znáte; proto po jedné a písemně do `kontrola.md`.
    U prvního dílu: ví posluchač, jak jsme nejstaršího předka našli, z jakých pramenů a proč starší nejspíš nebude?
    Dál: je dovozené poznat od doloženého? Je pořád jasné, o kom je řeč, kde a kdy?
    Nezůstalo „a proč?“ bez odpovědi? Nepřipisuje lidem pocity nebo jednu společnou
@@ -175,8 +185,8 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    Po opravě spusť příkaz znovu, nový zlozvyk často vznikne při odstraňování starého.
 5. **Poměr vrstev.** Do `<díl>/vrstvy.txt` dej ke každé části řádek `01_petr: S C M R R Z`, jednu značku na odstavec podle toho,
    o čem hlavně je: `S` svět, `C` Čechy, `M` místo, `Z` život lidí, `R` rodina, `H` hledání předků. Značkuje kontrolor, ne autor.
-   `podcast.py pomer podcast/<rod>/<díl>` spočítá podíly slov. Svět je jen v první části,
-   v každé části jsou Čechy, místo nebo život i rodina. Hledání se do poměru nepočítá.
+   `podcast.py pomer podcast/<rod>/<díl>` spočítá podíly slov. Je to orientace, ne cíl:
+   podle poměru se nic nepřidává ani neškrtá. Hledání se do něj nepočítá.
 6. **První poslech** novým agentem bez sumáře, viz `reference/mereni.md`. Pak `podcast.py mereni podcast/<rod>/<díl>`.
 7. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. **Po každé opravě porovnej změněné věty se sumářem
    znovu.** Při žádosti o víc obrazu si autor rád přimyslí drobnost, a škrtáním výhrad vznikají falešné jistoty. Pak doplň `podcast/REJSTRIK.md`.

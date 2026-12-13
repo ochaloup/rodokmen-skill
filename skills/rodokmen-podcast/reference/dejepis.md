@@ -9,11 +9,11 @@ https://cs.wikipedia.org/wiki/Seznam_d%C3%ADl%C5%AF_po%C5%99adu_D%C4%9Bjiny_udat
 2. **Dělí díl na období** (kroky 2 a 5). Pro každé vyber jednu až dvě opěrné události, nejlépe známost A nebo B, a k nim obraz doby.
 3. **Dává otázky rešerši.** Sloupec o vesnici s poznámkou „ověřit v rešerši“ je úkol: najít, jak to dolehlo na panství a kraj rodiny.
 
-Řádky **Svět** slouží jen k ukotvení v úvodu dílu: vyber z nich 3–4 události. Díly ani období se podle nich nedělí.
+Řádky **Svět** slouží jen k ukotvení v úvodu dílu: vyber z nich 4–5 událostí. Díly ani období se podle nich nedělí.
 
 **Není to zdroj pro podcast.** Údaj, který se použije, dohledej v odborném textu.
 
-**Co si posluchač nese ze školy:** Bílá hora, třicetiletá válka, Komenský, Marie Terezie, Josef II., Napoleon, národní obrození, rok 1848, první světová válka, 28. říjen, Mnichov, Heydrich, únor 1948, srpen 1968, listopad 1989. Na tyhle body se dá věšet děj. Ostatní v příběhu krátce vysvětli.
+**Co si posluchač nese ze školy:** Bílá hora, třicetiletá válka, Komenský, Marie Terezie, Josef II., Napoleon, národní obrození, rok 1848, první světová válka, 28. říjen, Mnichov, Heydrich, únor 1948, srpen 1968, listopad 1989. Na tyhle body se dá věšet děj. Posluchač si ale pamatuje název, ne proč to bylo a jak to dopadlo. **Vysvětli i je.**
 
 ## Jak číst známost
 

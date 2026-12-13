@@ -34,6 +34,7 @@ HODNOCENI = ("typ", "zmena", "porozumeni", "ztraceno", "bez_opory", "posluchacu"
              "pomer", "vyhrady", "dalsi", "poslech")
 
 VRSTVY = ("Čechy", "místo", "jak se žilo", "ženy a děti", "co to znamenalo pro člověka", "most k rodině")
+UDALOST = ("co to bylo", "proč vznikl[aoy]?", "kdo", "průběh a konec", "v našem kraji", "pro obyčejného člověka")
 HLEDANI = "Jak jsme předky našli"
 KROKY_HLEDANI = ("nejstarší předek", "cesta k němu", "prameny", "proč ne dál", "omyly a nejistoty", "co by ještě pomohlo")
 
@@ -58,11 +59,15 @@ def sumar(dil):
         if not nazev.startswith("Období"):
             chyby.append(f"{nazev}: nadpis má začínat „Období“")
         chyby += [f"{nazev}: chybí „{v}“" for v in chybi(text, VRSTVY)]
-        if not re.search(r"^#### ", text, re.M):
+        udalosti = re.findall(r"^#### Událost: (.*)\n((?:(?!#### ).*\n?)*)", text, re.M)
+        if not udalosti:
+            chyby.append(f"{nazev}: chybí „#### Událost: …“, vysvětlená velká událost")
+        chyby += [f"{nazev}, {jmeno}: chybí „{r.split('[')[0]}“" for jmeno, telo in udalosti for r in chybi(telo, UDALOST)]
+        if not re.search(r"^#### (?!Událost:)", text, re.M):
             chyby.append(f"{nazev}: chybí událost rodiny (####)")
     if chyby:
         sys.exit("CHYBA:\n" + "\n".join(chyby))
-    print(f"{len(obdobi)} období, každé má Čechy, místo, život lidí, dopad na člověka i rodinu.")
+    print(f"{len(obdobi)} období, každé má Čechy, místo, život lidí, dopad na člověka, rodinu a vysvětlenou událost.")
 
 
 def casti(dil):

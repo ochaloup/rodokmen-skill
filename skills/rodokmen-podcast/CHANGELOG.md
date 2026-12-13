@@ -1,5 +1,13 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.0 – 13. 12. 2026
+Podle prvního skutečného posluchače: příběhy předků se líbily, kontext doby chyběl.
+- Každá velká událost se vysvětluje celá (co, proč, kdo, jak dopadla, co udělala s krajem a s člověkem). Vzor je v `sumar.md`, hlídá ho `podcast.py sumar`.
+- Svět zařazuje století odstavcem o velkých věcech, nespojuje se s rodinou.
+- Osudy cizích lidí se nevyprávějí, řekne se obecně, jak to v kraji chodilo.
+- Letopočet se opakuje na začátku částí a u každé nové osoby. Nic se nenakousne bez vysvětlení.
+- U prvního dílu rodu se nejdřív píše a schvaluje jen první část. Poměr vrstev už není cíl.
+
 ## 0.2.14 – 13. 12. 2026
 - Na začátku se volí rozsah: rychlá ukázka (jeden krátký díl asi za hodinu), jeden díl pořádně, nebo celá řada. Ukázka má vlastní návod
   `reference/ukazka.md`. Odhad času zatím není vyzkoušený.

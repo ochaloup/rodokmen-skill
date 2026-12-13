@@ -3,6 +3,9 @@
 Každý díl se měří stejně a výsledek zůstává v `podcast/MERENI.csv`, společném pro všechny rody. Podle něj se rozhoduje, co
 změnit v dalším dílu a co si vzít do podcastu o dalším rodu.
 
+**Čísla nikdy nerozhodují o obsahu.** Počítadlo neumí poznat, jestli je událost vysvětlená, jen kolik slov o ní padlo. První díl prvního rodu
+měl všechny hodnoty v mezích a posluchači v něm chyběl celý kontext doby.
+
 Jsou tři druhy měření. Když si odporují, platí **posluchač > první poslech > počítadlo**.
 
 ## 1. Počítadlo
@@ -13,24 +16,24 @@ Jsou tři druhy měření. Když si odporují, platí **posluchač > první posl
 | `roky_5min` | letopočty na pět minut | do 8; nad 12 je to výčet |
 | `cisla_5min` | všechna čísla na pět minut | do 55; nad 75 je to výčet |
 | `nevime_5min` | „nevíme“, „zápis neříká“ a podobné na pět minut | do 2; při 5 to posluchač čeká předem |
-| `rodina`, `misto_zivot`, `cechy`, `svet` (v %) | poměr vrstev | 40–60, 30–50, 5–20, do 3 |
+| `rodina`, `misto_zivot`, `cechy`, `svet` (v %) | poměr vrstev | bez hranic, jen k porovnání dílů |
 | `bez_rodiny_min` | nejdelší úsek, kde rodina nezazní | do 4 minut |
 
 Hranice čísel jsou z devíti dílů dvou rodů: u dílů, které posluchač označil za „jedno datum za druhým“, vycházelo 15 letopočtů
 a 80 čísel na pět minut, u pochválených 11 a 71, po přepsání 5–7 a 35–53. Délka vět a počet jmen je nerozlišily, proto se podle
-nich nerozhoduje. Hranice poměru vrstev jsou zatím jen odhad.
+nich nerozhoduje.
 
 ## 2. První poslech
 Nový agent, který díl nepsal a nezná sumář, přečte scénář **jednou** od začátku do konce a odpovídá zpaměti, bez vracení.
 Kontrolor mu předem připraví ze sumáře deset otázek: 3 rodina (kdo, čí syn, co se mu stalo), 3 místo a život lidí,
-2 Čechy, 2 „proč“. Do `hodnoceni.txt` zapiš:
+2 Čechy, 2 „proč“. Dějiny zná líp než posluchač, proto se ho na ně ptej „co o tom řekl díl“, ne „co to bylo“. Do `hodnoceni.txt` zapiš:
 - `porozumeni`: kolik z deseti odpověděl správně. Cíl 8.
 - `ztraceno`: kolikrát nevěděl, o kom, kde nebo kdy je řeč. Cíl 0, každé místo se opraví.
 - `bez_opory`: kolik tvrzení nemá oporu v sumáři (z kroku 7.1). Musí být 0, jinak díl nejde ven.
 
 Agent není člověk: pamatuje si víc a nenudí se. Špatný výsledek je varování, dobrý není důkaz.
 Ber od něj **místa, kde se ztratil, a obraty, které ruší**. Jeho známky (pozornost, vtažení) se nezapisují: po velké opravě
-prvního dílu zůstaly stejné. Dva poslechy stačí, pak rozhoduje člověk.
+prvního dílu zůstaly stejné a radily opačně než skutečný posluchač: agent chtěl víc rodiny, člověk víc dějin. Dva poslechy stačí, pak rozhoduje člověk.
 
 ## 3. Posluchač
 Po poslechu celého dílu se zeptej uživatele, a kdo další z rodiny bude chtít, ať odpoví taky. Známky 1 (vůbec) až 5 (úplně):
@@ -54,6 +57,8 @@ První čtyři známky odpovídají čtyřem stránkám, které měří ověřen
 porozumění, pozornost, vtažení, citové zapojení), https://opus.bibliothek.uni-augsburg.de/opus4/files/39512/39512.pdf.
 Z víc posluchačů zapiš průměr a jejich počet (`posluchacu`).
 
+Hned pod známky dej otevřenou otázku: **Která událost nebo věc zazněla a ty jsi nevěděl/a, co to bylo?** Chválu i výtku zapiš doslova.
+
 ## Zápis
 `<díl>/hodnoceni.txt`, řádky `klíč: hodnota`; `typ` je `casovy` nebo `podrobny`, `zmena` říká, co se proti minulému dílu zkouší.
 `podcast.py mereni <díl>` je spojí s počítadlem a uloží. Nová verze textu dostane nový řádek, stará zůstane. Známky patří
@@ -70,7 +75,7 @@ k té verzi, kterou posluchač slyšel. Otevřené odpovědi napiš do `RADA.md`
 | `pozornost` | místa, která posluchač jmenoval; `cisla_5min`; jestli události spojuje příčina |
 | `vtazeni` | podíl `misto_zivot`, konkrétní obrazy místa |
 | `lide` | `bez_rodiny_min`, jestli je u lidí řečeno proč a co je to stálo |
-| `dejiny` | jestli u událostí zaznělo, co znamenaly pro člověka |
+| `dejiny` | jestli je každá událost vysvětlená podle vzoru v `sumar.md`, ne jen zmíněná |
 
 4. Co zabralo, zapiš do `RADA.md` jako pravidlo řady. **Do skillu patří, až když to vyjde i u druhého rodu.** Do té doby je to
    vkus jednoho posluchače nebo vlastnost jedné látky.

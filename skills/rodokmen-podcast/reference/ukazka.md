@@ -35,7 +35,7 @@ Když se něco nenajde napoprvé, nehledej dál: zapiš to do `OTAZKY.md` a v d�
 ## Co se nezkracuje
 - Všechno má zdroj, který jsi otevřel a přečetl. Co zdroj nemá, v ukázce nezazní.
 - Dovozené je poznat od doloženého. Žijící osoby se vynechávají.
-- Každé období má Čechy, místo, život lidí i rodinu.
+- Každé období má Čechy, místo, život lidí i rodinu a aspoň jednu velkou událost vysvětlenou celou (vzor v `sumar.md`).
 
 ## Po ukázce
 Řekni uživateli, kolik zdrojů jsi použil a co se vynechalo. Zeptej se, co se mu líbilo a co ne, a nabídni:

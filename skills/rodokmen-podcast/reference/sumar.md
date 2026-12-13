@@ -28,7 +28,7 @@ druh: časový / podrobný
 tema: věcná otázka na dobu, ke které se díl vrací
 ---
 ## 1. Pokyny pro autora        text z pro_autora.md, přání uživatele k dílu, schválené úryvky jako vzor tónu
-## 2. O čem díl je              **svět jako ukotvení: 3–4 známé události do pár úvodních vět, jinde v dílu už ne**; jaké období českých dějin to je a co se v něm změnilo; co rodina na začátku a na konci měla, co se změnilo, co si má posluchač odnést
+## 2. O čem díl je              **svět jako zařazení století: 4–5 velkých věcí, které zná každý, a jak spolu souvisely, na 6–8 vět; totéž kratší pro další století**; jaké období českých dějin to je a co se v něm změnilo; co rodina na začátku a na konci měla, co se změnilo, co si má posluchač odnést
 ## 3. Kdo je kdo a kde je doma  předci, příbuzní, sousedé (věk, dům, vztah, výslovnost jména); vsi a vzdálenosti
 ## 4. Časová osa                tabulka: rok | Čechy | kraj a panství | rodina (věky)
                                a co posluchač zná ze školy
@@ -60,6 +60,19 @@ kontroluje je `podcast.py sumar`. Pod řádkem může být, kolik odrážek lát
 - co to znamenalo pro člověka: o kolik víc platil na daních, co směl a nesměl kvůli moru, koho odvedli (O, zdroj)
 - co posluchače překvapí: …
 - most k rodině: příčina / podmínky / souběh – jednou větou, proč tohle vyprávíme u Nováků
+```
+
+## Vzor velké události (oddíl 5)
+Autor nesmí nic přidat z paměti. **Co tu chybí, to posluchač neuslyší.** Proto má každé období aspoň jednu velkou událost a u každé
+všechny řádky, i když jsou to věci, které „každý zná“. Platí i pro misie, mor, neúrodu nebo povstání. Názvy řádků hlídá `podcast.py sumar`.
+```
+#### Událost: sedmiletá válka 1756–1763
+- co to bylo: … (K, zdroj)
+- proč vznikla: … (K, zdroj)
+- kdo: strany a hlavní lidé, u každého kdo to byl a co chtěl (K, zdroj)
+- průběh a konec: jak to šlo za sebou, kdo vyhrál, co se změnilo (K, zdroj)
+- v našem kraji: kudy vojsko táhlo, co tu nechalo, co bylo vidět a slyšet (O, zdroj)
+- pro obyčejného člověka: co musel dát, strpět nebo změnit (O, zdroj)
 ```
 
 ## Vzor „Jak jsme předky našli“ (první díl řady, oddíl 5)
