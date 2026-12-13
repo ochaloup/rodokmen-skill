@@ -6,6 +6,14 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-i – 13. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Návody
+- `rodokmen`: každý údaj má zdroj, který jde dohledat – u osob, v příbězích, na stránkách obcí i v zajímavostech.
+  Výpis, který cituje starší knihu, není původní pramen; u důležitých událostí se dohledává originál.
+- `rodokmen-podcast`: co se najde při rešerši podcastu, porovná se s rodokmenem a doplní se i tam, vždy se zdrojem.
+
 ## 0.12.3-h – 13. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 
