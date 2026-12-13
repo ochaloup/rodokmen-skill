@@ -4,6 +4,11 @@ Pomůcka pro výběr velkých událostí, na které se dá pověsit příběh ro
 ukázek učebnic a volných výukových textů. Další měřítko: Dějiny udatného českého národa (seznam dílů,
 https://cs.wikipedia.org/wiki/Seznam_d%C3%ADl%C5%AF_po%C5%99adu_D%C4%9Bjiny_udatn%C3%A9ho_%C4%8Desk%C3%A9ho_n%C3%A1roda).
 
+**K čemu osa je:**
+1. **Vymezuje díly v čase** (krok 4). Díl je období s vlastním rázem, rodina se do něj položí.
+2. **Dělí díl na období** (kroky 2 a 5). Pro každé vyber jednu až dvě opěrné události, nejlépe známost A nebo B, a k nim obraz doby.
+3. **Dává otázky rešerši.** Sloupec o vesnici s poznámkou „ověřit v rešerši“ je úkol: najít, jak to dolehlo na panství a kraj rodiny.
+
 **Není to zdroj pro podcast.** Údaj, který se použije, dohledej v odborném textu.
 
 **Co si posluchač nese ze školy:** Bílá hora, třicetiletá válka, Komenský, Marie Terezie, Josef II., Napoleon, národní obrození, rok 1848, první světová válka, 28. říjen, Mnichov, Heydrich, únor 1948, srpen 1968, listopad 1989. Na tyhle body se dá věšet děj. Ostatní v příběhu krátce vysvětli.

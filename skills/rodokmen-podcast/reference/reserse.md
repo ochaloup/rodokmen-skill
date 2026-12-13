@@ -3,12 +3,26 @@
 Cíl: tolik ověřené látky, aby autor vybíral a nemusel nic vymýšlet.
 
 ## Čtyři vrstvy
-Veď je pro každého předka a každé místo, kde žil.
-1. **Rodina** – data projektu a originály zápisů.
-2. **Život stejného stavu** – jak žil sedlák, chalupník, podruh, řemeslník, voják nebo služka na tomto panství či
+Všechny čtyři jsou stejně důležité. Veď je pro každé období, ve kterém rodina žila.
+1. **Čechy a svět** – velké události z `dejepis.md`: co se stalo, proč, kdo vládl, co nařídil a čím se to dotklo vesnice
+   (daně, vojsko, odvody, víra, robota, ceny, obchod, podnebí).
+2. **Dějiny místa** – ves, panství, městečko a kraj: vrchnost, vojska, požáry, hlad, nemoci, úřady, cesty, trhy, kostel, škola,
+   řemesla, sousední vsi, německé okolí. Jak místo tehdy vypadalo a co z toho stojí dodnes.
+3. **Život stejného stavu** – jak žil sedlák, chalupník, podruh, řemeslník, voják nebo služka na tomto panství či
    v podobném kraji: bydlení, jídlo, práce v roce, dávky a robota, dluhy, svatba, dědění, stáří, nemoc, víra, škola.
-3. **Místo a kraj** – vrchnost, vojska, požáry, hlad, nemoci, úřady, cesty, trhy, kostel, sousedé.
-4. **Čechy a svět** – velké události z `dejepis.md` a čím se dotkly vesnice.
+4. **Rodina** – data projektu a originály zápisů.
+
+## Obrazy doby
+Do `DOBA.md` napiš pro každé období dílu (obvykle 5–8, asi po jedné generaci) obraz doby, všechno se zdroji:
+- **Svět a Evropa:** co se dělo a proč, jedna věc, kterou posluchač zná, a jedna, která ho překvapí.
+- **Čechy:** kdo vládl, co nařídil, válka nebo mír, daně, víra, úroda a ceny.
+- **Místo:** co se v té době stalo ve vsi, na panství a v kraji, co sem dolehlo z velkých dějin a jak to tam vypadalo (krajina, domy,
+  kostel, kolik lidí). Drobné místní události hledej zvlášť, velké dějiny je nenahradí.
+- **Jak se žilo:** obyčejný den a rok člověka stejného stavu.
+- **Most k rodině:** čím se to dotklo našeho předka. Označ ho: **příčina** (zdroj to říká), **podmínky** (týkalo se to všech jeho
+  stavu, tedy nejspíš i jeho), **souběh** (jen stejný rok). I souběh je dobrý, když se tak řekne: „Téhož jara, kdy…“.
+
+Období bez mostu je mezera v rešerši. Hledej dál, nebo napiš, co se hledalo.
 
 ## Kde hledat
 Projdi všechno a zapiš i to, co nic nepřineslo.
@@ -50,7 +64,7 @@ Zbytek čtou pomocníci, nejvýš 4 najednou (nebo kolik dovoluje projekt).
 | 5 | **Spojovač**, 1 na předka nebo období | výpisky, které se ho týkají | konečný list v `predci/`, úsek časové osy |
 | 6 | **Oponent** | viz Kola s oponentem | `oponent_<co>_<kolo>.md` |
 
-Hlavní relace skládá `CASOVA_OSA.md`, `OTAZKY.md`, `prevody.md`, `DO_RODOKMENU.md` a `NASKENOVAT.md`.
+Hlavní relace skládá `DOBA.md`, `CASOVA_OSA.md`, `OTAZKY.md`, `prevody.md`, `DO_RODOKMENU.md` a `NASKENOVAT.md`.
 
 - **Jeden soubor má jednoho pisatele.** Data projektu (`data/`) pomocníci nemění, nové poznatky zapíše hlavní relace.
 - **Dávka je tak malá, aby ji čtenář opravdu přečetl:** jedna dlouhá práce, nebo 2–4 krátké texty.
@@ -95,7 +109,8 @@ nález porovnej s tím, co v projektu už je:
 Nahoře: kdo, čí syn, stav a řemeslo, kde v kterých letech bydlel, jak jistá je vazba na rodiče. Pak události v čase. U každé
 odpověz na otázky, nebo napiš „nezjištěno“. Druh tvrzení označ podle `sumar.md`.
 1. **Co** se stalo, kdy, kde a kolik komu bylo let?
-2. **Proč**, a proč zrovna tehdy? Co předcházelo, co se týž rok dělo v rodině, ve vsi a na panství? Nařídil to někdo?
+2. **Proč**, a proč zrovna tehdy? Jaká byla doba (válka, daně, úroda, kdo vládl a co nařídil)? Co se týž rok dělo v rodině,
+   ve vsi a na panství?
 3. **Jak** to fungovalo? Jaké měl jiné možnosti a kdy by to dělat nemusel?
 4. **Kdo byl ten druhý** (kupec, soused, kmotr)? Věk, dům, vztah, jak na tom byl.
 5. **Byl v tom sám**, nebo to dělali všichni?
@@ -117,11 +132,14 @@ Ke každému číslu připrav víc převodů, autor si vybere. Srovnávej stejn�
 grunt. Změnu měny nebo krach vysvětli na jednom domě, který se prodal před ním a po něm.
 
 ## Kola s oponentem
-Dělají se dvakrát: na listech předků a časové ose (konec kroku 2) a na sumáři (krok 5). Bez čekání na uživatele.
+Dělají se dvakrát: na obrazech doby, listech předků a časové ose (konec kroku 2) a na sumáři (krok 5). Bez čekání na uživatele.
 
 1. **Oponent** je nový pomocník, který text nepsal. Dostane text, výpisky, cesty ke zdrojům a data projektu, ne tvoje závěry.
    - Ověří údaje v původních zdrojích: stojí to tam, na té straně a o tom člověku? Sedí druh tvrzení, výpočty a věky?
      Nepomíchaly se doby (popis vsi z jiného desetiletí, než ve kterém se děj odehrává)?
+   - **Projde díl očima dějepisu:** má každé období obraz doby, dějiny místa a most k rodině? Není most vymyšlený, sedí jeho druh? Dá se
+     z podkladu vyprávět, jak lidé tehdy žili, jak vypadala ves a co se dělo ve světě, nebo jsou to jen data z tabulky? Nejsou to naopak
+     samé dějiny bez rodiny?
    - U každé události projde otázky z listu předka jako zvědavý příbuzný a chybějící odpovědi **sám dohledá**: výpisky →
      stažené zdroje → pramen jako celek → nové hledání podle oddílu Kde hledat.
    - Odevzdá: chyby | otázka a odpověď se zdrojem | nenalezeno a kde hledal. Samotný text neopravuje.

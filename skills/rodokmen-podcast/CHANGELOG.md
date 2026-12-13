@@ -1,5 +1,13 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.0 – 13. 12. 2026
+- Podcast vede od velkých dějin k osobním příběhům. Platí to teď pro celý postup: vymezení dílů, rešerši, sumář, pokyny
+  autorovi i kontrolu. První verze to měla jen jako radu a sumář sklouzl k samým smlouvám a částkám.
+- Díly se vymezují podle osy dějin, hranice se jen doladí podle změny v rodině.
+- Nové obrazy doby: pro každé období svět, Čechy, dějiny místa, jak se žilo a most k rodině (příčina, podmínky, nebo souběh).
+- Je to povinné: příkaz `podcast.py sumar` nepustí dál sumář, kterému v některém období něco z toho chybí, a oponent hlídá obsah.
+- V kořeni řady je tabulka díl → soubor, aby autor scénáře našel správný sumář.
+
 ## 0.1.0 – 13. 12. 2026
 První zkušební verze. Zkouší se na prvním skutečném rodu, postup se ještě může měnit.
 

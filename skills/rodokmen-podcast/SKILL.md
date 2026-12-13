@@ -5,8 +5,9 @@ description: Příprava rodinného podcastu z rodokmenu. Projde data projektu, u
 
 # Podcast o rodu
 
-Podcast vypráví **příběh jedné rodiny v dějinách jejího kraje**. Posluchači jsou příbuzní, kteří mají dějepis ze základní
-nebo střední školy. Skill k němu připraví **sumář dílu**: podrobný podklad, ze kterého scénář napíše jiný model.
+Podcast vede **od velkých dějin k osobním příběhům**. Posluchač se dozví, co se dělo v Evropě a v Čechách, co se dělo
+v místě, kde rodina žila, jak tehdy lidé žili a jak to dolehlo na jednu rodinu. Rodina je linka, která ho dějinami provede.
+Posluchači jsou příbuzní, kteří mají dějepis ze základní nebo střední školy. Skill k němu připraví **sumář dílu**: podrobný podklad, ze kterého scénář napíše jiný model.
 
 Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidlům dat a šetrnosti k archivům).
 `PODCAST_DIR` = složka tohoto skillu („Base directory“). Návody čti, až je potřebuješ:
@@ -14,30 +15,38 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | Návod | Kdy | Co v něm je |
 |---|---|---|
 | `reference/reserse.md` | kroky 0, 2 a 5 | kde a jak hledat, pomocníci, přenos nálezů do rodokmenu, otázky ke každé události, převody, kola s oponentem |
-| `reference/dejepis.md` | kroky 2 a 5 | co posluchač zná ze školy |
+| `reference/dejepis.md` | kroky 2, 4 a 5 | osa dějin, podle které se vymezí díly a jejich části; co posluchač zná ze školy |
 | `reference/sumar.md` | krok 5 | co je sumář, druhy tvrzení, osnova |
 | `reference/pro_autora.md` | kroky 4, 5 a 6 | jak se má vyprávět, délka částí, odevzdání |
 
 ## Zásady
 1. **Všechno má zdroj, který jsi stáhl a přečetl.** Shrnutí, odpověď Gemini ani paměť zdroj nejsou. Co zdroj nemá,
    je otevřená otázka.
-2. **Drží se rodina.** Jeden rod, jeho přímí předci a jejich nejbližší. Vedlejší rod jen tam, kde se s hlavním potká.
-   Cizí příběh z kraje jen jako krátké srovnání, jinak patří do samostatného vedlejšího dílu.
-3. **Místo se řídí rodinou.** V každé době se mluví o vsi, kde rodina tehdy žila. Pozdější bydliště se nepředbíhá.
-4. **Dovozovat se smí a má**, když to zdroj dokládá pro lidi stejného stavu, místa a doby. Vylož, jak věc fungovala,
+2. **Od velkých dějin přes místo k člověku. Povinné v každém období dílu:** svět a Čechy → dějiny místa (ves, panství,
+   městečko, kraj) → jak tam lidé téhož stavu žili → co udělal náš předek. Posluchač si má umět představit širší kontext i to
+   místo. Doba a místo nejsou tabulka ani úvodní odstavec, vyprávějí se v celém dílu. **Chybí-li některá ze čtyř vrstev,
+   sumář ani scénář není hotový** a vrací se do rešerše. Dvě chyby jsou stejně velké:
+   - **samá rodina:** smlouvy, částky a data, ale posluchač neví, v jaké době je a proč se to děje,
+   - **samé dějiny:** výklad nebo cizí příběhy, ve kterých se rodina ztratí.
+3. **Linkou je jedna rodina.** Jeden rod, jeho přímí předci a jejich nejbližší. Vedlejší rod jen tam, kde se s hlavním potká.
+   Příběh cizího člověka jen jako krátké srovnání, jinak patří do samostatného vedlejšího dílu. Dějiny, místo a život
+   té doby cizí příběh nejsou, ty do dílu patří.
+4. **Které místo, určuje rodina.** V každé době se mluví o vsi, kde rodina tehdy žila. Pozdější bydliště se nepředbíhá.
+5. **Dovozovat se smí a má**, když to zdroj dokládá pro lidi stejného stavu, místa a doby. Vylož, jak věc fungovala,
    že to předek nejspíš dělal a kdy by nemusel.
-5. **Dovozují se skutky a podmínky, ne pocity a pohnutky.** „Na robotu nejspíš chodil“ ano. „Celý rod
+6. **Dovozují se skutky a podmínky, ne pocity a pohnutky.** „Na robotu nejspíš chodil“ ano. „Celý rod
    hnala touha po vlastní půdě“ ne: s těmi lidmi nikdo nemluvil a každá generace žila v jiných podmínkách.
    Nehledej jeden smysl, povahu ani osud celého rodu.
-6. **U každé události se ptej „proč“ a „jak“** a odpověď hledej sám, nečekej, až se zeptá uživatel.
-7. **Ohled na lidi.** Žijící osoby a jejich soukromí vynech. Bolestné věci zemřelých (nemanželské dítě, rozvod, trest, nemoc)
+7. **U každé události se ptej „proč“ a „jak“** a odpověď hledej sám, nečekej, až se zeptá uživatel.
+8. **Ohled na lidi.** Žijící osoby a jejich soukromí vynech. Bolestné věci zemřelých (nemanželské dítě, rozvod, trest, nemoc)
    řekni věcně, bez hodnocení, a jen když s tím uživatel souhlasí.
-8. **Podcast není nikdy hotový.** Všechno ukládej tak, aby šel sumář později doplnit.
+9. **Podcast není nikdy hotový.** Všechno ukládej tak, aby šel sumář později doplnit.
 
 ## Soubory
 | Kde | Co |
 |---|---|
 | `podcast/<rod>/RADA.md` | řada dílů, rozhodnutí uživatele, stav kroků – **po pádu číst první** |
+| `podcast/<rod>/README.md` | tabulka díl → soubor, aby autor scénáře našel správný sumář |
 | `podcast/<rod>/reserse/` | paměť rešerše, obsah složky popisuje `reserse.md` |
 | `podcast/<rod>/<díl>/sumar.md` | sumář dílu |
 | `podcast/<rod>/<díl>/scenar/` | scénář po částech a `poznamky.md` od autora |
@@ -57,25 +66,28 @@ do `RADA.md`, a to rovnou na správné místo: zastaralé rozhodnutí přepiš, 
 1. Existuje-li `RADA.md`, přečti ho a pokračuj tam, kde se skončilo.
 2. Udělej inventuru: předci, zdroje, které už máme, dosavadní podcasty.
 3. Projdi po generacích, co rodina měla, co získala a co ztratila.
+4. Polož generace na osu z `dejepis.md`: kdo prožil kterou velkou událost a kolik mu bylo. Tím vzniknou první hranice dílů
+   a seznam otázek „jak tohle dolehlo na jejich ves“.
 
 ## Krok 1 – Doptání, kolo první
 Rod a větev, představa o dílech, podrobné díly, rodinná vyprávění, citlivé věci.
 
 ## Krok 2 – Rešerše
-Nejdůležitější a nejdelší krok, nezkracuj ho. Končí časovou osou a listy předků, které prošly oponentem,
-a nálezy doplněnými do rodokmenu.
+Nejdůležitější a nejdelší krok, nezkracuj ho. Dějiny, místo a život té doby se zkoumají stejně důkladně jako rodina. Končí obrazy doby,
+časovou osou a listy předků, které prošly oponentem, a nálezy doplněnými do rodokmenu.
 
 ## Krok 3 – Knihy k naskenování
 Do `NASKENOVAT.md`: kniha, které kapitoly a proč, kde ji mají, kterého dílu se týká. Úkol zapiš i do seznamu úkolů projektu
 a řekni ho uživateli, ale **nečekej na něj**. Focení vede skill `rodokmen-badatelna`. Až fotky přijdou, následuje krok 9.
 
 ## Krok 4 – Doptání, kolo druhé
-Ukaž, co rešerše našla, a navrhni 2–3 podoby řady. U každého dílu: pracovní název, předci a roky, téma, co se v rodině změnilo,
-nejsilnější příběhy, slabá místa, délka. K doporučené podobě přidej 2–4 úryvky po 5–10 větách, na kterých se domluví tón.
+Ukaž, co rešerše našla, a navrhni 2–3 podoby řady. U každého dílu: pracovní název, historické období a jeho 3–5 opěrných událostí, předci a roky,
+téma, co se v rodině změnilo, nejsilnější příběhy, slabá místa, délka. K doporučené podobě přidej 2–4 úryvky po 5–10 větách, na kterých se domluví tón.
 
 Řada má dva druhy dílů a potřebuje oba:
-- **Časové díly** vedou rodinu dějinami. Jeden je zhruba jedno století a asi 40 minut, hranice se kladou tam, kde se
-  v rodině něco změnilo. Délka se řídí látkou: přes 50 minut navrhni rozdělení, pod 25 minut spojení nebo další rešerši.
+- **Časové díly** vedou rodinu dějinami. Jeden je zhruba jedno století a asi 40 minut. **Díl vymezují dějiny:** vezmi období
+  z `dejepis.md`, které má vlastní ráz (třeba od konce třicetileté války po války Marie Terezie), a přesnou hranici posuň
+  k nejbližší změně v rodině. Délka se řídí látkou: přes 50 minut navrhni rozdělení, pod 25 minut spojení nebo další rešerši.
 - **Podrobné díly** zůstanou u jedné věci a jdou do hloubky: voják a jeho cesta válkou (výcvik, fronta, bitvy, zajetí, místa,
   návrat), emigrace, dětství podle vzpomínek, jedno místo. Mají vlastní rešerši a sumář stejně důkladné jako časový díl.
   Časový díl z nich řekne jen to hlavní a odkáže na ně.
@@ -88,7 +100,8 @@ stojí a proč se dál nedošlo. Je-li jeho vazba nejistá, řekni to. Každý r
 způsobem**: obecný úvod, který by šel přehrát i u jiného rodu, je chyba.
 
 ## Krok 5 – Sumář
-Jeden díl = jeden sumář. Po napsání projde koly s oponentem. Pak ho porovnej s `podcast/REJSTRIK.md`: co je vyložené
+Jeden díl = jeden sumář. `python3 -I PODCAST_DIR/tools/podcast.py sumar podcast/<rod>/<díl>` ověří, že každé období má všechny
+čtyři vrstvy; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec ho porovnej s `podcast/REJSTRIK.md`: co je vyložené
 v jiném díle, označ „jen připomenout, viz díl …“. U prvního dílu řady přečti i první díly ostatních rodů a vypiš, které
 části výkladu o pátrání už zazněly a čím se má tenhle lišit.
 
@@ -100,8 +113,11 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 
 ## Krok 7 – Kontrola scénáře
 1. Přečti díl celý a porovnej se sumářem. Tvrzení, které v něm není, najdi ve zdroji a do sumáře doplň, nebo škrtni.
-2. Projdi ho podle `pro_autora.md`. Hlavně: je dovozené poznat od doloženého? Je pořád jasné, o kom je řeč, kde a kdy?
-   Nezůstalo „a proč?“ bez odpovědi? Drží se rodiny? Nepřipisuje lidem pocity nebo jednu společnou
+2. Projdi ho podle `pro_autora.md`. U každé části si odpověz: Ví posluchač, jaká je doba a co se děje ve světě a v Čechách?
+   Umí si představit místo a ví, co se tam tehdy dělo? Dozvěděl se, jak lidé žili? Je řečeno, čím se to dotklo rodiny?
+   Část, které některá odpověď chybí, se přepíše.
+   Dál: je dovozené poznat od doloženého? Je pořád jasné, o kom je řeč, kde a kdy?
+   Nezůstalo „a proč?“ bez odpovědi? Nepřipisuje lidem pocity nebo jednu společnou
    pohnutku? Porovnej ho s díly ostatních rodů na webu, hlavně úvod: stejný výklad jiným slovem je pořád opakování.
 3. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.

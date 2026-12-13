@@ -3,6 +3,8 @@
 Jediný soubor, který autor scénáře dostane. Projekt ani rešerši nevidí, takže v něm musí být všechno.
 
 - **Odrážky, ne příběh.** Data, souvislosti a podrobnosti, stručně a věcně. Formulace ladí autor.
+- **Od velkých dějin k člověku.** Látka je seřazená po obdobích. Každé začíná obrazem doby (svět, Čechy, místo, jak se žilo) a teprve
+  v něm jsou události rodiny. Časová osa je jen rejstřík, vyprávět se musí dát z oddílu 5.
 - **Celý kontext do detailu.** Když autorovi něco chybí, je to chyba sumáře.
 - **Zásobárna, ne osnova.** Obsahuje všechno použitelné, i když se to do dílu nevejde. Kvůli délce dílu se nic nekrátí
   a látka se nedělí na části. Běžně 8 000–15 000 slov.
@@ -26,12 +28,12 @@ druh: časový / podrobný
 tema: věcná otázka na dobu, ke které se díl vrací
 ---
 ## 1. Pokyny pro autora        text z pro_autora.md, přání uživatele k dílu, schválené úryvky jako vzor tónu
-## 2. O čem díl je              co rodina na začátku a na konci měla, co se změnilo, co si má posluchač odnést
+## 2. O čem díl je              jaké období dějin to je a co se v něm ve světě a v Čechách změnilo; co rodina na začátku a na konci měla, co se změnilo, co si má posluchač odnést
 ## 3. Kdo je kdo a kde je doma  předci, příbuzní, sousedé (věk, dům, vztah, výslovnost jména); vsi a vzdálenosti
 ## 4. Časová osa                tabulka: rok | svět | Čechy | kraj a panství | rodina (věky); označ 3 hlavní události světa
                                a co posluchač zná ze školy
-## 5. Látka                     předci a události v čase, viz vzor
-## 6. Jak se tehdy žilo         dům, jídlo, práce, dávky, peníze, svatba, dědění, nemoc, víra; koho se to týkalo a koho ne
+## 5. Látka                     po obdobích: nejdřív obraz doby, pak předci a události, viz vzory
+## 6. Jak se tehdy žilo         co platí pro celý díl: dům, jídlo, práce, dávky, peníze, svatba, dědění, nemoc, víra; koho se to týkalo a koho ne
 ## 7. Míry a peníze             každé číslo z dílu a jeho převody
 ## 8. Návrhy vyprávění          2–3 možné začátky, závěr, pořadí, co kde připomenout
 ## 9. Co už zaznělo jinde       výklad → díl
@@ -40,10 +42,24 @@ tema: věcná otázka na dobu, ke které se díl vrací
 ## 12. Změny                    od druhé verze: co je nové a kterých částí scénáře se to týká
 ```
 
+## Vzor období (oddíl 5)
+Vychází z `DOBA.md`. Každé období ho má celý, i když se rodiny dotkl jen nepřímo. Nadpis `### Období` a názvy řádků zachovej,
+kontroluje je `podcast.py sumar`. Pod řádkem může být, kolik odrážek látka unese. Události rodiny jsou pod tím jako `####`.
+```
+### Období 1701–1715: válka o španělské dědictví
+- svět: kdo s kým bojuje a proč; co posluchač zná ze školy (K, zdroj)
+- Čechy: kdo vládne, co nařídil, daně, odvody, mor, úroda (K, zdroj)
+- místo: co se stalo ve vsi, na panství a v kraji, co sem dolehlo a jak to tam vypadalo (D/O, zdroj)
+- jak se žilo: den a rok chalupníka, co jedl, kolik dní pracoval pro pána (O, zdroj)
+- co posluchače překvapí: …
+- most k rodině: příčina / podmínky / souběh – jednou větou, proč tohle vyprávíme u Nováků
+```
+
 ## Vzor jedné události (oddíl 5)
 Vychází z listu předka. Rodina, místo i čísla jsou smyšlené.
 ```
-### 1712 – Novákovi prodávají grunt ve Lhotě
+#### 1712 – Novákovi prodávají grunt ve Lhotě
+- doba: třetí rok po kruté zimě, daně na válku se zvedly (K, zdroj) – podmínky, příčina doložená není
 - D: 3. 4. 1712 koupil Václav Malý grunt čp. 5 od Jana Nováka za 120 kop; dluh 30 strychů žita (pozemková kniha, s. 88)
 - D: Janovi je 51 let, synovi Matějovi 19 (matrika, s. 14 a 31)
 - D: týž rok prodali pro dluhy i dva sousedé, čp. 3 a 9 (pozemková kniha, s. 85 a 90)

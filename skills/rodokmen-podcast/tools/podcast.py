@@ -1,5 +1,6 @@
 """Kontrola a stav dílu podcastu.
 
+python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře svět, Čechy, místo, život lidí a rodinu?
 python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
 python3 -I podcast.py namluveno <složka dílu> [část…]   zapamatuje texty, ke kterým je hotový zvuk
 python3 -I podcast.py stav      <složka dílu>   co je potřeba znovu namluvit
@@ -16,6 +17,28 @@ MALE = "a-záčďéěíňóřšťúůýž"
 JMENO = re.compile(rf"\b[{VELKE}][{MALE}]+(?: [{VELKE}][{MALE}]+)+")
 ROK = re.compile(
     r"\b(?:(?:čtrnáct|patnáct|šestnáct|sedmnáct|osmnáct|devatenáct) set|1[4-9]\d\d\b|20\d\d\b)", re.I)
+
+
+VRSTVY = ("svět", "Čechy", "místo", "jak se žilo", "most k rodině")
+
+
+def sumar(dil):
+    latka = re.search(r"^## 5\..*?(?=^## 6\.)", (dil / "sumar.md").read_text(encoding="utf-8"), re.M | re.S)
+    obdobi = re.split(r"^### ", latka.group() if latka else "", flags=re.M)[1:]
+    if not obdobi:
+        sys.exit("CHYBA: oddíl 5 nemá žádné „### Období …“.")
+    chyby = []
+    for text in obdobi:
+        nazev = text.splitlines()[0]
+        if not nazev.startswith("Období"):
+            chyby.append(f"{nazev}: nadpis má začínat „Období“")
+        chyby += [f"{nazev}: chybí „{v}“" for v in VRSTVY
+                  if not re.search(rf"^- (?:\*\*)?{v}:(?:\*\*)? *\S", text, re.M)]
+        if not re.search(r"^#### ", text, re.M):
+            chyby.append(f"{nazev}: chybí událost rodiny (####)")
+    if chyby:
+        sys.exit("CHYBA:\n" + "\n".join(chyby))
+    print(f"{len(obdobi)} období, každé má svět, Čechy, místo, život lidí i rodinu.")
 
 
 def casti(dil):
@@ -86,13 +109,13 @@ def stav(dil):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("kontrola", "namluveno", "stav"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "kontrola", "namluveno", "stav"):
         sys.exit(__doc__)
     dil = Path(sys.argv[2])
     if sys.argv[1] == "namluveno":
         namluveno(dil, sys.argv[3:])
     else:
-        {"kontrola": kontrola, "stav": stav}[sys.argv[1]](dil)
+        {"sumar": sumar, "kontrola": kontrola, "stav": stav}[sys.argv[1]](dil)
 
 
 if __name__ == "__main__":
