@@ -29,6 +29,11 @@ CISLO = re.compile(
     r"\b(?:\d+|(?:dva|tři|čtyři|pět|šest|sedm|osm|devět)(?:cet|cát|desát|náct)?\w*|deset\w*|jedenáct\w*|čtrnáct\w*|patnáct\w*"
     r"|devatenáct\w*|sto|stě|sta|set|tisíc\w*)\b", re.I)
 NEVIME = re.compile(r"\b(?:nevíme|neví se|neumíme|neříkají?|neuvádí|nikde nestojí|mlčí|(?:se|ho|ji|je) nenaš\w+)\b", re.I)
+CASTKA = re.compile(r"\b(?:kop(?:a|y|u|ou|ách|ami)?|zlat(?:ý|ých|é|ými)|krejcar\w*|groš\w*|korun\w*)\b", re.I)
+KUPNI_SILA = re.compile(r"\b(?:kr[aá]v\w*|mzd\w*|vydělal\w*|měsíc\w* práce|rok\w* práce|dn\w* práce)\b", re.I)
+ODKAZ_NA_ROK = re.compile(r"ve? (?:stejném|témž|tom) roce|(?:téhož|toho) roku|rok (?:předtím|nato|poté)|\bo \w+ (?:rok|roky|let) později", re.I)
+BEZ_JMENA = re.compile(r"\b(?:válk|válc|válek|povstání|mír(?:u|em)?\b)", re.I)
+JMENO_UDALOSTI = re.compile(r"třicetilet|sedmilet|světov|slezsk|prusk|napoleon|dědictví|selské", re.I)
 VATA = ("tedy", "totiž", "přitom", "ovšem", "však", "vlastně", "nejspíš", "možná", "asi", "prý", "přesto", "také", "ještě")
 HODNOCENI = ("typ", "zmena", "porozumeni", "ztraceno", "bez_opory", "posluchacu", "nit", "pozornost", "vtazeni", "lide", "dejiny",
              "pomer", "vyhrady", "dalsi", "poslech")
@@ -65,6 +70,8 @@ def sumar(dil):
         chyby += [f"{nazev}, {jmeno}: chybí „{r.split('[')[0]}“" for jmeno, telo in udalosti for r in chybi(telo, UDALOST)]
         if not re.search(r"^#### (?!Událost:)", text, re.M):
             chyby.append(f"{nazev}: chybí událost rodiny (####)")
+    if not re.search(r"^- \*\*Kupní síla", cely, re.M):
+        chyby.append("oddíl 7: chybí „- **Kupní síla <roky>:** …“")
     if not (dil / "co_bylo_drive.md").exists():
         chyby.append("chybí co_bylo_drive.md: co zaznělo ve starší verzi a kam to přišlo (krok 5)")
     if chyby:
@@ -109,6 +116,16 @@ def zlozvyky(dil):
     print("Vycpávková slova (nad 2 na pět minut projít):")
     for slovo, pocet in slova.most_common():
         print(f"  {slovo}: {pocet}× ({pocet / na_5min:.1f} na pět minut)")
+    for cast, text in texty.items():
+        if CASTKA.search(text) and not KUPNI_SILA.search(text):
+            print(f"CHYBÍ KUPNÍ SÍLA: {cast} mluví o penězích a neříká, co se za ně dalo mít.")
+    print("Odkazy na rok bez letopočtu a války bez jména:")
+    for cast, text in texty.items():
+        for veta in re.split(r"(?<=[.!?“])\s+", text):
+            if ODKAZ_NA_ROK.search(veta) and not ROK.search(veta):
+                print(f"  {cast}: KTERÝ ROK? {veta[:110]}")
+            if BEZ_JMENA.search(veta) and not JMENO_UDALOSTI.search(veta):
+                print(f"  {cast}: {veta[:110]}")
     for nadpis, citac, mez in (("Opakované obraty", obraty, 4), ("Stejné začátky vět", zacatky, 4)):
         print(f"{nadpis} (aspoň {mez}×):")
         for obrat, pocet in citac.most_common():

@@ -34,7 +34,7 @@ tema: věcná otázka na dobu, ke které se díl vrací
                                a co posluchač zná ze školy
 ## 5. Látka                     po obdobích: nejdřív obraz doby, pak předci a události, viz vzory
 ## 6. Jak se tehdy žilo         co platí pro celý díl: dům, jídlo, práce, dávky, peníze, svatba, dědění, nemoc, víra; koho se to týkalo a koho ne
-## 7. Míry a peníze             každé číslo z dílu a jeho převody
+## 7. Míry a peníze             každé číslo z dílu a jeho převody; pro každou dobu řádek „- **Kupní síla <roky>:** …“ (kráva, roční mzda čeledína)
 ## 8. Návrhy vyprávění          2–3 možné začátky, závěr, pořadí, co kde připomenout
 ## 9. Co vyložit a co jen ukotvit  tabulka: věc | vyložit podrobně tady / jen ukotvit | ukotvující věta | na který díl odkázat (z `podcast/REJSTRIK.md`)
 ## 10. Nejistoty a zákazy       otázky bez odpovědi, sporné věci, co neříkat, citlivé věci, časté omyly

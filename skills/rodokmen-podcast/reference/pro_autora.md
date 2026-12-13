@@ -50,6 +50,10 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 ## Aby se posluchač neztratil
 - **Ukotvuj pořád:** kdo to je, čí je syn nebo bratr, kolik mu je, kde je doma a který je rok. Na začátku každé části, pokaždé,
   když na scénu přijde člověk, a po každém skoku **řekni letopočet znovu**, i když už zazněl. Pokaždé trochu jinak. Připomínání je vítané, vycpávka ne.
+- **Událost vždy pojmenuj.** Ne „po válce“, ale „po třicetileté válce“ nebo „za sedmileté války“. Platí to i pro povstání, mír, hlad, soupis
+  a nařízení, a to i když jsi o nich mluvil před chvílí. Holé „válka“ smí stát jen hned za větou, která ji jménem řekla.
+- **Rok řekni číslem, ne odkazem.** „Ve stejném roce jako soused“, „rok předtím“ nebo „toho roku“ posluchači nic neřekne, když letopočet
+  nezazněl ve větě těsně před tím. Místo toho: „Roku šestnáct set padesát jedna byl podruhem i …“.
 - **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny, odhad
   („necelou hodinu chůze“) stačí.
 - **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,
@@ -62,6 +66,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 
 ## Čísla a peníze
 - Nejdřív význam, pak číslo. Zaokrouhluj a vyber ze sumáře jeden převod. Letopočet často nahradí věk nebo odstup.
+- **Samotná částka nic neříká.** Když v části poprvé zazní cena, dluh nebo mzda, přidej hned větu o kupní síle z té doby: kolik krav,
+  kolik měsíců mzdy („Čtyři kopy. Kráva tehdy stála asi deset.“). V každé části znovu, i když to zaznělo dřív. Přepočet na groše nestačí.
 - Dvě částky vedle sebe jen s vysvětlením, zda jde o jinou věc, nebo o jinou dobu: „Místo na chalupu stálo čtyři kopy, celý
   grunt několik set.“
 - Obchod musí dávat smysl: kdo prodává, proč, co dostal a co mu zbylo. Když smysl nedává, napiš to do poznámek.

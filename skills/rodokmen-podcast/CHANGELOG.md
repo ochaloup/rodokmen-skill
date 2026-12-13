@@ -1,5 +1,10 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.4 – 13. 12. 2026
+- Událost se vždy jmenuje celá: „po třicetileté válce“, ne „po válce“. Holé zmínky vypíše `podcast.py zlozvyky`.
+- Rok se říká číslem, ne odkazem „ve stejném roce jako …“.
+- U částky je v každé části věta o kupní síle (kráva, mzda). Sumář má v oddílu 7 povinný řádek „Kupní síla“, obojí hlídá nástroj.
+
 ## 0.3.3 – 13. 12. 2026
 Při přepisování se ztrácely věci, které už dřív zazněly a líbily se.
 - Krok 5: soupis `co_bylo_drive.md`, každá věc ze starší verze má rozhodnutí. Bez něj `podcast.py sumar` neprojde.

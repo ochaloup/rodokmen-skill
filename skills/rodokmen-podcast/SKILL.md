@@ -184,7 +184,9 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    Porovnej i úvody prvních dílů všech rodů.
 4. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.
-   **Jazykové zlozvyky:** `podcast.py zlozvyky podcast/<rod>/<díl>` vypíše vycpávková slova, opakované obraty a stejné začátky vět.
+   **Jazykové zlozvyky:** `podcast.py zlozvyky podcast/<rod>/<díl>` vypíše vycpávková slova, opakované obraty, stejné začátky vět
+   věty, kde je válka nebo povstání bez jména nebo odkaz na rok bez letopočtu, a části, kde zní částka bez kupní síly.
+   Jméno, rok i kupní sílu doplň, pokud nezazněly těsně před tím.
    Přidej, co jmenoval první poslech. Každý výskyt přečti ve větě: vysvětlivku jednou řekni dvojtečkou, jednou „to je“, jindy
    ji škrtni. Nenahrazuj jedno oblíbené slovo druhým a nech, co se opakuje schválně (jméno, refrén, připomenutí místa).
    Po opravě spusť příkaz znovu, nový zlozvyk často vznikne při odstraňování starého.
