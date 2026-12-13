@@ -106,7 +106,7 @@ téma, co se v rodině změnilo, nejsilnější příběhy, slabá místa, délk
 Řada má dva druhy dílů a potřebuje oba:
 - **Časové díly** vedou rodinu dějinami. Jeden je zhruba jedno století a asi 40 minut. **Díl vymezují dějiny:** vezmi období
   z `dejepis.md`, které má vlastní ráz (třeba od konce třicetileté války po války Marie Terezie), a přesnou hranici posuň
-  k nejbližší změně v rodině. Délka se řídí látkou: přes 50 minut navrhni rozdělení, pod 25 minut spojení nebo další rešerši.
+  k nejbližší změně v rodině. Délka se řídí látkou: hodina je strop, a jen když to látka opravdu potřebuje. Přes hodinu navrhni rozdělení, pod 25 minut spojení nebo další rešerši.
 - **Podrobné díly** zůstanou u jedné věci a jdou do hloubky: voják a jeho cesta válkou (výcvik, fronta, bitvy, zajetí, místa,
   návrat), emigrace, dětství podle vzpomínek, jedno místo. Mají vlastní rešerši a sumář stejně důkladné jako časový díl.
   Časový díl z nich řekne jen to hlavní a odkáže na ně.
@@ -128,7 +128,7 @@ starší nenajdeme a co je u nich jiné. Každý pramen se jen ukotví jednou v�
 
 ## Krok 5 – Sumář
 Jeden díl = jeden sumář. `python3 -I PODCAST_DIR/tools/podcast.py sumar podcast/<rod>/<díl>` ověří, že každé období má Čechy,
-místo, život lidí, dopad na člověka a rodinu, a že první díl má oddíl „Jak jsme předky našli“; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec projdi `podcast/REJSTRIK.md` (není-li, založ ho z hotových dílů všech rodů)
+místo, život lidí, ženy a děti, dopad na člověka a rodinu, a že první díl má oddíl „Jak jsme předky našli“; dokud hlásí chybu, sumář nejde dál. Pak projde koly s oponentem. Nakonec projdi `podcast/REJSTRIK.md` (není-li, založ ho z hotových dílů všech rodů)
 a vyplň oddíl 9: u každé věci, která v dílu zazní, buď „vyložit podrobně tady“, nebo „ukotvit větou a odkázat na díl …“.
 Co se vykládá podrobně tady, zapiš do rejstříku hned, ať to další díl nepřevezme.
 

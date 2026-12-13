@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.12 – 13. 12. 2026
+- Život žen a dětí je povinná část každého období, hlídá ji `podcast.py sumar`. Díl může mít až hodinu, když to látka potřebuje.
+
 ## 0.2.11 – 13. 12. 2026
 - Poučení z tvorby prvního dílu: osm chyb, které se opakují i u údajů se zdrojem, ověřování nálezů oponenta, zvlášť hledat život
   žen a dětí, pevná označení lidí stejného jména, jedna měna v dílu, znovu kontrolovat po každé opravě, zkušební namluvení.

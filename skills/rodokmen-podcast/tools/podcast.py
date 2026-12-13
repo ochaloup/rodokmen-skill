@@ -33,7 +33,7 @@ VATA = ("tedy", "totiž", "přitom", "ovšem", "však", "vlastně", "nejspíš",
 HODNOCENI = ("typ", "zmena", "porozumeni", "ztraceno", "bez_opory", "posluchacu", "nit", "pozornost", "vtazeni", "lide", "dejiny",
              "pomer", "vyhrady", "dalsi", "poslech")
 
-VRSTVY = ("Čechy", "místo", "jak se žilo", "co to znamenalo pro člověka", "most k rodině")
+VRSTVY = ("Čechy", "místo", "jak se žilo", "ženy a děti", "co to znamenalo pro člověka", "most k rodině")
 HLEDANI = "Jak jsme předky našli"
 KROKY_HLEDANI = ("nejstarší předek", "cesta k němu", "prameny", "proč ne dál", "omyly a nejistoty", "co by ještě pomohlo")
 

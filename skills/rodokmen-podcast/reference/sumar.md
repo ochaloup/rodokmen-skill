@@ -56,6 +56,7 @@ kontroluje je `podcast.py sumar`. Pod řádkem může být, kolik odrážek lát
 - Čechy: kdo vládne, co nařídil, daně, odvody, mor, úroda; co posluchač zná ze školy (K, zdroj)
 - místo: co se stalo ve vsi, na panství a v kraji, co sem dolehlo a jak to tam vypadalo (D/O, zdroj)
 - jak se žilo: den a rok chalupníka, co jedl, kolik dní pracoval pro pána (O, zdroj)
+- ženy a děti: co dělala hospodyně, nádenice nebo vdova, kolik dětí přežilo, kdy šly do služby; co z toho víme o našich (O/D, zdroj)
 - co to znamenalo pro člověka: o kolik víc platil na daních, co směl a nesměl kvůli moru, koho odvedli (O, zdroj)
 - co posluchače překvapí: …
 - most k rodině: příčina / podmínky / souběh – jednou větou, proč tohle vyprávíme u Nováků
