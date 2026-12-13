@@ -114,6 +114,10 @@ Základní smyčka pro každou osobu:
    a obnov otisk (`tools/pribehy.py otisk <číslo>`, `reference/pribehy.md` → Příběhy osob).
 
 Pravidla, která chrání kvalitu:
+- **Každý údaj má zdroj, který jde dohledat.** Platí pro osoby, příběhy, obce i zajímavosti. Fakt z matriky nebo knihy
+  v archivu: klíč zápisu v `r`, v textu odkaz `/zdroj/<klíč>/`. Fakt z literatury: v závorce autor, název a strana, je-li
+  dílo online, i odkaz. Údaj od rodiny: kdo ho řekl nebo odkud je. Výpis, který cituje starší knihu, není původní pramen –
+  uveď, z čeho čerpáš, a u důležitých událostí dohledej originál. Údaj bez zdroje nepiš jako fakt.
 - **Než něco ohlásíš jako nové, prohledej** `data/osoby.py`, `data/zaznamy.json` a `data/research_log.md`
   (jméno, místo, rok). Snadno „objevíš“ něco, co už v datech je.
 - **Zápis do dat:** `zaznamy`, `svazky`, `prepisy`, `dokumenty` přes `python3 -I tools/zapis.py <soubor> <klíč> pracovni/x.json`
