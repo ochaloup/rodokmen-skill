@@ -72,6 +72,7 @@ Orientační míra. Je to pomůcka, ne pravidlo. Kvůli ní nic dobrého nevyhaz
 
 ## Jazyk a převod na řeč
 - Mluv přirozeně a prostě, krátkými, různě dlouhými větami. Jedna myšlenka, jedna věta.
+- Hlídej si vlastní oblíbená slova („tedy“, „nejspíš“, „přitom“, „nevíme“) a stejné začátky vět. Posluchač je slyší dřív než ty.
 - Bez knižních obratů, patosu, citových shrnutí a „představte si“.
 - Čísla, letopočty a pořadí slovy („sedmnáct set padesát čtyři“). Žádné zkratky, závorky, nadpisy ani poznámky.
 - Jména piš tak, jak se vyslovují (oddíl 3 sumáře). Pauzu dělá tečka a nový odstavec.

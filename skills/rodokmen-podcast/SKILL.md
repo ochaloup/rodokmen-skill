@@ -155,6 +155,10 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    Porovnej i úvody prvních dílů všech rodů.
 4. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.
+   **Jazykové zlozvyky:** `podcast.py zlozvyky podcast/<rod>/<díl>` vypíše vycpávková slova, opakované obraty a stejné začátky vět.
+   Přidej, co jmenoval první poslech. Každý výskyt přečti ve větě: vysvětlivku jednou řekni dvojtečkou, jednou „to je“, jindy
+   ji škrtni. Nenahrazuj jedno oblíbené slovo druhým a nech, co se opakuje schválně (jméno, refrén, připomenutí místa).
+   Po opravě spusť příkaz znovu, nový zlozvyk často vznikne při odstraňování starého.
 5. **Poměr vrstev.** Do `<díl>/vrstvy.txt` dej ke každé části řádek `01_petr: S C M R R Z`, jednu značku na odstavec podle toho,
    o čem hlavně je: `S` svět, `C` Čechy, `M` místo, `Z` život lidí, `R` rodina, `H` hledání předků. Značkuje kontrolor, ne autor.
    `podcast.py pomer podcast/<rod>/<díl>` spočítá podíly slov. Svět je jen v první části,

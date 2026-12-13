@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.10 – 13. 12. 2026
+- Kontrola jazykových zlozvyků scénáře: nový příkaz `podcast.py zlozvyky` a postup v kroku 7.
+
 ## 0.2.9 – 13. 12. 2026
 - Z prvního poslechu se berou místa, kde se agent ztratil, ne jeho známky. Ty na opravu nereagovaly.
 

@@ -3,6 +3,7 @@
 python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře Čechy, místo, život lidí, dopad na člověka a rodinu?
 python3 -I podcast.py opakovani <složka dílu>   kde scénář mluví o věcech podrobně vyložených v jiném dílu
 python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
+python3 -I podcast.py zlozvyky  <složka dílu>   slova a obraty, které se v dílu opakují
 python3 -I podcast.py pomer     <složka dílu>   kolik slov má která vrstva, podle vrstvy.txt
 python3 -I podcast.py mereni    <složka dílu>   změří díl a zapíše ho do podcast/MERENI.csv (viz reference/mereni.md)
 python3 -I podcast.py namluveno <složka dílu> [část…]   zapamatuje texty, ke kterým je hotový zvuk
@@ -13,6 +14,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from datetime import date
 from pathlib import Path
 
@@ -27,6 +29,7 @@ CISLO = re.compile(
     r"\b(?:\d+|(?:dva|tři|čtyři|pět|šest|sedm|osm|devět)(?:cet|cát|desát|náct)?\w*|deset\w*|jedenáct\w*|čtrnáct\w*|patnáct\w*"
     r"|devatenáct\w*|sto|stě|sta|set|tisíc\w*)\b", re.I)
 NEVIME = re.compile(r"\b(?:nevíme|neví se|neumíme|neříkají?|neuvádí|nikde nestojí|mlčí|(?:se|ho|ji|je) nenaš\w+)\b", re.I)
+VATA = ("tedy", "totiž", "přitom", "ovšem", "však", "vlastně", "nejspíš", "možná", "asi", "prý", "přesto", "také", "ještě")
 HODNOCENI = ("typ", "zmena", "porozumeni", "ztraceno", "bez_opory", "posluchacu", "nit", "pozornost", "vtazeni", "lide", "dejiny",
              "pomer", "vyhrady", "dalsi", "poslech")
 
@@ -84,6 +87,26 @@ def kontrola(dil):
         celkem += slov
         print(f"{soubor.stem:<34}{slov:>6}{slov / SLOV_ZA_MINUTU:>6.1f}{len(ROK.findall(text)):>6}{len(nova):>12}")
     print(f"celkem {celkem} slov, asi {celkem / SLOV_ZA_MINUTU:.0f} minut")
+
+
+def zlozvyky(dil):
+    texty = {s.stem: s.read_text(encoding="utf-8") for s in casti(dil)}
+    na_5min = sum(len(t.split()) for t in texty.values()) / (5 * SLOV_ZA_MINUTU)
+    slova, obraty, zacatky = Counter(), Counter(), Counter()
+    for text in texty.values():
+        for veta in re.split(r"(?<=[.!?“])\s+", text):
+            v = re.findall(r"\w+", veta.lower())
+            slova.update(w for w in v if w in VATA)
+            obraty.update(" ".join(v[i:i + 3]) for i in range(len(v) - 2))
+            zacatky.update([" ".join(v[:2])] if len(v) > 2 else [])
+    print("Vycpávková slova (nad 2 na pět minut projít):")
+    for slovo, pocet in slova.most_common():
+        print(f"  {slovo}: {pocet}× ({pocet / na_5min:.1f} na pět minut)")
+    for nadpis, citac, mez in (("Opakované obraty", obraty, 4), ("Stejné začátky vět", zacatky, 4)):
+        print(f"{nadpis} (aspoň {mez}×):")
+        for obrat, pocet in citac.most_common():
+            if pocet >= mez:
+                print(f"  {obrat}: {pocet}×")
 
 
 def opakovani(dil):
@@ -211,13 +234,13 @@ def stav(dil):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "pomer", "mereni", "namluveno", "stav"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "zlozvyky", "pomer", "mereni", "namluveno", "stav"):
         sys.exit(__doc__)
     dil = Path(sys.argv[2])
     if sys.argv[1] == "namluveno":
         namluveno(dil, sys.argv[3:])
     else:
-        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "pomer": pomer, "mereni": mereni, "stav": stav}[sys.argv[1]](dil)
+        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "zlozvyky": zlozvyky, "pomer": pomer, "mereni": mereni, "stav": stav}[sys.argv[1]](dil)
 
 
 if __name__ == "__main__":
