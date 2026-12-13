@@ -24,7 +24,8 @@ Projdi všechno a zapiš i to, co nic nepřineslo.
 
 **Každý dotaz pusť dvakrát: vlastním vyhledáváním a přes Gemini.** Každé najde jiné věci. Ke Gemini se dostaneš:
 1. příkazem `gemini` v terminálu, je-li nainstalovaný a přihlášený,
-2. jinak na https://gemini.google.com v prohlížeči (Playwright nebo Claude in Chrome; přihlásí se uživatel),
+2. jinak na https://gemini.google.com v prohlížeči (Playwright nebo Claude in Chrome). Nejdřív stránku otevři a podívej se, jestli už
+   přihlášení platí; uživatele popros, jen když neplatí,
 3. když nejde nic z toho, dej dotazy uživateli k vložení a zapiš, že polovina hledání chybí.
 
 Ptej se na názvy, autory a odkazy, ne na fakta. Žijící osoby a osobní údaje do dotazu nepatří. Odkaz od Gemini může být

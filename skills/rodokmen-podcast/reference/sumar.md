@@ -22,10 +22,11 @@ Jediný soubor, který autor scénáře dostane. Projekt ani rešerši nevidí, 
 rod: …            dil: 2 z 5        nazev: …
 obdobi: 1701–1799 verze: 1 (datum)  delka: asi 40 minut
 predci: číslo, jméno, roky, role v dílu
-opora: jedna otázka nebo téma, ke kterému se díl vrací
+druh: časový / podrobný
+tema: věcná otázka na dobu, ke které se díl vrací
 ---
 ## 1. Pokyny pro autora        text z pro_autora.md, přání uživatele k dílu, schválené úryvky jako vzor tónu
-## 2. O čem díl je              oblouk rodiny, kde začíná a končí, co si má posluchač odnést
+## 2. O čem díl je              co rodina na začátku a na konci měla, co se změnilo, co si má posluchač odnést
 ## 3. Kdo je kdo a kde je doma  předci, příbuzní, sousedé (věk, dům, vztah, výslovnost jména); vsi a vzdálenosti
 ## 4. Časová osa                tabulka: rok | svět | Čechy | kraj a panství | rodina (věky); označ 3 hlavní události světa
                                a co posluchač zná ze školy
@@ -51,7 +52,7 @@ Vychází z listu předka. Údaje jsou ukázka.
 - ukotvení: statek stojí na horním konci vsi, čtvrt hodiny od kostela
 - citát: „…“ (doslova ze zápisu, s. 61)
 - vede k: Jiří se 1701 žení bez gruntu; Jan si 1754 dá do smlouvy pojistku
-- proč je to zajímavé: rodina se k půdě vrací celé další století
+- proč je to zajímavé: další grunt má rodina až za šedesát let
 - nevíme: proč dluh vznikl; zda Jan 1693 ještě žil
 ```
 

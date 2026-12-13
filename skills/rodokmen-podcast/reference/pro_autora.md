@@ -9,7 +9,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 
 ## Co nesmíš porušit
 1. **Všechno, co tvrdíš, je v sumáři.** Z paměti nepřidávej nic: data, zvyky, počasí, pocity, myšlenky ani řeči. Doslova
-   cituj jen to, co je v sumáři označené jako citát.
+   cituj jen to, co je v sumáři označené jako citát. Nehledej, co lidi „hnalo“ nebo „trápilo“, a nespojuj generace jedním
+   osudem. Řekni, co udělali a v jakých podmínkách.
 2. **Rozlišuj, co je jisté.** `D` a `K` řekni rovnou. `O` vylož na lidech té doby a řekni, že náš předek to nejspíš dělal taky
    a kdy by nemusel. `R` uveď jako rodinné vyprávění. Stačí jedno „nejspíš“, nevysvětluj, proč si nejsi jistý. Jen když na
    dohadu stojí celý příběh nebo příbuzenství, řekni to jednou celou větou. Na dohadu nestav další dohad.
@@ -18,7 +19,7 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 ## Příběh
 - **Příběh, ne výčet.** Události spojuj příčinou: protože, a tak, jenže. Každá věta navazuje na předchozí a posluchač ví,
   proč mu to říkáš.
-- **Jedna hlavní otázka dílu.** Zazní brzy, vrací se a na konci dostane odpověď.
+- **Téma dílu je věcná otázka** („jak těžké bylo tehdy získat dům“). Zazní brzy, vrací se a na konci dostane odpověď.
 - **Od velkého k malému.** Evropa pár větami, pak Čechy, kraj, ves a náš předek. Opři se o to, co posluchač zná ze školy.
 - **Odpovídej na „proč“.** Když někdo prodá, odejde nebo se ožení, posluchač chce vědět proč zrovna tehdy. Když to nevíme,
   řekni, co se tehdy dělo a co lidi k takovému kroku vedlo.
