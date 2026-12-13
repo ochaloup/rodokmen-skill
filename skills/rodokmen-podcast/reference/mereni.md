@@ -29,6 +29,8 @@ Kontrolor mu předem připraví ze sumáře deset otázek: 3 rodina (kdo, čí s
 - `bez_opory`: kolik tvrzení nemá oporu v sumáři (z kroku 7.1). Musí být 0, jinak díl nejde ven.
 
 Agent není člověk: pamatuje si víc a nenudí se. Špatný výsledek je varování, dobrý není důkaz.
+Ber od něj **místa, kde se ztratil, a obraty, které ruší**. Jeho známky (pozornost, vtažení) se nezapisují: po velké opravě
+prvního dílu zůstaly stejné. Dva poslechy stačí, pak rozhoduje člověk.
 
 ## 3. Posluchač
 Po poslechu celého dílu se zeptej uživatele, a kdo další z rodiny bude chtít, ať odpoví taky. Známky 1 (vůbec) až 5 (úplně):

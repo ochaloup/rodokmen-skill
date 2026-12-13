@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.9 – 13. 12. 2026
+- Z prvního poslechu se berou místa, kde se agent ztratil, ne jeho známky. Ty na opravu nereagovaly.
+
 ## 0.2.8 – 13. 12. 2026
 - Dotazník pro posluchače jako soubor, i pro poslech na cestě, s otázkou na časté „nevíme“.
 - `NAVAZAT.md`: kde práce skončila a co dál, ať se dá pokračovat po přerušení.
