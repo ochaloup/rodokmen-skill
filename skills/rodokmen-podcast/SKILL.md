@@ -13,7 +13,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 
 | Návod | Kdy | Co v něm je |
 |---|---|---|
-| `reference/reserse.md` | kroky 0, 2 a 5 | kde a jak hledat, pomocníci, otázky ke každé události, převody, kola s oponentem |
+| `reference/reserse.md` | kroky 0, 2 a 5 | kde a jak hledat, pomocníci, přenos nálezů do rodokmenu, otázky ke každé události, převody, kola s oponentem |
 | `reference/dejepis.md` | kroky 2 a 5 | co posluchač zná ze školy |
 | `reference/sumar.md` | krok 5 | co je sumář, druhy tvrzení, osnova |
 | `reference/pro_autora.md` | kroky 4, 5 a 6 | jak se má vyprávět, délka částí, odevzdání |
@@ -62,7 +62,8 @@ do `RADA.md`, a to rovnou na správné místo: zastaralé rozhodnutí přepiš, 
 Rod a větev, představa o dílech, podrobné díly, rodinná vyprávění, citlivé věci.
 
 ## Krok 2 – Rešerše
-Nejdůležitější a nejdelší krok, nezkracuj ho. Končí časovou osou a listy předků, které prošly oponentem.
+Nejdůležitější a nejdelší krok, nezkracuj ho. Končí časovou osou a listy předků, které prošly oponentem,
+a nálezy doplněnými do rodokmenu.
 
 ## Krok 3 – Knihy k naskenování
 Do `NASKENOVAT.md`: kniha, které kapitoly a proč, kde ji mají, kterého dílu se týká. Úkol zapiš i do seznamu úkolů projektu

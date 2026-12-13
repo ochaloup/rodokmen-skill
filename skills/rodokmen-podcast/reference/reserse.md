@@ -50,7 +50,7 @@ Zbytek čtou pomocníci, nejvýš 4 najednou (nebo kolik dovoluje projekt).
 | 5 | **Spojovač**, 1 na předka nebo období | výpisky, které se ho týkají | konečný list v `predci/`, úsek časové osy |
 | 6 | **Oponent** | viz Kola s oponentem | `oponent_<co>_<kolo>.md` |
 
-Hlavní relace skládá `CASOVA_OSA.md`, `OTAZKY.md`, `prevody.md` a `NASKENOVAT.md`.
+Hlavní relace skládá `CASOVA_OSA.md`, `OTAZKY.md`, `prevody.md`, `DO_RODOKMENU.md` a `NASKENOVAT.md`.
 
 - **Jeden soubor má jednoho pisatele.** Data projektu (`data/`) pomocníci nemění, nové poznatky zapíše hlavní relace.
 - **Dávka je tak malá, aby ji čtenář opravdu přečetl:** jedna dlouhá práce, nebo 2–4 krátké texty.
@@ -69,9 +69,27 @@ důvěryhodnost: pramen / odborná práce / populární text
 - s. 34 | 1712 | Lhota | co v textu stojí (kde záleží na slovech, krátká citace) | koho se týká
 ## Jak se žilo (pro jaký stav, dobu a místo to autor dokládá)
 ## Návrhy do příběhu (předek, proč je to zajímavé, které „proč“ to vysvětluje)
+## Návrhy do rodokmenu (osoba, obec nebo stránka, co doplnit či opravit)
 ## Další zdroje, na které práce odkazuje
 ## Rozpory s tím, co už máme
 ```
+
+## Nálezy patří i do rodokmenu
+Rešerše pro podcast často najde víc, než co rodokmen ví. Po každém kole čtení projdi oddíly „Návrhy do rodokmenu“ a každý
+nález porovnej s tím, co v projektu už je:
+
+| Nález | Kam |
+|---|---|
+| údaj o předkovi nebo jeho blízkém | `data/osoby.py` a příběh v `data/pribehy_osob.md` |
+| život ve vsi, panství, dům, událost v kraji | stránka obce nebo tématu v `data/stranky/` |
+| věc zajímavá pro celou rodinu | `data/zajimavosti.md`, `data/pribeh.md` |
+| jiný údaj, než uvádí rodokmen | `data/rozpory_a_novinky.md`; starý údaj přepiš, až když je nový pramen spolehlivější |
+
+- **Každý doplněný údaj nese odkaz na původní text:** u archivu snímek s folii a odkazem, u práce nebo knihy autor, název,
+  strana a adresa. Výpisek, sumář ani podcast zdrojem nejsou.
+- Do rodokmenu jde jen ověřený údaj. Co platí obecně pro stav a dobu, patří na stránku obce nebo tématu, ne k osobě jako její čin.
+- Rozhodni u každého návrhu (doplněno / už tam je / nehodí se a proč) a zapiš to do `reserse/DO_RODOKMENU.md`.
+- Zápis dělá hlavní relace podle pravidel skillu `rodokmen`.
 
 ## List předka a otázky ke každé události
 Nahoře: kdo, čí syn, stav a řemeslo, kde v kterých letech bydlel, jak jistá je vazba na rodiče. Pak události v čase. U každé
