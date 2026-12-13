@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.2.5 – 13. 12. 2026
+- Měří se poměr rodiny, místa, života lidí, Čech a světa ve scénáři (`podcast.py pomer`). Po poslechu prvního dílu se podle
+  naměřených čísel nastaví cíl pro další díly.
+
 ## 0.2.4 – 13. 12. 2026
 - Doporučení, čím díl namluvit: Google AI Studio, model a hlas, které se osvědčily.
 

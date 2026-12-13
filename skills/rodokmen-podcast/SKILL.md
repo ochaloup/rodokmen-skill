@@ -151,7 +151,11 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    Porovnej i úvody prvních dílů všech rodů.
 4. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.
-5. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
+5. **Poměr vrstev.** Do `<díl>/vrstvy.txt` dej ke každé části řádek `01_petr: S C M R R Z`, jednu značku na odstavec podle toho,
+   o čem hlavně je: `S` svět, `C` Čechy, `M` místo, `Z` život lidí, `R` rodina, `H` hledání předků. Značkuje kontrolor, ne autor.
+   `podcast.py pomer podcast/<rod>/<díl>` spočítá podíly slov. Výchozí cíl: rodina 40–60 %, svět do 3 % a jen v první části,
+   v každé části jsou Čechy, místo nebo život i rodina. Hledání se do poměru nepočítá.
+6. Nálezy s návrhem oprav zapiš do `kontrola.md`. Opraví je autor, drobnosti ty. Pak doplň `podcast/REJSTRIK.md`.
 
 ## Krok 8 – Zvuk
 Uživatel části namluví v převodníku textu na řeč a uloží jako `zvuk/<název části>.wav`.
@@ -165,6 +169,9 @@ Pak:
 1. Porovnej začátek a konec každé nahrávky s textem (stačí přepsat prvních a posledních deset vteřin).
 2. `podcast.py namluveno podcast/<rod>/<díl>` zapamatuje texty, ke kterým je zvuk hotový.
 3. `slep.py <výstup.mp3> <části…>` přidá znělku a spojí části.
+
+**Po poslechu prvního dílu** se zeptej, čeho bylo moc a čeho málo, a kde posluchač ztratil nit. Odpověď zapiš do `RADA.md` vedle
+naměřených čísel (poměr vrstev, délka, jména a letopočty na pět minut). Z nich nastav cíl pro další díly té řady.
 
 ## Krok 9 – Aktualizace
 Spouštěč: nový údaj v rodokmenu, naskenovaná kniha, připomínka posluchače.

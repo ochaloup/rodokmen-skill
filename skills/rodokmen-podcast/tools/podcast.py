@@ -3,6 +3,7 @@
 python3 -I podcast.py sumar     <složka dílu>   má každé období sumáře Čechy, místo, život lidí, dopad na člověka a rodinu?
 python3 -I podcast.py opakovani <složka dílu>   kde scénář mluví o věcech podrobně vyložených v jiném dílu
 python3 -I podcast.py kontrola  <složka dílu>   délka částí, hustota jmen a čísel (ukazatele, ne zákazy)
+python3 -I podcast.py pomer     <složka dílu>   kolik slov má která vrstva, podle vrstvy.txt
 python3 -I podcast.py namluveno <složka dílu> [část…]   zapamatuje texty, ke kterým je hotový zvuk
 python3 -I podcast.py stav      <složka dílu>   co je potřeba znovu namluvit
 """
@@ -92,6 +93,27 @@ def opakovani(dil):
                       f"| podrobně v {pole[2]} | {nalez[0][:90]}")
 
 
+PISMENA = {"S": "svět", "C": "Čechy", "M": "místo", "Z": "život", "R": "rodina", "H": "hledání"}
+
+
+def pomer(dil):
+    radky = dict(r.split(":", 1) for r in (dil / "vrstvy.txt").read_text(encoding="utf-8").splitlines() if ":" in r)
+    celkem = dict.fromkeys(PISMENA, 0)
+    print(f"{'část':<34}" + "".join(f"{n:>9}" for n in PISMENA.values()))
+    for soubor in casti(dil):
+        odstavce = [o for o in re.split(r"\n\s*\n", soubor.read_text(encoding="utf-8")) if o.strip()]
+        znacky = radky.get(soubor.stem, "").split()
+        if len(znacky) != len(odstavce) or set(znacky) - set(PISMENA):
+            sys.exit(f"{soubor.stem}: {len(odstavce)} odstavců, ve vrstvy.txt {len(znacky)} značek {' '.join(PISMENA)}")
+        slova = dict.fromkeys(PISMENA, 0)
+        for znacka, odstavec in zip(znacky, odstavce):
+            slova[znacka] += len(odstavec.split())
+        for z in PISMENA:
+            celkem[z] += slova[z]
+        print(f"{soubor.stem:<34}" + "".join(f"{100 * v / sum(slova.values()):>8.0f}%" for v in slova.values()))
+    print(f"{'celkem':<34}" + "".join(f"{100 * v / sum(celkem.values()):>8.0f}%" for v in celkem.values()))
+
+
 def zapis(dil):
     return dil / "zvuk" / "otisky.json"
 
@@ -136,13 +158,13 @@ def stav(dil):
 
 
 def main():
-    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "namluveno", "stav"):
+    if len(sys.argv) < 3 or sys.argv[1] not in ("sumar", "opakovani", "kontrola", "pomer", "namluveno", "stav"):
         sys.exit(__doc__)
     dil = Path(sys.argv[2])
     if sys.argv[1] == "namluveno":
         namluveno(dil, sys.argv[3:])
     else:
-        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "stav": stav}[sys.argv[1]](dil)
+        {"sumar": sumar, "opakovani": opakovani, "kontrola": kontrola, "pomer": pomer, "stav": stav}[sys.argv[1]](dil)
 
 
 if __name__ == "__main__":
