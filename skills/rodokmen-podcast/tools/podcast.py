@@ -26,7 +26,7 @@ KROKY_HLEDANI = ("nejstarší předek", "cesta k němu", "prameny", "proč ne d�
 
 
 def chybi(text, radky):
-    return [r for r in radky if not re.search(rf"^- (?:\*\*)?{r}:(?:\*\*)? *\S", text, re.M)]
+    return [r for r in radky if not re.search(rf"^- (?:\*\*)?{r}:(?:\*\*)?(?: *\S| *\n +\S)", text, re.M)]
 
 
 def sumar(dil):
