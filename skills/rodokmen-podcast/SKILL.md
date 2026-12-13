@@ -32,7 +32,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
    | **Místo a kraj** | podrobně | jak se ta událost dotkla kraje, co se stalo ve vsi a na panství, jak tam život obecně fungoval |
    | **Život člověka a rodina** | podrobně | jak žil, co pro něj událost nebo nařízení znamenaly, co udělal náš předek |
 
-   **Svět je zařazení, ne spojnice.** Vyber věci, které zná každý, ne krále cizí země ani shodu letopočtů s předkem. Nehledej mezi
+   **Svět je zařazení, ne spojnice.** Řekni obecně, čím bylo století důležité pro Evropu nebo svět (dvě tři velké změny). Ne krále cizí země, jméno ani drobný příběh, který by se musel vysvětlovat, a ne shodu letopočtů nebo věku s předkem. Nehledej mezi
    světem a chalupou souvislost, která tam není.
    **Každá velká událost se vysvětluje, nestačí ji zmínit.** „Byla válka, Valdštejna zavraždili“ posluchači nic neřekne. Totéž platí pro menší
    věci: misionáři, mor, zlý rok, povstání. Vždy kdo, proč, jak to probíhalo a co to udělalo s vesnicí. U „zlého roku“ proč byl zlý a kde všude.

@@ -2,6 +2,7 @@
 
 ## 0.3.1 – 13. 12. 2026
 - Vysvětlená událost má mít i roky obratů a říct, co její konec znamenal pro naši zemi. Bez toho autor scénáře musel místo důvodu napsat prázdnou větu.
+- Svět se říká obecně: dvě tři velké změny století, bez jmen a drobných příběhů.
 
 ## 0.3.0 – 13. 12. 2026
 Podle prvního skutečného posluchače: příběhy předků se líbily, kontext doby chyběl.
