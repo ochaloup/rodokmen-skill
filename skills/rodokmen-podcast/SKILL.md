@@ -167,6 +167,9 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 
 ## Krok 7 – Kontrola scénáře
 1. Přečti díl celý a porovnej se sumářem. Tvrzení, které v něm není, najdi ve zdroji a do sumáře doplň, nebo škrtni.
+   **Ověření faktů** pak dej agentovi, který text nepsal: větu po větě proti sumáři a u událostí, citátů a údajů o rodině až do výpisku nebo
+   původního zdroje. Oponent sumáře to nenahradí, chyby zbývají i po něm. Znovu spočítá věky, odstupy a převody se mzdou a měnou té doby
+   a porovná díl se sousedními díly: vzdálenosti, kdo co měl, co už kde zaznělo. Chybu opraví autor ve scénáři i v sumáři.
 2. Projdi ho podle `pro_autora.md`. U každé části si odpověz: Ví posluchač, jaká je doba a co se děje v Čechách?
    Umí si představit místo a ví, co se tam tehdy dělo? Dozvěděl se, jak lidé žili a co pro ně události znamenaly? Je řečeno, čím se to dotklo rodiny?
    Část, které některá odpověď chybí, se přepíše. 

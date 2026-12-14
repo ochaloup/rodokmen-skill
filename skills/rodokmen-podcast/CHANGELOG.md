@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.10 – 14. 12. 2026
+- `pro_autora`: konec minulého dílu se nevypráví znovu, rodina přijde po pár větách dějin, čísla z jiné doby se nepůjčují.
+- Krok 7: ověření faktů scénáře novým agentem, i proti původním zdrojům a sousedním dílům.
+
 ## 0.3.9 – 14. 12. 2026
 - Slavná osoba nemá životopis, jen to, co vysvětluje událost. Příklad končí, jakmile něco dokázal.
 

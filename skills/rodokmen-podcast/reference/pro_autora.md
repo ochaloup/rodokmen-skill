@@ -44,6 +44,11 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   grunt jinému.“ Jméno dostane jen ten, kdo patří k rodině nebo s ní přímo jednal.
 - **Slavná osoba nemá životopis.** Řekni jen to, co vysvětluje událost: čím byla, co udělala a proč. Rodiče, mládí a rok narození vynech.
 - **Příklad skončí, jakmile něco dokázal.** „Podruh koupil grunt po uprchlém“ ukazuje, že to šlo. Kolik měl za rok krav, už nic nepřidá.
+- **Konec minulého dílu nevyprávěj znovu.** Když se roky dvou dílů překrývají, událost má jen jeden z nich. Ten druhý ji připomene
+  jednou větou a přidá, co je nové pro nového člověka.
+- **Rodina přijde nejpozději po pár větách dějin.** Část rodinou začne i skončí. Zákon nebo válka, na které se v půlce části na
+  člověka čeká, jsou moc dlouhé.
+- **Čísla a řády z jiné doby nepůjčuj.** Mzda o dvacet let mladší nebo směna po předkově smrti o něm nic neříká.
 - **Shoda dat není zajímavost.** Že se dvě nesouvisející věci staly ve stejný týden („jedenáct dní před svatbou přišla splátka za oves“),
   do dílu nepatří. Událost zazní, jen když vysvětluje dobu, nebo se rodiny opravdu dotkla.
 - **Nic nenakousni, co nevysvětlíš.** Zajímavost z pozdější části („nechal si do smlouvy napsat švestky“) předem nezmiňuj, posluchač jí
