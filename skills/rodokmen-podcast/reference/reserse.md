@@ -175,6 +175,15 @@ Vznikají, i když má každý údaj zdroj a stranu. Hledej je cíleně:
 6. **Slovo, které přidává viníka.** „Vypálený“ není „vyhořelý“, „vyhnaný“ není „odešel“.
 7. **Dva zápisy, jeden člověk?** Stejné jméno ve dvou pramenech je „nejspíš tentýž“. Koupě „do roka“ jen z letopočtu nevyplývá.
 8. **Sumář si odporuje.** Co oddíl 10 zakazuje, nesmí stát v osách, tabulkách ani v ukázkách tónu. Domněnka v ukázce zní jako fakt.
+9. **Posunutý řádek tabulky.** V ručně psaném seznamu řádky stoupají nebo klesají. Spočítej jména i řádky čísel a ověř součet,
+   je-li v prameni uvedený.
+10. **Náznak pořadím.** Dvě pravdivé věty vedle sebe řeknou třetí, která doložená není (osud jiných hned před naším předkem, „až“,
+   „jak už zaznělo“). Dej mezi ně odstup a napiš rovnou, co o předkovi papíry neříkají.
+
+### Citát z rodinné nahrávky
+Strojový přepis zkomolí slova tak, že vypadají věrohodně. Vypiš navržené citáty do `citaty.md` (nahrávka, čas, kdo mluví, přepis,
+navržené znění) a nech místa přepsat podruhé, po krátkých úsecích. Doslova smí zaznít jen to, co je čitelné v obou přepisech, jinak
+se převypráví. Nejde-li poznat, kdo z pamětníků mluví, řekni „jeden z bratrů“.
 
 **Nejlepší obraz místa bývá v prameni, který už máš.** Když období nemá silnou scénu z místa, přečti znovu celý soupis, zprávu
 nebo kroniku, ze kterých se zatím vzal jen řádek o předkovi.

@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.11 – 14. 12. 2026
+- Rešerše: posunutý řádek tabulky a náznak pořadím vět mezi častými chybami; citáty z rodinných nahrávek se ověřují druhým přepisem.
+
 ## 0.3.10 – 14. 12. 2026
 - `pro_autora`: konec minulého dílu se nevypráví znovu, rodina přijde po pár větách dějin, čísla z jiné doby se nepůjčují.
 - Krok 7: ověření faktů scénáře novým agentem, i proti původním zdrojům a sousedním dílům.
