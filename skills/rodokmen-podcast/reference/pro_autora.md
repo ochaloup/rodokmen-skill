@@ -65,6 +65,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
     nikom nevíme, řekni posledního známého. Kdo to je, bereš ze sumáře, oddíl 4 „Kdo z nás tehdy žil“.
   - **Rok číslem, i když už zazněl.** „Dva roky po soupisu“, „ve stejném roce jako soused“ nebo „toho roku“ samo nestačí. Pokaždé to řekni trochu jinak.
 - **U člověka, který přijde na scénu,** řekni, čí je syn nebo bratr, kolik mu je a kde je doma.
+- **Jedno jméno na jednu věc.** Pojem při prvním výskytu v dílu představ. Druhé jméno téže věci hned spoj s prvním
+  („sedmiletá válka, druhá válka o Slezsko“). Dvě podobné události výslovně odliš („jiná válka než ta o dědictví, osm let po ní“).
 - **Událost vždy pojmenuj.** Ne „po válce“, ale „po třicetileté válce“ nebo „za sedmileté války“. Platí to i pro povstání, mír, hlad, soupis
   a nařízení, a to i když jsi o nich mluvil před chvílí. Holé „válka“ smí stát jen hned za větou, která ji jménem řekla.
 - **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny. Převod
