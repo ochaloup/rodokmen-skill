@@ -27,7 +27,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 ## Příběh
 - **Příběh, ne výčet.** Události spojuj příčinou: protože, a tak, jenže. Každá věta navazuje na předchozí a posluchač ví,
   proč mu to říkáš.
-- **Téma dílu je věcná otázka** („jak těžké bylo tehdy získat dům“). Zazní brzy, vrací se a na konci dostane odpověď.
+- **Téma dílu je věcná otázka** („jak těžké bylo tehdy získat dům“). Zazní brzy, vrací se a na konci dostane odpověď:
+  dvě tři věty, jedna myšlenka. Ne výčet „zaprvé, zadruhé“, ne znovu jména, data smrti a víra z posledních minut, ne „nevíme“.
 - **Od velkého k malému.** Každé nové období otevři několika větami o Čechách, pak kraj, ves, obyčejný den, a tak dojdi k předkovi.
   Opři se o to, co posluchač zná ze školy, a přidej, co neví. Dobu vyprávěj jako děj, ale vždy s rokem: bez něj posluchač neví, kde v dějinách je. U každé změny (nový pán, odměna, pád, zákaz) řekni aspoň jednou větou proč. Když se něco
   dělo jen ve stejné době, řekni to tak („Téhož jara, kdy…“), příčinu si nevymýšlej.
