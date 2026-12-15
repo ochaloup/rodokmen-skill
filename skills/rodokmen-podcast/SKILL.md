@@ -73,7 +73,6 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `podcast/<rod>/reserse/` | paměť rešerše, obsah složky popisuje `reserse.md` |
 | `podcast/<rod>/<díl>/sumar.md` | sumář dílu |
 | `podcast/<rod>/<díl>/scenar/` | scénář po částech a `poznamky.md` od autora |
-| `podcast/<rod>/<díl>/kontrola.md` | nálezy z kontroly scénáře |
 | `podcast/<rod>/<díl>/zvuk/` | namluvené části |
 | `podcast/<rod>/<díl>/hodnoceni.txt`, `vrstvy.txt` | první poslech, známky posluchačů, značky vrstev |
 | `podcast/<rod>/<díl>/kontrola.md`, `dotaznik.md` | nálezy a zadání oprav, otázky pro posluchače |
@@ -159,8 +158,9 @@ a vyplň oddíl 9: u každé věci, která v dílu zazní, buď „vyložit podr
 Co se vykládá podrobně tady, zapiš do rejstříku hned s poznámkou „návrh“, ať to další díl nepřevezme. Po schválení dílu poznámku smaž.
 
 ## Krok 6 – Scénář
-**U prvního dílu rodu nech napsat nejdřív jen první část** a dej ji uživateli přečíst. Teprve podle jeho odpovědi se píše zbytek. Celý díl
-napsaný naslepo se přepisuje celý.
+**U prvního dílu rodu se zeptej, jak chce uživatel začít.** Doporuč to hlavně tomu, kdo skill zkouší poprvé:
+- **Nejdřív jen krátký úvod** (první část dílu): je brzy hotový a uživatel podle něj řekne, jestli mu tón a výklad sedí.
+- **Rovnou celý díl:** delší, potřebuje celou rešerši toho dílu.
 
 Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 - **Jiný model mimo Claude Code.** Uživatel mu dá jediný soubor `sumar.md`. Řekni mu, jak má výsledek vypadat a kam ho uložit.

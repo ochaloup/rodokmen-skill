@@ -113,7 +113,7 @@ Orientační míra. Je to pomůcka, ne pravidlo. Kvůli ní nic dobrého nevyhaz
 
 ## Délka a části
 - Díl má mít asi <40> minut, to je asi <5 200> slov (130 slov za minutu). Řídí se látkou, může být delší i kratší.
-- Piš ho vcelku a pak ho rozděl na části asi po 5 minutách (500–750 slov). Každá se převádí na řeč zvlášť.
+- Piš ho vcelku a pak ho rozděl na části asi po 4–5 minutách (400–700 slov). Každá se převádí na řeč zvlášť.
 - Část končí tam, kde se dá nadechnout. Neodkazuj na přesná slova jiné části, může se později změnit.
 
 ## Odevzdání

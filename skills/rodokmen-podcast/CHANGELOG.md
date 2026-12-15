@@ -3,6 +3,7 @@
 ## 0.3.14 – 15. 12. 2026
 - Sjednocení: „ukotvit větou“ bez povinného odkazu; na díly téže řady volně, na jiný rod střídmě.
 - Svět: v sumáři 4–5 věcí do zásoby, v dílu 2–3. Kupní síla bez ceny z té doby: srovnat s částkou ze stejného pramene, nebo vynechat.
+- První díl rodu: na začátku se zeptat, jestli nejdřív krátký úvod (rychle), nebo rovnou celý díl. Části 400–700 slov.
 - Rejstřík se zapisuje při sumáři s poznámkou „návrh“. Pravidla do skillu jen se souhlasem uživatele.
 
 ## 0.3.13 – 15. 12. 2026
