@@ -139,7 +139,10 @@ Nebyl to tedy jeho nápad a otázka „proč“ se týká celého panství.
 Shoda roků není příčina. „Otec prodal a týž rok syn koupil“ je fakt, „prodal, aby mu pomohl“ je dovození.
 
 ## Převody na srozumitelné
-Z téže doby a kraje, se zdrojem. Hledej v tomto pořadí:
+**Z téže doby a kraje, se zdrojem.** Ceny se měnily (války, papírové peníze, změny měny): cena krávy z roku 1750 neplatí
+pro rok 1840. Veď v projektu `podcast/CENY.md`: období (asi po deseti letech), cena krávy, obilí a mzdy, měna, kraj, zdroj
+se stranou. Převod smí použít jen cenu z téhož období (nejvýš asi deset let) a pokud možno z kraje; chybí-li, převod vynech
+a mezeru zapiš do CENY.md. Hledej v tomto pořadí:
 1. totéž v téže vsi (roční dávka souseda, cena celého gruntu), 2. dny práce nebo krávy, 3. na jak dlouho to uživilo rodinu
    nebo koně, 4. litry a kila. Dnešní koruny jen výjimečně.
 

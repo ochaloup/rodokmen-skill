@@ -73,8 +73,9 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   vzdálenosti na chůzi („necelou hodinu chůze“) jen jednou za díl, jinde stačí místo samo.
 - **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,
   tedy knihy o tom, kdo který dům držel“.
-- **Podrobně vykládej jen to, co má sumář v oddílu 9 označené „vyložit podrobně tady“.** U ostatního řekni tu jednu větu,
-  bez odkazu na jiný podcast. Co už zaznělo u jiného rodu, vyprávěj z jiného úhlu: jak to dolehlo na tuhle ves, jiný doklad.
+- **Podrobně vykládej jen to, co má sumář v oddílu 9 označené „vyložit podrobně tady“.** U ostatního řekni tu jednu větu.
+  Co už zaznělo u jiného rodu, vyprávěj z jiného úhlu: jak to dolehlo na tuhle ves, jiný doklad. Odkaz na jiný podcast
+  („podrobně jsme o tom mluvili u …“) jen výjimečně, nejvýš jeden dva za díl, kde opravdu pomůže.
 - **U větší skupiny připomínej, že je v ní náš člověk:** pluk, továrna, loď, škola („pátý pluk, ve kterém sloužil náš Matěj“).
 - **Jedno nebo dvě místa jmenuj, víc ne.** Výčet čtyř pěti vsí za sebou nahraď obecně: „v okolních vsích“, „na panství“.
 - **O hledání se nemluví.** Co jsme nenašli, co by pomohlo (fotky, knihy, archiv) a co pramen neříká, do dílu nepatří, kromě části
