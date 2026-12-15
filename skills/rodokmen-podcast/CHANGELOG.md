@@ -1,5 +1,12 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.13 – 15. 12. 2026
+- O hledání se v dílu nemluví (co jsme nenašli, co pramen neříká), kromě části „Jak jsme předky našli“.
+- Převod vzdálenosti na chůzi střídmě, asi jednou v části; jedno dvě místa jmenovat, výčty vsí obecně.
+- Jedno jméno na jednu věc: druhé jméno hned spojit, podobné události odlišit; kontrola scénáře vypíše jména událostí.
+- Odkaz na jiný podcast střídmě (nejvýš jeden dva za díl), u jiného rodu raději jiný úhel.
+- Kupní síla jen cenou z téže doby a kraje: tabulka `podcast/CENY.md` v projektu a kontrola převodů ve scénáři.
+
 ## 0.3.12 – 15. 12. 2026
 - Celý díl jedním namluvením: `tools/cely_dil.py text` spojí části s pauzami `<long pause>`, `cely_dil.py rozdel` najde
   hranice v jedné nahrávce podle odhadu z počtu slov a pauz. Přepisuje jen okna za pauzami, ne celý zvuk; plný přepis
