@@ -192,6 +192,8 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    Porovnej i úvody prvních dílů všech rodů.
 4. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.
+   **Závěr:** odpověď na otázku dílu má dvě tři věty a jednu myšlenku. Výčet „zaprvé, zadruhé“, znovu vyjmenované osoby,
+   data a víra z posledních minut nebo „nevíme“ = nález.
    **Ceny:** u každého převodu (krávy, mzda, obilí) zkontroluj proti `podcast/CENY.md` rok a místo použité ceny. Cena
    z jiného desetiletí nebo vzdáleného kraje = nález. Částky z různých let se nesrovnávají napřímo bez věty o změně cen.
    **Jazykové zlozvyky:** `podcast.py zlozvyky podcast/<rod>/<díl>` vypíše vycpávková slova, opakované obraty, stejné začátky vět

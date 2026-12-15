@@ -5,6 +5,7 @@
 - Převod vzdálenosti na chůzi střídmě, asi jednou v části; jedno dvě místa jmenovat, výčty vsí obecně.
 - Jedno jméno na jednu věc: druhé jméno hned spojit, podobné události odlišit; kontrola scénáře vypíše jména událostí.
 - Odkaz na jiný podcast střídmě (nejvýš jeden dva za díl), u jiného rodu raději jiný úhel.
+- Závěr dílu: odpověď dvěma třemi větami, bez rekapitulace; hlídá ho i kontrola scénáře.
 - Kupní síla jen cenou z téže doby a kraje: tabulka `podcast/CENY.md` v projektu a kontrola převodů ve scénáři.
 
 ## 0.3.12 – 15. 12. 2026
