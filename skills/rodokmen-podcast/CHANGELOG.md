@@ -1,5 +1,10 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.12 – 15. 12. 2026
+- Celý díl jedním namluvením: `tools/cely_dil.py text` spojí části s pauzami `<long pause>`, `cely_dil.py rozdel` najde
+  hranice v jedné nahrávce podle odhadu z počtu slov a pauz. Přepisuje jen okna za pauzami, ne celý zvuk; plný přepis
+  jen s `--kontrola`.
+
 ## 0.3.11 – 14. 12. 2026
 - Rešerše: posunutý řádek tabulky a náznak pořadím vět mezi častými chybami; citáty z rodinných nahrávek se ověřují druhým přepisem.
 

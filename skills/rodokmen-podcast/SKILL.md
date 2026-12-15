@@ -223,8 +223,17 @@ uživatele poslechnout minutu na zkoušku. Celý rod nechej jedním hlasem i mod
 
 První část nechej namluvit zkusmo, hned jak je zkontrolovaná. Ukáže tón, tempo a jména, která hlas komolí, dřív než je hotový celek.
 
+**Celý díl najednou** je pro uživatele bez API klíče nejméně klikání. `python3 -I PODCAST_DIR/tools/cely_dil.py text podcast/<rod>/<díl>`
+spojí části do `<díl>/cely_dil.txt` a mezi ně dá pauzu `<long pause>` (značka modelu 3.8; starší modely 3.x mají `[long pause]`,
+ověř v dokumentaci). Dvě značky hned za sebou nedávej. Uživatel vloží celý soubor naráz a stáhne jeden WAV.
+
 ### Slepení dílu
 Má to být rychlé, celý přepis nedělej. Zeptej se jen, kam uživatel nahrávky stáhl; na jménech souborů a pořadí nezáleží.
+0. **Je-li celý díl v jedné nahrávce:** `python PODCAST_DIR/tools/cely_dil.py rozdel podcast/<rod>/<díl> <model> <nahrávka.wav>`
+   odhadne z počtu slov, kde má která část začínat, a přepíše jen pár vteřin za pauzami poblíž. Řeže uprostřed pauzy
+   a části uloží do `zvuk/` v původní kvalitě. Nenajde-li některou část, neuloží nic. `--kontrola` přepíše navíc celé části
+   (rychlým nastavením) a vypíše vynechané nebo přeřeknuté věty: pusť ji u prvního dílu rodu a vždy, když posluchač něco
+   postrádá. Pak pokračuj krokem 2.
 1. `python PODCAST_DIR/tools/nahravky.py podcast/<rod>/<díl> <model> <nahrávky…>` přepíše prvních a posledních deset vteřin každé nahrávky,
    pozná podle nich část, vynechá stejné soubory a uloží je jako `zvuk/<název části>.wav`. Když něco chybí, nesedí nebo je
    část namluvená dvakrát různě, neuloží nic a vypíše proč. Přepisy přelétni očima: utržený konec řekni uživateli.
