@@ -1,5 +1,10 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.15 – 15. 12. 2026
+- Obecné věci doby se nedokládají počty případů, doklad jen u neobvyklého.
+- Převod částky srozumitelný na první poslech: raději přibližný a jednoduchý než přesný a dlouhý.
+- Rešerše: Toulky českou minulostí (Český rozhlas Dvojka) jako výchozí bod pro kontext dějin.
+
 ## 0.3.14 – 15. 12. 2026
 - Sjednocení: „ukotvit větou“ bez povinného odkazu; na díly téže řady volně, na jiný rod střídmě.
 - Svět: v sumáři 4–5 věcí do zásoby, v dílu 2–3. Kupní síla bez ceny z té doby: srovnat s částkou ze stejného pramene, nebo vynechat.

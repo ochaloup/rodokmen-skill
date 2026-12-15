@@ -47,6 +47,8 @@ Projdi všechno a zapiš i to, co nic nepřineslo.
   Úložiště: dspace.cuni.cz, is.muni.cz, theses.cz, dspace.tul.cz, dk.upce.cz, dspace.jcu.cz, dspace.zcu.cz,
   theses.upol.cz, vskp.vse.cz, dspace.cvut.cz a další podle kraje. Zkus obec, panství, sousední panství, okres, stav,
   řemeslo, událost i období. Projdi i seznam literatury v nich.
+- **Výchozí bod pro dějiny:** pořad Toulky českou minulostí (Český rozhlas Dvojka, https://dvojka.rozhlas.cz, díl k události
+  najdeš vyhledáním). Jen pro kontext a souvislosti, detailnost obecných dějin v dílu se tím nemění.
 - **Články a knihy:** digitální knihovny časopisů, muzejní a vlastivědné sborníky, Kramerius, Národní digitální knihovna.
 - **Místní zdroje:** kroniky, farní paměti, weby obcí, muzea, spolky, místní badatelé.
 - **Archivy a edice:** urbáře, katastry, berní rula, gruntovní knihy, soudní spisy, vojenské archivy.

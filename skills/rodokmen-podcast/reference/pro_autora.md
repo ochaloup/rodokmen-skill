@@ -52,6 +52,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Čísla a řády z jiné doby nepůjčuj.** Mzda o dvacet let mladší nebo směna po předkově smrti o něm nic neříká.
 - **Shoda dat není zajímavost.** Že se dvě nesouvisející věci staly ve stejný týden („jedenáct dní před svatbou přišla splátka za oves“),
   do dílu nepatří. Událost zazní, jen když vysvětluje dobu, nebo se rodiny opravdu dotkla.
+- **Obecné věci nedokládej.** Co bylo v té době běžné (předání domu před svatbou), řekni jednou větou bez dokladů a počtů
+  případů. Doklad a srovnání patří jen k tomu, co je neobvyklé.
 - **Nic nenakousni, co nevysvětlíš.** Zajímavost z pozdější části („nechal si do smlouvy napsat švestky“) předem nezmiňuj, posluchač jí
   bez souvislosti nerozumí. Řekni ji, až na ni přijde čas.
 - **Střídej** děj, vysvětlení a krátký citát. Po hustém místě dej klidnější. Co si zaslouží prostor, nezkracuj.
@@ -92,6 +94,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   Cena krávy musí být z téže doby (nejvýš asi deset let) a pokud možno z kraje; bez ní krávou neměř. Částky z různých
   desetiletí nesrovnávej napřímo: ceny se měnily. Chybí-li cena z té doby, srovnej s jinou částkou ze stejného
   pramene („čtvrtina ceny gruntu“), nebo převod vynech.
+- **Převod musí být srozumitelný na první poslech.** Raději přibližný a jednoduchý než přesný a dlouhý. Přesnost hlídá sumář,
+  ne věta v dílu.
 - Dvě částky vedle sebe jen s vysvětlením, zda jde o jinou věc, nebo o jinou dobu: „Místo na chalupu stálo čtyři kopy, celý
   grunt několik set.“
 - Obchod musí dávat smysl: kdo prodává, proč, co dostal a co mu zbylo. Když smysl nedává, napiš to do poznámek.

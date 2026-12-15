@@ -6,6 +6,12 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-l – 15. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Skill rodokmen-podcast 0.3.15: obecné věci doby bez dokladů a počtů, převody srozumitelné na první poslech, Toulky českou minulostí jako výchozí bod rešerše dějin.
+
 ## 0.12.3-k – 15. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 
