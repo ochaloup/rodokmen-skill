@@ -76,11 +76,12 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   tedy knihy o tom, kdo který dům držel“.
 - **Podrobně vykládej jen to, co má sumář v oddílu 9 označené „vyložit podrobně tady“.** U ostatního řekni tu jednu větu.
   Co už zaznělo u jiného rodu, vyprávěj z jiného úhlu: jak to dolehlo na tuhle ves, jiný doklad. Odkaz na jiný podcast
-  („podrobně jsme o tom mluvili u …“) jen výjimečně, nejvýš jeden dva za díl, kde opravdu pomůže.
+  jiného rodu („podrobně jsme o tom mluvili u …“) jen výjimečně, nejvýš jeden dva za díl, kde opravdu pomůže.
+  Na díly téže řady odkazuj volně, hlavně jako most na konci dílu.
 - **U větší skupiny připomínej, že je v ní náš člověk:** pluk, továrna, loď, škola („pátý pluk, ve kterém sloužil náš Matěj“).
 - **Jedno nebo dvě místa jmenuj, víc ne.** Výčet čtyř pěti vsí za sebou nahraď obecně: „v okolních vsích“, „na panství“.
 - **O hledání se nemluví.** Co jsme nenašli, co by pomohlo (fotky, knihy, archiv) a co pramen neříká, do dílu nepatří, kromě části
-  „Jak jsme předky našli“ v prvním dílu řady. „Nevíme“ jen tam, kde to posluchač opravdu potřebuje, a ne pořád dokola.
+  „Jak jsme předky našli“ v prvním dílu řady. Kdy smí zaznít „nevíme“, říká bod 2 nahoře.
 - **Vynech, co si posluchač nezapamatuje a nebude potřebovat.** Jména dětí až tehdy, když začnou hrát roli. Kdo se už nevrátí,
   obejde se beze jména („soused z horní části vsi“).
 
@@ -89,7 +90,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Samotná částka nic neříká.** Když v části poprvé zazní cena, dluh nebo mzda, přidej hned větu o kupní síle z té doby: kolik krav,
   kolik měsíců mzdy („Čtyři kopy. Kráva tehdy stála asi deset.“). V každé části znovu, i když to zaznělo dřív. Přepočet na groše nestačí.
   Cena krávy musí být z téže doby (nejvýš asi deset let) a pokud možno z kraje; bez ní krávou neměř. Částky z různých
-  desetiletí nesrovnávej napřímo: ceny se měnily.
+  desetiletí nesrovnávej napřímo: ceny se měnily. Chybí-li cena z té doby, srovnej s jinou částkou ze stejného
+  pramene („čtvrtina ceny gruntu“), nebo převod vynech.
 - Dvě částky vedle sebe jen s vysvětlením, zda jde o jinou věc, nebo o jinou dobu: „Místo na chalupu stálo čtyři kopy, celý
   grunt několik set.“
 - Obchod musí dávat smysl: kdo prodává, proč, co dostal a co mu zbylo. Když smysl nedává, napiš to do poznámek.

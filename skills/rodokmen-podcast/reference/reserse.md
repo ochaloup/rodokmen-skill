@@ -8,7 +8,7 @@ Veď je pro každé období, ve kterém rodina žila. Nejvíc práce patří vrs
    (daně, vojsko, odvody, víra, robota, ceny, obchod, podnebí).
    **Ke každé velké události dohledej i to, co se zdá samozřejmé:** co to bylo, proč vznikla, kdo proti komu, jak probíhala, jak dopadla
    (vzor v `sumar.md`). Hledat jen dopad na kraj nestačí, bez toho ostatního není dopad srozumitelný.
-   Ze světa 4–5 velkých věcí na století, jen k zařazení.
+   Ze světa 4–5 velkých věcí na století, jen k zařazení; v dílu z nich zazní 2–3.
 2. **Dějiny místa** – ves, panství, městečko a kraj: vrchnost, vojska, požáry, hlad, nemoci, úřady, cesty, trhy, kostel, škola,
    řemesla, sousední vsi, německé okolí. Jak místo tehdy vypadalo a co z toho stojí dodnes.
 3. **Život stejného stavu** – jak žil sedlák, chalupník, podruh, řemeslník, voják nebo služka na tomto panství či
@@ -181,7 +181,7 @@ Vznikají, i když má každý údaj zdroj a stranu. Hledej je cíleně:
 9. **Posunutý řádek tabulky.** V ručně psaném seznamu řádky stoupají nebo klesají. Spočítej jména i řádky čísel a ověř součet,
    je-li v prameni uvedený.
 10. **Náznak pořadím.** Dvě pravdivé věty vedle sebe řeknou třetí, která doložená není (osud jiných hned před naším předkem, „až“,
-   „jak už zaznělo“). Dej mezi ně odstup a napiš rovnou, co o předkovi papíry neříkají.
+   „jak už zaznělo“). Dej mezi ně odstup.
 
 ### Citát z rodinné nahrávky
 Strojový přepis zkomolí slova tak, že vypadají věrohodně. Vypiš navržené citáty do `citaty.md` (nahrávka, čas, kdo mluví, přepis,

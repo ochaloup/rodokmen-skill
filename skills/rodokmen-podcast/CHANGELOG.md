@@ -1,5 +1,10 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.14 – 15. 12. 2026
+- Sjednocení: „ukotvit větou“ bez povinného odkazu; na díly téže řady volně, na jiný rod střídmě.
+- Svět: v sumáři 4–5 věcí do zásoby, v dílu 2–3. Kupní síla bez ceny z té doby: srovnat s částkou ze stejného pramene, nebo vynechat.
+- Rejstřík se zapisuje při sumáři s poznámkou „návrh“. Pravidla do skillu jen se souhlasem uživatele.
+
 ## 0.3.13 – 15. 12. 2026
 - O hledání se v dílu nemluví (co jsme nenašli, co pramen neříká), kromě části „Jak jsme předky našli“.
 - Převod vzdálenosti na chůzi střídmě, asi jednou v části; jedno dvě místa jmenovat, výčty vsí obecně.

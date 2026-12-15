@@ -28,7 +28,7 @@ druh: časový / podrobný
 tema: věcná otázka na dobu, ke které se díl vrací
 ---
 ## 1. Pokyny pro autora        text z pro_autora.md, přání uživatele k dílu, schválené úryvky jako vzor tónu
-## 2. O čem díl je              **svět jako zařazení století: 4–5 velkých věcí, které zná každý, a jak spolu souvisely, na 6–8 vět; totéž kratší pro další století**; jaké období českých dějin to je a co se v něm změnilo; co rodina na začátku a na konci měla, co se změnilo, co si má posluchač odnést
+## 2. O čem díl je              **svět jako zařazení století: 4–5 velkých věcí do zásoby (v dílu zazní 2–3), které zná každý, a jak spolu souvisely, na 6–8 vět; totéž kratší pro další století**; jaké období českých dějin to je a co se v něm změnilo; co rodina na začátku a na konci měla, co se změnilo, co si má posluchač odnést
 ## 3. Kdo je kdo a kde je doma  předci, příbuzní, sousedé (věk, dům, vztah, výslovnost jména); vsi a vzdálenosti
 ## 4. Časová osa                tabulka: rok | Čechy | kraj a panství | rodina (věky)
                                a co posluchač zná ze školy
@@ -38,7 +38,7 @@ tema: věcná otázka na dobu, ke které se díl vrací
 ## 6. Jak se tehdy žilo         co platí pro celý díl: dům, jídlo, práce, dávky, peníze, svatba, dědění, nemoc, víra; koho se to týkalo a koho ne
 ## 7. Míry a peníze             každé číslo z dílu a jeho převody; pro každou dobu řádek „- **Kupní síla <roky>:** …“ (kráva, roční mzda čeledína)
 ## 8. Návrhy vyprávění          2–3 možné začátky, závěr, pořadí, co kde připomenout
-## 9. Co vyložit a co jen ukotvit  tabulka: věc | vyložit podrobně tady / jen ukotvit | ukotvující věta | na který díl odkázat (z `podcast/REJSTRIK.md`)
+## 9. Co vyložit a co jen ukotvit  tabulka: věc | vyložit podrobně tady / jen ukotvit | ukotvující věta | kde je věc vyložená (z `podcast/REJSTRIK.md`; odkaz na ni jen volitelný)
 ## 10. Nejistoty a zákazy       otázky bez odpovědi, sporné věci, co neříkat, citlivé věci, časté omyly
 ## 11. Zdroje                   úplný seznam s odkazy
 ## 12. Změny                    od druhé verze: co je nové a kterých částí scénáře se to týká
@@ -79,7 +79,7 @@ všechny řádky, i když jsou to věci, které „každý zná“. Platí i pro
 
 ## Vzor „Jak jsme předky našli“ (první díl řady, oddíl 5)
 Má ho první díl každé řady. Podrobný výklad o druzích pramenů ale patří jen do prvního rodu, u dalších je v řádku „prameny“
-jen ukotvující věta a odkaz (oddíl 9). Vychází z `PRAMENY.md`. Nadpis a názvy řádků zachovej, kontroluje je `podcast.py sumar`. V oddílu 8 navrhni, kde ve vyprávění
+jen ukotvující věta (oddíl 9). Vychází z `PRAMENY.md`. Nadpis a názvy řádků zachovej, kontroluje je `podcast.py sumar`. V oddílu 8 navrhni, kde ve vyprávění
 zazní, obvykle u nejstaršího předka. Vykládej na vlastním nálezu rodu, ne obecně.
 ```
 ### Jak jsme předky našli
