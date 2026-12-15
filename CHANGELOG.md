@@ -6,6 +6,12 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-k – 15. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Skill rodokmen-podcast 0.3.14: celý díl jedním namluvením a dělení nahrávky podle pauz; pravidla stylu z poslechu (o hledání se nemluví, převod na chůzi střídmě, jedno jméno na jednu věc, krátký závěr dílu); kupní síla jen cenou z téže doby a kraje (tabulka `podcast/CENY.md` a kontrola); sjednocená pravidla o odkazech; u prvního dílu volba krátký úvod / celý díl. Podrobně v `skills/rodokmen-podcast/CHANGELOG.md`.
+
 ## 0.12.3-j – 13. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 
