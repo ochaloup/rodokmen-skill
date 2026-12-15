@@ -67,13 +67,16 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **U člověka, který přijde na scénu,** řekni, čí je syn nebo bratr, kolik mu je a kde je doma.
 - **Událost vždy pojmenuj.** Ne „po válce“, ale „po třicetileté válce“ nebo „za sedmileté války“. Platí to i pro povstání, mír, hlad, soupis
   a nařízení, a to i když jsi o nich mluvil před chvílí. Holé „válka“ smí stát jen hned za větou, která ji jménem řekla.
-- **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny, odhad
-  („necelou hodinu chůze“) stačí.
+- **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny. Převod
+  vzdálenosti na chůzi („necelou hodinu chůze“) jen jednou za díl, jinde stačí místo samo.
 - **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,
   tedy knihy o tom, kdo který dům držel“.
 - **Podrobně vykládej jen to, co má sumář v oddílu 9 označené „vyložit podrobně tady“.** U ostatního řekni tu jednu větu
   a odkaž: „Podrobně jsme o tom mluvili v podcastu o …“.
 - **U větší skupiny připomínej, že je v ní náš člověk:** pluk, továrna, loď, škola („pátý pluk, ve kterém sloužil náš Matěj“).
+- **Jedno nebo dvě místa jmenuj, víc ne.** Výčet čtyř pěti vsí za sebou nahraď obecně: „v okolních vsích“, „na panství“.
+- **O hledání se nemluví.** Co jsme nenašli, co by pomohlo (fotky, knihy, archiv) a co pramen neříká, do dílu nepatří, kromě části
+  „Jak jsme předky našli“ v prvním dílu řady. „Nevíme“ jen tam, kde to posluchač opravdu potřebuje, a ne pořád dokola.
 - **Vynech, co si posluchač nezapamatuje a nebude potřebovat.** Jména dětí až tehdy, když začnou hrát roli. Kdo se už nevrátí,
   obejde se beze jména („soused z horní části vsi“).
 
