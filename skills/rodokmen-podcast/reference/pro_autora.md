@@ -71,8 +71,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   vzdálenosti na chůzi („necelou hodinu chůze“) jen jednou za díl, jinde stačí místo samo.
 - **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,
   tedy knihy o tom, kdo který dům držel“.
-- **Podrobně vykládej jen to, co má sumář v oddílu 9 označené „vyložit podrobně tady“.** U ostatního řekni tu jednu větu
-  a odkaž: „Podrobně jsme o tom mluvili v podcastu o …“.
+- **Podrobně vykládej jen to, co má sumář v oddílu 9 označené „vyložit podrobně tady“.** U ostatního řekni tu jednu větu,
+  bez odkazu na jiný podcast. Co už zaznělo u jiného rodu, vyprávěj z jiného úhlu: jak to dolehlo na tuhle ves, jiný doklad.
 - **U větší skupiny připomínej, že je v ní náš člověk:** pluk, továrna, loď, škola („pátý pluk, ve kterém sloužil náš Matěj“).
 - **Jedno nebo dvě místa jmenuj, víc ne.** Výčet čtyř pěti vsí za sebou nahraď obecně: „v okolních vsích“, „na panství“.
 - **O hledání se nemluví.** Co jsme nenašli, co by pomohlo (fotky, knihy, archiv) a co pramen neříká, do dílu nepatří, kromě části
@@ -84,6 +84,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - Nejdřív význam, pak číslo. Zaokrouhluj a vyber ze sumáře jeden převod. Letopočet často nahradí věk nebo odstup.
 - **Samotná částka nic neříká.** Když v části poprvé zazní cena, dluh nebo mzda, přidej hned větu o kupní síle z té doby: kolik krav,
   kolik měsíců mzdy („Čtyři kopy. Kráva tehdy stála asi deset.“). V každé části znovu, i když to zaznělo dřív. Přepočet na groše nestačí.
+  Cena krávy musí být z téže doby (nejvýš asi deset let) a pokud možno z kraje; bez ní krávou neměř. Částky z různých
+  desetiletí nesrovnávej napřímo: ceny se měnily.
 - Dvě částky vedle sebe jen s vysvětlením, zda jde o jinou věc, nebo o jinou dobu: „Místo na chalupu stálo čtyři kopy, celý
   grunt několik set.“
 - Obchod musí dávat smysl: kdo prodává, proč, co dostal a co mu zbylo. Když smysl nedává, napiš to do poznámek.

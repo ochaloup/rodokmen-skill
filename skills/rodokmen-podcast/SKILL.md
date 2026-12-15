@@ -56,7 +56,8 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
    - **Ukotvení jednou větou** patří do každého dílu, kde věc zazní: „našli jsme je v gruntovních knihách, to jsou knihy
      o tom, kdo který dům držel“. Bez něj se posluchač ztratí. To není opakování.
    - **Podrobný výklad** (jaké druhy těch knih byly, kdo je psal, co se v nich najde a co ne) je jen v jednom dílu. Jinde
-     stačí ukotvení a odkaz: „Podrobně jsme o tom mluvili v podcastu o Bartošových.“
+     stačí ukotvení. Na jiný podcast se neodkazuje (posluchač neví, co slyšel dřív); u jiného rodu se
+     věc řekne z jiného úhlu. Výjimka: krátká zmínka o pramenech v prvním dílu dalšího rodu.
    - **Vysvětlení velké události** (4–6 vět, zásada 2) je ukotvení, ne podrobný výklad. Zazní v každém dílu, kterého se týká, i když už bylo jinde.
    - Co je kde vyložené, vede `podcast/REJSTRIK.md`. Týká se to pramenů, robotních pravidel, měr, stavů na vsi i dějinných událostí.
 9. **Ohled na lidi.** Žijící osoby a jejich soukromí vynech. Bolestné věci zemřelých (nemanželské dítě, rozvod, trest, nemoc)
