@@ -70,7 +70,7 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Událost vždy pojmenuj.** Ne „po válce“, ale „po třicetileté válce“ nebo „za sedmileté války“. Platí to i pro povstání, mír, hlad, soupis
   a nařízení, a to i když jsi o nich mluvil před chvílí. Holé „válka“ smí stát jen hned za větou, která ji jménem řekla.
 - **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny. Převod
-  vzdálenosti na chůzi („necelou hodinu chůze“) jen jednou za díl, jinde stačí místo samo.
+  vzdálenosti na chůzi („necelou hodinu chůze“) pomáhá, ale střídmě: zhruba nejvýš jednou v části, ne u každého místa.
 - **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,
   tedy knihy o tom, kdo který dům držel“.
 - **Podrobně vykládej jen to, co má sumář v oddílu 9 označené „vyložit podrobně tady“.** U ostatního řekni tu jednu větu.
