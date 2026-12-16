@@ -248,9 +248,8 @@ Má to být rychlé, celý přepis nedělej. Zeptej se jen, kam uživatel nahrá
    poslechne). Víc nahrávek (`cely_dil_cast1.txt` …) dej najednou: každou přiřadí podle začátku k jejímu textu a ohlásí text
    bez nahrávky nebo namluvený dvakrát. Čísla se při porovnání vynechávají: hlas je říká slovy, přepis číslicemi, a části
    skoro vždy začínají letopočtem; kvůli tomu dřívější hledání začátků selhávalo. Krátký přepis občas „vymyslí“ text
-   (titulky, opakované slovo), proto rozhoduje zarovnání celku. `over` jen zkontroluje, nic neřeže. `--kontrola` přepíše navíc celé části
-   (rychlým nastavením) a vypíše vynechané nebo přeřeknuté věty: pusť ji u prvního dílu rodu a vždy, když posluchač něco
-   postrádá. Pak pokračuj krokem 2.
+   (titulky, opakované slovo), proto rozhoduje zarovnání celku. `over` jen zkontroluje, nic neřeže.
+   Pak pokračuj krokem 2.
 1. `python PODCAST_DIR/tools/nahravky.py podcast/<rod>/<díl> <model> <nahrávky…>` přepíše prvních a posledních deset vteřin každé nahrávky,
    pozná podle nich část, vynechá stejné soubory a uloží je jako `zvuk/<název části>.wav`. Když něco chybí, nesedí nebo je
    část namluvená dvakrát různě, neuloží nic a vypíše proč. Přepisy přelétni očima: utržený konec řekni uživateli.
