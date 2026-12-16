@@ -194,6 +194,10 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    - druhy, postupy, výjimky a historie, které už jinde zazněly, i jinými slovy → zkrátit na ukotvení,
    - nový případ z téhle rodiny → nechat, ale bez opakovaného výkladu kolem.
    Porovnej i úvody prvních dílů všech rodů.
+   **Opakování uvnitř dílu:** přečti díl vcelku, ne po částech, a do `kontrola.md` vypiš každý fakt, který zazní podruhé (místo, věk, pluk,
+   svědek, kdo je doma, co rodina ví nebo neví, uniforma, kdo rozhodoval), i jinými slovy nebo jako důsledek. Nech jen výskyt, kde fakt
+   působí nejvíc. Druhý smí zůstat, jen když přidá něco nového. Nejvíc se opakuje na začátcích a koncích částí a tam,
+   kde děj stojí několik částí na jednom místě.
 4. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.
    **Závěr:** odpověď na otázku dílu má dvě tři věty a jednu myšlenku. Výčet „zaprvé, zadruhé“, znovu vyjmenované osoby,
@@ -202,7 +206,7 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    z jiného desetiletí nebo vzdáleného kraje = nález. Částky z různých let se nesrovnávají napřímo bez věty o změně cen.
    **Jazykové zlozvyky:** `podcast.py zlozvyky podcast/<rod>/<díl>` vypíše vycpávková slova, opakované obraty, stejné začátky vět
    věty, kde je válka nebo povstání bez jména nebo odkaz na rok bez letopočtu, a části, kde zní částka bez kupní síly.
-   Jméno, rok i kupní sílu (jen cenou z téže doby) doplň, pokud nezazněly těsně před tím.
+   Jméno, rok i kupní sílu (jen cenou z téže doby) doplň, pokud v části ještě nezazněly. Běží-li děj dál ve stejném roce a za stejné války, nech to být.
    Přidej, co jmenoval první poslech. Každý výskyt přečti ve větě: vysvětlivku jednou řekni dvojtečkou, jednou „to je“, jindy
    ji škrtni. Nenahrazuj jedno oblíbené slovo druhým a nech, co se opakuje schválně (jméno, refrén, připomenutí místa).
    Po opravě spusť příkaz znovu, nový zlozvyk často vznikne při odstraňování starého.

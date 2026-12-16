@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-o – 16. 12. 2026
+- rodokmen-podcast 0.3.18: neopakovat v dílu totéž („Řekni to jednou“), jména Tomáš Garrigue Masaryk a atentát na Heydricha.
+
 ## 0.12.3-n – 16. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 

@@ -1,5 +1,11 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.18 – 16. 12. 2026
+- Nový oddíl pro autora „Řekni to jednou“: každý fakt má v dílu jedno místo, neopakovat ho ani jinými slovy nebo jako důsledek.
+- Zmírněna pravidla, která opakování vynucovala: rok, jméno války a „v tom pluku byl náš člověk“ jen při změně, ne v každé části.
+- Kontrola scénáře: výpis faktů, které v dílu zazní podruhé.
+- Tomáš Garrigue Masaryk vždy i s prostředním jménem (pro hlas „Garik“). „Atentát na Heydricha“, nikdy „útok“, vyznění kladné.
+
 ## 0.3.17 – 16. 12. 2026
 - `cely_dil.py rozdel`: čísla se při hledání začátků částí vynechávají (hlas je říká slovy, přepis číslicemi), proto dřív selhávalo dělení nahrávek s letopočtem na začátku části. Dělení teď přepíše celou nahrávku a zarovná ji s textem (spolehlivější a asi dvakrát rychlejší), vypíše vynechaná a navíc řečená místa; nový příkaz `over` jen kontroluje. Model běží na všech jádrech, víc nahrávek v jednom spuštění se samo přiřadí k textům a hlásí se text bez nahrávky nebo namluvený dvakrát.
 - `cely_dil.py text --deleni 01-06,07-13`: texty k namluvení po částech (`cely_dil_cast1.txt` …).

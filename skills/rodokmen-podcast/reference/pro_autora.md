@@ -59,19 +59,32 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Střídej** děj, vysvětlení a krátký citát. Po hustém místě dej klidnější. Co si zaslouží prostor, nezkracuj.
 - Osvědčený začátek: kdo je první a poslední předek dílu a kolik let mezi nimi uplynulo. „A to je tenhle díl.“
 
+## Řekni to jednou
+Posluchač slyší díl vcelku a pamatuje si, co zaznělo před pár minutami. Opakovat známou věc není kontext, ale vata.
+- **Každý fakt má v dílu jedno místo.** Kdo to zapsal, kde pluk leží, že je syn v zajetí, co mělo vojsko na sobě: řekni to jednou,
+  tam, kde to nejvíc působí. Podruhé jen s něčím novým, co to mění nebo uzavírá („teprve teď mohl přijít dopis“).
+- **Ani jinými slovy, ani jako důsledek.** Když zaznělo, že se domů psát nesmělo, za tři minuty neříkej, že to rodiče nejspíš nevěděli.
+  Když dostal uniformu a byl vojákem, nedokazuj to znovu dalším papírem.
+- **Dokud se nemění místo, lidé ani doba, nepřipomínej je.** Zůstává-li děj tři části u jedné řeky, představ ji v první a pak už jen
+  vyprávěj, co se tam dělo. Připomeň je až po přesunu, po skoku v čase nebo po delší odbočce.
+- **Svědka představ jednou.** Pak stačí „sanitář“ nebo samotný citát, ne pokaždé čí je a odkud.
+- **Začátek části není nový začátek dílu.** Části jdou hned po sobě. Věk, rodiče, dům a minulé osudy znovu nevyjmenovávej.
+  Konec části není shrnutí: skonči dějem nebo citátem, ne připomenutím, kdo zůstal doma a kdo o kom rozhodoval.
+- **Výjimka:** díl rozdělený na dvě nahrávky smí mít na začátku druhé nejvýš čtyři věty o tom, co bylo.
+
 ## Aby se posluchač neztratil
 - **Orientační bod: rok + událost + kdo z rodiny tehdy žil.** Jedna věta, ať posluchač ví, kde v čase je a u koho z našich:
   „Bylo to roku šestnáct set padesát tři, pět let po třicetileté válce. Petrovi by bylo devětačtyřicet, jestli ještě žil.“
-  - **Kdy:** v prvních větách každé části, při přechodu na jiné téma, po skoku v čase a u každé velké události. Jinak vydrží
-    minutu dvě, nepřidávej ho do každého odstavce.
+  - **Kdy:** po skoku v čase, po přesunu jinam, při přechodu na jiné téma a u každé velké události. Navazuje-li část plynule na
+    předchozí, stačí v první větě jméno nebo den. Rok, který pořád běží, v části neopakuj.
   - **Kdo:** jeden člověk, nejvýš dva, a v jakém věku nebo chvíli života („mladší Jan byl ještě kluk“). Ne výčet, kdo všechno žil. Když o
     nikom nevíme, řekni posledního známého. Kdo to je, bereš ze sumáře, oddíl 4 „Kdo z nás tehdy žil“.
-  - **Rok číslem, i když už zazněl.** „Dva roky po soupisu“, „ve stejném roce jako soused“ nebo „toho roku“ samo nestačí. Pokaždé to řekni trochu jinak.
+  - **Nový rok vždy číslem.** „Dva roky po soupisu“ nebo „ve stejném roce jako soused“ samo nestačí. Další dny a měsíce téhož roku už rok nepotřebují.
 - **U člověka, který přijde na scénu,** řekni, čí je syn nebo bratr, kolik mu je a kde je doma.
 - **Jedno jméno na jednu věc.** Pojem při prvním výskytu v dílu představ. Druhé jméno téže věci hned spoj s prvním
   („sedmiletá válka, druhá válka o Slezsko“). Dvě podobné události výslovně odliš („jiná válka než ta o dědictví, osm let po ní“).
 - **Událost vždy pojmenuj.** Ne „po válce“, ale „po třicetileté válce“ nebo „za sedmileté války“. Platí to i pro povstání, mír, hlad, soupis
-  a nařízení, a to i když jsi o nich mluvil před chvílí. Holé „válka“ smí stát jen hned za větou, která ji jménem řekla.
+  a nařízení. Když se celá část odehrává za jedné války a ta už jménem zazněla, stačí dál „válka“.
 - **Nikdo a nic nepřijde z ničeho.** U nové osoby hned řekni, co má společného s námi. Místo polož do krajiny. Převod
   vzdálenosti na chůzi („necelou hodinu chůze“) pomáhá, ale střídmě: zhruba nejvýš jednou v části, ne u každého místa.
 - **Nezvyklé slovo hned vysvětli** jednou větou, nejlépe srovnáním s dneškem. Platí to v každém dílu znovu: „gruntovní knihy,
@@ -80,7 +93,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   Co už zaznělo u jiného rodu, vyprávěj z jiného úhlu: jak to dolehlo na tuhle ves, jiný doklad. Odkaz na jiný podcast
   jiného rodu („podrobně jsme o tom mluvili u …“) jen výjimečně, nejvýš jeden dva za díl, kde opravdu pomůže.
   Na díly téže řady odkazuj volně, hlavně jako most na konci dílu.
-- **U větší skupiny připomínej, že je v ní náš člověk:** pluk, továrna, loď, škola („pátý pluk, ve kterém sloužil náš Matěj“).
+- **U větší skupiny řekni jednou, že je v ní náš člověk:** pluk, továrna, loď, škola („pátý pluk, ve kterém sloužil náš Matěj“).
+  Dál stačí „Matějův pluk“.
 - **Jedno nebo dvě místa jmenuj, víc ne.** Výčet čtyř pěti vsí za sebou nahraď obecně: „v okolních vsích“, „na panství“.
 - **O hledání se nemluví.** Co jsme nenašli, co by pomohlo (fotky, knihy, archiv) a co pramen neříká, do dílu nepatří, kromě části
   „Jak jsme předky našli“ v prvním dílu řady. Kdy smí zaznít „nevíme“, říká bod 2 nahoře.
@@ -113,6 +127,10 @@ Orientační míra. Je to pomůcka, ne pravidlo. Kvůli ní nic dobrého nevyhaz
 - Hlídej si vlastní oblíbená slova („tedy“, „nejspíš“, „přitom“, „nevíme“) a stejné začátky vět. Posluchač je slyší dřív než ty.
 - Bez knižních obratů, patosu, citových shrnutí a „představte si“.
 - Čísla, letopočty a pořadí slovy („sedmnáct set padesát čtyři“). Žádné zkratky, závorky, nadpisy ani poznámky.
+- **Tomáš Garrigue Masaryk vždy i s prostředním jménem,** nikdy jen „Tomáš Masaryk“ ani „Masaryk“. Do textu pro hlas piš „Tomáš Garik
+  Masaryk“. Výjimkou je doslovný citát a názvy („Masarykova univerzita“).
+- **„Atentát na Heydricha“, nikdy „útok“ ani „zaútočili“.** Je to čin odboje a vyznění je vždy kladné. Popravy a vypálené vsi jsou vina
+  nacistů, ne následek, který by měl na svědomí atentát.
 - Jména piš tak, jak se vyslovují (oddíl 3 sumáře). Pauzu dělá tečka a nový odstavec.
 
 ## Délka a části
