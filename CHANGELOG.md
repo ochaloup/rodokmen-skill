@@ -6,6 +6,12 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-n – 16. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Opravené
+- **rodokmen-podcast 0.3.17:** dělení nahrávky celého dílu na části je spolehlivé a asi dvakrát rychlejší. Čísla se při porovnání vynechávají (hlas je říká slovy, přepis číslicemi), celá nahrávka se zarovná s textem, víc nahrávek se samo přiřadí k textům, ohlásí se text namluvený dvakrát nebo bez nahrávky. Nový příkaz `cely_dil.py over` jen kontroluje, `text --deleni` připraví texty po částech.
+
 ## 0.12.3-m – 16. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 
