@@ -237,12 +237,18 @@ První část nechej namluvit zkusmo, hned jak je zkontrolovaná. Ukáže tón, 
 **Celý díl najednou** je pro uživatele bez API klíče nejméně klikání. `python3 -I PODCAST_DIR/tools/cely_dil.py text podcast/<rod>/<díl>`
 spojí části do `<díl>/cely_dil.txt` a mezi ně dá pauzu `<long pause>` (značka modelu 3.8; starší modely 3.x mají `[long pause]`,
 ověř v dokumentaci). Dvě značky hned za sebou nedávej. Uživatel vloží celý soubor naráz a stáhne jeden WAV.
+Díl o víc částech poslechu: `… text podcast/<rod>/<díl> --deleni 01-06,07-13` udělá `cely_dil_cast1.txt`, `cely_dil_cast2.txt` …,
+každý se namluví zvlášť.
 
 ### Slepení dílu
 Má to být rychlé, celý přepis nedělej. Zeptej se jen, kam uživatel nahrávky stáhl; na jménech souborů a pořadí nezáleží.
-0. **Je-li celý díl v jedné nahrávce:** `python PODCAST_DIR/tools/cely_dil.py rozdel podcast/<rod>/<díl> <model> <nahrávka.wav>`
-   odhadne z počtu slov, kde má která část začínat, a přepíše jen pár vteřin za pauzami poblíž. Řeže uprostřed pauzy
-   a části uloží do `zvuk/` v původní kvalitě. Nenajde-li některou část, neuloží nic. `--kontrola` přepíše navíc celé části
+0. **Je-li celý díl v jedné nahrávce:** `python PODCAST_DIR/tools/cely_dil.py rozdel podcast/<rod>/<díl> <model> <nahrávka.wav>…`
+   přepíše celou nahrávku (asi desetinu její délky), zarovná ji s textem a řeže v pauze před první větou každé části.
+   Části uloží do `zvuk/` v původní kvalitě a vypíše místa, kde hlas něco vynechal, přidal nebo řekl jinak (ta ať uživatel
+   poslechne). Víc nahrávek (`cely_dil_cast1.txt` …) dej najednou: každou přiřadí podle začátku k jejímu textu a ohlásí text
+   bez nahrávky nebo namluvený dvakrát. Čísla se při porovnání vynechávají: hlas je říká slovy, přepis číslicemi, a části
+   skoro vždy začínají letopočtem; kvůli tomu dřívější hledání začátků selhávalo. Krátký přepis občas „vymyslí“ text
+   (titulky, opakované slovo), proto rozhoduje zarovnání celku. `over` jen zkontroluje, nic neřeže. `--kontrola` přepíše navíc celé části
    (rychlým nastavením) a vypíše vynechané nebo přeřeknuté věty: pusť ji u prvního dílu rodu a vždy, když posluchač něco
    postrádá. Pak pokračuj krokem 2.
 1. `python PODCAST_DIR/tools/nahravky.py podcast/<rod>/<díl> <model> <nahrávky…>` přepíše prvních a posledních deset vteřin každé nahrávky,

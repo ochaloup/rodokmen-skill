@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.17 – 16. 12. 2026
+- `cely_dil.py rozdel`: čísla se při hledání začátků částí vynechávají (hlas je říká slovy, přepis číslicemi), proto dřív selhávalo dělení nahrávek s letopočtem na začátku části. Dělení teď přepíše celou nahrávku a zarovná ji s textem (spolehlivější a asi dvakrát rychlejší), vypíše vynechaná a navíc řečená místa; nový příkaz `over` jen kontroluje. Model běží na všech jádrech, víc nahrávek v jednom spuštění se samo přiřadí k textům a hlásí se text bez nahrávky nebo namluvený dvakrát.
+- `cely_dil.py text --deleni 01-06,07-13`: texty k namluvení po částech (`cely_dil_cast1.txt` …).
+
 ## 0.3.16 – 16. 12. 2026
 - Nový druh dílu: vzpomínkový (`reference/vzpominky.md`). Vyprávěcí, ne věcný: hlavní slovo má pamětník, bez nosného tématu, od nejranějších vzpomínek, tón a příběh zachovat. Rozpor s doklady říct („tak to vyprávěl, podle dokladů možná jinak“), vypravěče neopravovat. Dobová rešerše stejně důkladná. Dějinné hodnocení velmi neutrálně. Před sumářem souhlas uživatele.
 

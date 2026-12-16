@@ -1,14 +1,20 @@
 """Celý díl jedním namluvením: text s pauzami a rozdělení nahrávky na části.
 
 Použití:
-  python3 -I cely_dil.py text <složka dílu>
+  python3 -I cely_dil.py text <složka dílu> [--deleni 01-06,07-13]
       Spojí části scenar/NN_*.txt do <složka dílu>/cely_dil.txt, mezi části dá <long pause>.
-  python cely_dil.py rozdel <složka dílu> <model> <nahrávka.wav> [--kontrola]
-      Najde začátky částí v nahrávce celého dílu a uloží je jako zvuk/<název části>.wav.
-      Přepisuje jen pár vteřin za pauzami kolem místa, kde část podle počtu slov má začínat.
-      --kontrola přepíše navíc celé části a vypíše místa, kde řeč nesedí s textem.
+      S --deleni udělá pro každý úsek zvlášť cely_dil_cast1.txt, cely_dil_cast2.txt … (díl o víc částech poslechu).
+  python cely_dil.py rozdel <složka dílu> <model> <nahrávka.wav>...
+      Najde začátky částí v nahrávce celého dílu a uloží je jako zvuk/<název části>.wav. Díl rozdělený na víc
+      textů (cely_dil_cast1.txt, cely_dil_cast2.txt …) se dá namluvit zvlášť: každou nahrávku nástroj podle začátku
+      přiřadí k jejímu textu a ohlásí, když některý text chybí nebo je namluvený dvakrát.
+      Přepíše celou nahrávku (asi desetinu její délky), zarovná ji s textem a řeže v pauze před první větou každé
+      části. Vypíše místa, kde hlas něco vynechal, přidal nebo řekl jinak.
+  python cely_dil.py over <složka dílu> <model> <nahrávka.wav>...
+      Jen kontrola bez řezání: vypíše s časem, co hlas vynechal, přidal navíc nebo řekl jinak.
 <model> je název nebo složka modelu pro faster-whisper. Rozdělení potřebuje faster-whisper, numpy a ffmpeg."""
 import difflib
+import os
 import re
 import subprocess
 import sys
@@ -18,26 +24,30 @@ from pathlib import Path
 
 SR = 16000
 OKNO = 6.0
-ROZPETI = 60.0
-KANDIDATU = 10
-STACI = 0.8
-MINIMUM = 0.5
 PAUZA = "<long pause>"
 
 
+CISLOVKA = re.compile(r"\d|^(jed(en|na|no|ne|noho|nom)|dva|dve|dvou|dvema|tri|trech|ctyr|pet|pat|sest|sedm|osm|devet|devat|deset|desat|"
+                      r"sto|set|tisic|prvni|druh|treti|ctvrt)|nact|cet|desat")
+
+
 def slova(text):
+    """Slova bez diakritiky a bez číslovek: hlas říká čísla slovy, přepis je píše číslicemi."""
     text = unicodedata.normalize("NFD", re.sub(r"<[^>]*>", " ", text.lower()))
-    return re.findall(r"\w+", "".join(z for z in text if not unicodedata.combining(z)))
+    return [w for w in re.findall(r"\w+", "".join(z for z in text if not unicodedata.combining(z))) if not CISLOVKA.search(w)]
 
 
 def casti(dil):
     return [(p.stem, p.read_text(encoding="utf-8")) for p in sorted((dil / "scenar").glob("[0-9]*.txt"))]
 
 
-def text(dil):
-    cil = dil / "cely_dil.txt"
-    cil.write_text(f"\n\n{PAUZA}\n\n".join(t.strip() for _, t in casti(dil)) + "\n", encoding="utf-8")
-    print(cil, len(casti(dil)), "částí")
+def text(dil, deleni=None):
+    useky = [u.split("-") for u in deleni.split(",")] if deleni else [("00", "99")]
+    for i, (od, do) in enumerate(useky, 1):
+        vyber = [t for n, t in casti(dil) if od <= n[:2] <= do]
+        cil = dil / (f"cely_dil_cast{i}.txt" if deleni else "cely_dil.txt")
+        cil.write_text(f"\n\n{PAUZA}\n\n".join(t.strip() for t in vyber) + "\n", encoding="utf-8")
+        print(cil, len(vyber), "částí")
 
 
 def ticha(x):
@@ -55,63 +65,117 @@ def ticha(x):
     return vysledek
 
 
-def rozdel(dil, model, nahravka, kontrola):
-    import numpy as np
-    from faster_whisper import WhisperModel
+def skupiny(dil):
+    """Části podle textů k namluvení: cely_dil*.txt, každý s částmi, které obsahuje."""
+    vse = casti(dil)
+    vysledek = []
+    soubory = sorted(dil.glob("cely_dil?*.txt")) or sorted(dil.glob("cely_dil.txt"))
+    for soubor in soubory:
+        obsah = re.sub(r"\s+", " ", soubor.read_text(encoding="utf-8"))
+        moje = [(n, t) for n, t in vse if re.sub(r"\s+", " ", t.strip())[:200] in obsah]
+        if moje:
+            vysledek.append((soubor.name, moje))
+    return vysledek or [("cely_dil.txt", vse)]
 
-    texty = [(nazev, slova(t)) for nazev, t in casti(dil)]
-    def nacti(*volby):
-        return subprocess.run(["ffmpeg", "-v", "error", "-i", nahravka, "-f", "s16le", "-ac", "1", *volby, "-"],
-                              capture_output=True, check=True).stdout
+
+def prirad(m, dil, nahravky):
+    import numpy as np
+
+    skup = skupiny(dil)
+    prirazeno = {}
+    for nahravka in nahravky:
+        x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", nahravka, "-t", str(OKNO * 2), "-f", "s16le", "-ac", "1",
+                                          "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.int16).astype(np.float32) / 32768
+        slysim = slova(" ".join(s.text for s in m.transcribe(x, language="cs", beam_size=1)[0]))
+        nej = max(skup, key=lambda g: difflib.SequenceMatcher(None, slysim, slova(g[1][0][1])[: len(slysim) + 3], autojunk=False).ratio())
+        if nej[0] in prirazeno:
+            sys.exit(f"{Path(nahravka).name} i {Path(prirazeno[nej[0]]).name} začínají textem {nej[0]}. Jeden z nich je asi omylem namluvený dvakrát.")
+        prirazeno[nej[0]] = nahravka
+    chybi = [g for g, _ in skup if g not in prirazeno]
+    if chybi:
+        print("Bez nahrávky:", ", ".join(chybi))
+    return skup, prirazeno
+
+
+def model(nazev):
+    from faster_whisper import WhisperModel
+    return WhisperModel(nazev, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
+
+
+def rozdel(dil, nazev_modelu, nahravky):
+    m = model(nazev_modelu)
+    skup, prirazeno = prirad(m, dil, nahravky)
+    for nazev, moje in skup:
+        if nazev in prirazeno:
+            rozdel_jednu(dil, m, prirazeno[nazev], moje)
+
+
+def zarovnej(m, x, moje):
+    """Přepíše celou nahrávku a zarovná ji s textem: (slyšená slova, jejich časy, čekaná slova, část každého slova, SequenceMatcher)."""
+    cekam, cast = [], []
+    for n, t in moje:
+        w = slova(t)
+        cekam += w
+        cast += [n] * len(w)
+    slysim, casy = [], []
+    for seg in m.transcribe(x, language="cs", beam_size=1, word_timestamps=True, condition_on_previous_text=False)[0]:
+        for w in seg.words:
+            for s in slova(w.word):
+                slysim.append(s)
+                casy.append(w.start)
+    return slysim, casy, cekam, cast, difflib.SequenceMatcher(None, slysim, cekam, autojunk=False)
+
+
+def rozdily(slysim, casy, cekam, cast, sm):
+    for op, i0, i1, j0, j1 in sm.get_opcodes():
+        if op == "equal" or max(i1 - i0, j1 - j0) < 6:
+            continue
+        kdy = casy[min(i0, len(casy) - 1)] if casy else 0
+        druh = {"delete": "NAVÍC (není v textu)", "insert": "VYNECHÁNO", "replace": "JINAK"}[op]
+        print(f"  {int(kdy // 60)}:{int(kdy % 60):02d} {druh}, část {cast[min(j0, len(cast) - 1)]}")
+        if j1 > j0:
+            print("     text:", " ".join(cekam[j0:j1][:25]))
+        if i1 > i0:
+            print("     slyš:", " ".join(slysim[i0:i1][:25]))
+
+
+def nacti(nahravka, *volby):
+    import numpy as np
+    return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", nahravka, "-f", "s16le", "-ac", "1", *volby, "-"],
+                                        capture_output=True, check=True).stdout, np.int16)
+
+
+def rozdel_jednu(dil, m, nahravka, moje):
+    x = nacti(nahravka, "-ar", str(SR)).astype("float32") / 32768
+    delka = len(x) / SR
+    slysim, casy, cekam, cast, sm = zarovnej(m, x, moje)
+    print(f"{Path(nahravka).name}: {delka:.0f} s, {len(moje)} částí, shoda s textem {sm.ratio():.2f}")
+    rozdily(slysim, casy, cekam, cast, sm)
+    kde = {}
+    for a, b, n in sm.get_matching_blocks():
+        if n >= 3:
+            for k in range(n):
+                kde.setdefault(b + k, a + k)
+    pauzy = [t for t in ticha(x) if t[0] >= 0.3]
+    rezy, prvni = [0.0], 0
+    for nazev, _ in moje[1:]:
+        prvni = cast.index(nazev, prvni)
+        j = next((j for j in range(prvni, min(prvni + 40, len(cekam))) if j in kde), None)
+        if j is None:
+            sys.exit(f"{nazev}: začátek v nahrávce nenalezen (hlas ho asi vynechal). Nic neukládám.")
+        t = casy[kde[j]]
+        pred = [p for p in pauzy if t - 4 - 0.5 * (j - prvni) < p[2] <= t + 0.4 and p[2] > rezy[-1] + 5]
+        nej = max(pred, key=lambda p: p[2]) if pred else None
+        rez = (nej[1] + nej[2]) / 2 if nej else t - 0.2
+        rezy.append(rez)
+        print(f"{nazev}: {rez:.1f} s{'' if j == prvni else f' (prvních {j - prvni} slov nepoznáno)'}{'' if pred else ', bez pauzy'}")
+    rezy.append(delka)
     with wave.open(nahravka) as w:
         puvodni = w.getframerate()
-    plne = np.frombuffer(nacti(), np.int16)
-    x = np.frombuffer(nacti("-ar", str(SR)), np.int16).astype(np.float32) / 32768
-    delka = len(x) / SR
-    m = WhisperModel(model, device="cpu", compute_type="int8")
-
-    def prepis(a, b):
-        return slova(" ".join(s.text for s in m.transcribe(x[int(a * SR):int(b * SR)], language="cs", beam_size=1)[0]))
-
-    def shoda(slysim, ocekavam):
-        return difflib.SequenceMatcher(None, slysim, ocekavam[: len(slysim) + 3], autojunk=False).ratio()
-
-    pauzy = [t for t in ticha(x) if t[0] >= 0.5]
-    celkem = sum(len(w) for _, w in texty)
-    print(f"{Path(nahravka).name}: {delka:.0f} s, {len(texty)} částí")
-    print(f"{texty[0][0]}: 0.0 s, shoda začátku {shoda(prepis(0, OKNO), texty[0][1]):.2f}")
-    rezy, posun, drive = [0.0], 0.0, 0
-    for k in range(1, len(texty)):
-        drive += len(texty[k - 1][1])
-        cekam = drive / celkem * delka + posun
-        blizko = sorted((t for t in pauzy if abs(t[2] - cekam) < ROZPETI and t[2] > rezy[-1] + 5),
-                        key=lambda t: abs(t[2] - cekam))[:KANDIDATU]
-        nej = (0.0, None)
-        for t in blizko:
-            s = shoda(prepis(t[2] - 0.3, t[2] + OKNO), texty[k][1])
-            nej = max(nej, (s, t), key=lambda v: v[0])
-            if nej[0] >= STACI:
-                break
-        if nej[1] is None or nej[0] < MINIMUM:
-            sys.exit(f"{texty[k][0]}: začátek kolem {cekam:.0f} s nenalezen (nejlepší shoda {nej[0]:.2f}). Nic neukládám.")
-        t = nej[1]
-        rezy.append((t[1] + t[2]) / 2)
-        posun = t[2] - drive / celkem * delka
-        print(f"{texty[k][0]}: {t[2]:.1f} s (čekáno {cekam:.0f}), pauza {t[0]:.1f} s, shoda {nej[0]:.2f}")
-    rezy.append(delka)
-
-    if kontrola:
-        for (nazev, ocekavam), a, b in zip(texty, rezy, rezy[1:]):
-            sm = difflib.SequenceMatcher(None, prepis(a, b), ocekavam, autojunk=False)
-            print(f"kontrola {nazev}: shoda {sm.ratio():.2f}")
-            for op, i0, i1, j0, j1 in sm.get_opcodes():
-                if op != "equal" and max(i1 - i0, j1 - j0) >= 4:
-                    print("   text:", " ".join(ocekavam[j0:j1]))
-                    print("   slyš:", " ".join(sm.a[i0:i1]))
-
+    plne = nacti(nahravka)
     cil = dil / "zvuk"
     cil.mkdir(exist_ok=True)
-    for (nazev, _), a, b in zip(texty, rezy, rezy[1:]):
+    for (nazev, _), a, b in zip(moje, rezy, rezy[1:]):
         with wave.open(str(cil / f"{nazev}.wav"), "wb") as w:
             w.setnchannels(1)
             w.setsampwidth(2)
@@ -120,12 +184,26 @@ def rozdel(dil, model, nahravka, kontrola):
     print("uloženo do", cil)
 
 
+def over(dil, nazev_modelu, nahravky):
+    m = model(nazev_modelu)
+    skup, prirazeno = prirad(m, dil, nahravky)
+    for nazev, moje in skup:
+        if nazev in prirazeno:
+            x = nacti(prirazeno[nazev], "-ar", str(SR)).astype("float32") / 32768
+            vysledek = zarovnej(m, x, moje)
+            print(f"== {Path(prirazeno[nazev]).name} → {nazev}: shoda {vysledek[4].ratio():.2f}")
+            rozdily(*vysledek)
+
+
 def main():
-    a = [v for v in sys.argv[1:] if not v.startswith("--")]
+    i = sys.argv.index("--deleni") if "--deleni" in sys.argv else None
+    a = [v for k, v in enumerate(sys.argv[1:], 1) if not v.startswith("--") and (i is None or k != i + 1)]
     if len(a) == 2 and a[0] == "text":
-        text(Path(a[1]))
-    elif len(a) == 4 and a[0] == "rozdel":
-        rozdel(Path(a[1]), a[2], a[3], "--kontrola" in sys.argv)
+        text(Path(a[1]), sys.argv[i + 1] if i else None)
+    elif len(a) >= 4 and a[0] == "over":
+        over(Path(a[1]), a[2], a[3:])
+    elif len(a) >= 4 and a[0] == "rozdel":
+        rozdel(Path(a[1]), a[2], a[3:])
     else:
         sys.exit(__doc__)
 
