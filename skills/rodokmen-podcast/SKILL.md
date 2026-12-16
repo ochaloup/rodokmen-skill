@@ -18,6 +18,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `reference/reserse.md` | kroky 0, 2 a 5 | kde a jak hledat, pomocníci, přenos nálezů do rodokmenu, otázky ke každé události, převody, kola s oponentem |
 | `reference/dejepis.md` | kroky 2, 4 a 5 | osa dějin, podle které se vymezí díly a jejich části; co posluchač zná ze školy |
 | `reference/sumar.md` | krok 5 | co je sumář, druhy tvrzení, osnova |
+| `reference/vzpominky.md` | kroky 4–7 u vzpomínkového dílu | souhlas, co je jinak, sumář a kontrola dílu podle pamětí |
 | `reference/pro_autora.md` | kroky 4, 5 a 6 | jak se má vyprávět, délka částí, odevzdání |
 
 ## Zásady
@@ -130,6 +131,8 @@ téma, co se v rodině změnilo, nejsilnější příběhy, slabá místa, délk
 - **Podrobné díly** zůstanou u jedné věci a jdou do hloubky: voják a jeho cesta válkou (výcvik, fronta, bitvy, zajetí, místa,
   návrat), emigrace, dětství podle vzpomínek, jedno místo. Mají vlastní rešerši a sumář stejně důkladné jako časový díl.
   Časový díl z nich řekne jen to hlavní a odkáže na ně.
+- **Vzpomínkové díly** stojí na pamětech, deníku nebo nahrávce jednoho člověka a jsou vyprávěcí, ne věcné: hlavní slovo má
+  pamětník, téma ani otázku nemají. Před sumářem se zeptej na souhlas a postupuj podle `reference/vzpominky.md`.
 
 **Téma** patří dílu, ne celé řadě. Je to věcná otázka na dobu, například „jak těžké bylo tehdy získat dům a jak si
 s tím poradila naše rodina“. Vychází z doložených událostí a v dalším díle může být jiné.

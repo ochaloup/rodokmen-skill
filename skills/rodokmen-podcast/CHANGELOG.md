@@ -1,6 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
-## 0.3.15 – 15. 12. 2026
+## 0.3.16 – 16. 12. 2026
+- Nový druh dílu: vzpomínkový (`reference/vzpominky.md`). Vyprávěcí, ne věcný: hlavní slovo má pamětník, bez nosného tématu, od nejranějších vzpomínek, tón a příběh zachovat. Rozpor s doklady říct („tak to vyprávěl, podle dokladů možná jinak“), vypravěče neopravovat. Dobová rešerše stejně důkladná. Dějinné hodnocení velmi neutrálně. Před sumářem souhlas uživatele.
+
+ – 15. 12. 2026
 - Obecné věci doby se nedokládají počty případů, doklad jen u neobvyklého.
 - Převod částky srozumitelný na první poslech: raději přibližný a jednoduchý než přesný a dlouhý.
 - Rešerše: Toulky českou minulostí (Český rozhlas Dvojka) jako výchozí bod pro kontext dějin.
