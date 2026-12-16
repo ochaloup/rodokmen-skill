@@ -6,6 +6,13 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-m – 16. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Nový skill rodokmen-animace 0.1.0: krátký kreslený film k dílu podcastu pro děti (scénář Fable, kresba SVG + GSAP, časování podle nahrávky, titulky, pauzy, úvodní pohlednice se znělkou, závěr se zdroji, render do MP4). Podrobně v `skills/rodokmen-animace/CHANGELOG.md`.
+- Skill rodokmen-podcast 0.3.16: vzpomínkový díl podle pamětí (souhlas, hlas pamětníka, rozpory s doklady).
+
 ## 0.12.3-l – 15. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 

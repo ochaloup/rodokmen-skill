@@ -11,7 +11,7 @@ Vznikl při skutečném hledání předků jedné rodiny.
 
 **Autor a správce:** Jindřich Šaršon ([sarsonj@gmail.com](mailto:sarsonj@gmail.com), [GitHub](https://github.com/sarsonj))
 
-**Aktuální verze: 0.12.3-l (vydána 15. 12. 2026; úprava forku nad 0.12.3).** Skill se průběžně vyvíjí – opravuji chyby a doplňuji postupy pro další archivy
+**Aktuální verze: 0.12.3-m (vydána 16. 12. 2026; úprava forku nad 0.12.3).** Skill se průběžně vyvíjí – opravuji chyby a doplňuji postupy pro další archivy
 podle toho, na co narazíte vy. Jak aktualizovat, najdete v části [Instalace](#instalace), přehled změn
 po verzích v [CHANGELOG.md](CHANGELOG.md).
 
@@ -66,7 +66,7 @@ s přepisem a překladem, „Co hledáme“ a deník hledání. **[Podívejte se
 AI se vyvíjí rychle a za pár měsíců může skill dávat lepší, nebo jen jiné výsledky. Proto je tu uvedeno, s čím byl
 vyzkoušený.
 
-- **Stav k 15. 12. 2026 (verze 0.12.3-l):** Claude Code s hlavním modelem **Claude Opus 5.5**. Pomocníci, kteří hledají
+- **Stav k 16. 12. 2026 (verze 0.12.3-m):** Claude Code s hlavním modelem **Claude Opus 5.5**. Pomocníci, kteří hledají
   a čtou matriky jako první, běží na **Claude Sonnet 5.5**. Každý jejich nález pak hlavní model ověřuje na snímku.
 - Vyzkoušeno na několika skutečných rodokmenech (největší má 243 předků v 11 generacích a 192 matričních zápisů).
   Výsledek se porovnával s větví, kterou jsme léta dělali ručně.
@@ -142,6 +142,9 @@ skills/rodokmen-badatelna/
 skills/rodokmen-podcast/
                      rodinný podcast (zkušební 0.2): rešerše, návrh řady dílů a podrobný sumář, ze kterého jiný model napíše scénář;
                      na zkoušku umí rychlou ukázku, jeden krátký díl
+skills/rodokmen-animace/
+                     krátký kreslený film k dílu podcastu (zkušební 0.1): scénář s vtipem od Fable, kresba SVG,
+                     časování podle namluveného hlasu, titulky, úvodní pohlednice a závěr se zdroji, MP4
 .claude-plugin/      instalace jako plugin
 ```
 
