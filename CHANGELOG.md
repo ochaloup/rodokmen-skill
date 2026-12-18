@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-q – 18. 12. 2026
+- rodokmen-podcast 0.3.20: kontrola „nevíme“ pozná i „neznáme“, „není jisté“, „nedochovalo se“ a „nikdo nezapsal“.
+
 ## 0.12.3-p – 18. 12. 2026
 Úprava forku ochaloup nad 0.12.3.
 

@@ -365,7 +365,8 @@ VEK = re.compile(r"\b(?:mu|jí|jim) +(?:je|bylo|bude|byl[oa]?)\b|\b(?:je|bylo|bu
                  r"|\b(?!(?:třiceti|sedmi|sto|pěti|deseti)let)\w+let(?:ý|á|é|ého|ém|ou|ému)\b|\bje +\w+(?:cet|náct|desát)\w*\b", re.I)
 DOMA = re.compile(r"\b(?:doma|v chalupě|na chalupě|v domě)\b[^.]{0,60}\b(?:jsou|byl[aiy]?|žil[aiy]?|zůstal[aiy]?|zapsal)\b"
                   r"|\bzůstal[aiy]? +(?:doma|sama?|sám)\b", re.I)
-NEZNAME = re.compile(r"\bnevíme\b|\bneví se\b|\bnikdy ne(?:řekl|vyprávěl|mluvil|přiznal)\w*|\bne(?:řekl|vyprávěl)\w* +(?:svým +)?dět", re.I)
+NEZNAME = re.compile(r"\bnevíme\b|\bneznáme\b|\bneví se\b|\bnení (?:to )?jist\w*|\bnedochoval\w*|\bnikdo nezapsal|\bnikdy ne(?:řekl|vyprávěl|mluvil|přiznal)\w*"
+                     r"|\bne(?:řekl|vyprávěl)\w* +(?:svým +)?dět", re.I)
 PREDBIHANI = re.compile(r"\bjednou\b[^.]{0,40}\bbud(?:e|ou)\b|\bbud(?:e|ou)\b[^.]{0,40}\bjednou\b|\bpřijd\w*\b[^.]{0,40}\bza\b[^.]{0,30}\blet"
                         r"|\bza\b[^.]{0,30}\blet\b[^.]{0,30}\bpřijd", re.I)
 

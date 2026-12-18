@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.20 – 18. 12. 2026
+- `podcast.py pocty` počítá do „nevíme“ i „neznáme“, „není jisté“, „nedochovalo se“ a „nikdo nezapsal“.
+
 ## 0.3.19 – 18. 12. 2026
 - Neznámé osobní rozhodnutí se v dílu nekomentuje („proč se přihlásil, nevíme“, „dětem nikdy neřekl“); jde jako otázka pro rodinu do oddílu 10 sumáře. „Nevíme“ jen u dějinné souvislosti, nejvýš 2–3× za díl.
 - Sumář má `tempo` (desetiletí / měsíce). U dílu po měsících se věk říká na začátku a u velkých zlomů, nejvýš 3× za díl.
