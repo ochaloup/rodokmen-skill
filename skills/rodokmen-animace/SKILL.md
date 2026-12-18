@@ -48,7 +48,9 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
    Render běží asi 30 s na minutu videa; spouštěj ho na pozadí. Celé video renderuj až po všech připomínkách uživatele,
    mezi nimi stačí náhledy.
 9. **Na web:** video se dá na stránku podcastů (seznam videí v generátoru stránek projektu), s přehrávačem a odkazem ke stažení.
-   Cloudflare má limit 25 MiB na soubor.
+   Cloudflare má limit 25 MiB na soubor. Každé video dostane vlastní obrázek před spuštěním (`<video poster="…">`), úvodní pohlednice
+   je u všech dílů stejná: `bash obrazek.sh <video> <vteřina> "<Rod 1>" "<Název dílu>" <výstup.jpg>`. Vyber typický záběr dílu;
+   horních 180 px zakryje název, dole jsou tlačítka přehrávače.
 
 ## Zásady
 - **Fakta jen ze sumáře** dílu podcastu. Co v něm není, ve scénáři ani v obraze nebude (ani „pro vtip“).

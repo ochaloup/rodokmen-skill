@@ -2,6 +2,7 @@
 
 ## 0.3.1 – 18. 12. 2026
 - Vypravěč dětem neříká „nevíme“: pravděpodobný výklad opřený o sumář řekne rovnou, ostatní vynechá, zjednodušení se zapíše do scénáře.
+- `obrazek.sh`: obrázek před spuštěním videa s názvem dílu, aby se díly na webu nepletly.
 
 ## 0.3.0 – 18. 12. 2026
 - Povinná kontrola animace před renderem: nový `kontrola.mjs` projde celý díl a ohlásí věci mimo místo, předčasně viditelné,
