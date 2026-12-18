@@ -94,7 +94,7 @@ Posluchač slyší díl vcelku a pamatuje si, co zaznělo před pár minutami. O
     pomáhá. `měsíce`: díl jde s jedním člověkem po měsících nebo rocích; věk řekni na začátku a pak jen u velkého zlomu
     (odvod, zajetí, návrat, svatba), nejvýš třikrát za díl. Jestli je mu osmnáct nebo devatenáct, posluchače nezajímá.
   - **Díl o místě** (druh `o místě`, staletí, kdy tam rodina ještě nežila): rodina zazní dvakrát třikrát za díl, na začátku
-    (proč ten díl posloucháme), když se v kraji opravdu objeví, a na konci. **Nepředbíhej:** „tady budou jednou žít Bartošovi“,
+    (proč ten díl posloucháme), když se v kraji opravdu objeví, a na konci. **Nepředbíhej:** „tady budou jednou žít Novákovi“,
     „za tři sta let sem přijdou“ nepiš. Orientační bod je tu rok a událost, ne předek.
   - **Nový rok vždy číslem.** „Dva roky po soupisu“ nebo „ve stejném roce jako soused“ samo nestačí. Další dny a měsíce téhož roku už rok nepotřebují.
 - **U člověka, který přijde na scénu,** řekni, čí je syn nebo bratr, kolik mu je a kde je doma.

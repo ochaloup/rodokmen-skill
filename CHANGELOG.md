@@ -6,9 +6,15 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-t – 18. 12. 2026
+### Nové
+- rodokmen-podcast 0.3.23: Claude namluví celou řadu podcastu v AI Studiu sám přes Playwright, bez API klíče. Najde špatně řečené
+  letopočty a počty a přemluví jen chybné části.
+- rodokmen-podcast 0.3.22: přepis úseku a vystřižení zopakovaného odstavce (`cely_dil.py usek`, `vystrih`).
+### Návody
+- `rodokmen-podcast/reference/namluveni.md`: postup namlouvání, kontroly a oprav se zkušenostmi ze 14 dílů.
+
 ## 0.12.3-s – 18. 12. 2026
-- rodokmen-podcast 0.3.23: automatické namluvení řady v AI Studiu přes Playwright, kontrola letopočtů, přemluvení jen chybných částí.
-- rodokmen-podcast 0.3.22: `cely_dil.py usek` a `vystrih`, pasti nahrávek z AI Studia.
 - rodokmen-podcast 0.3.21: přímá adresa AI Studia, mluvčí Algieba, styl Podcast.
 
 ## 0.12.3-r – 18. 12. 2026
