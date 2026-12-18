@@ -6,6 +6,13 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-p – 18. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- **rodokmen-animace 0.2.0:** díl bez titulků (zůstávají jako volba), letopočet vlevo dole na pergamenu u dílů z historie, 5–7 drobností pro pozorné na díl. Pauzy 1 s bez lupnutí: posunou se do ticha mezi větami a vyplní šumem z nahrávky; náhled hlásí pauzu uprostřed přechodu scén.
+- **rodokmen-podcast 0.3.19:** neznámá osobní rozhodnutí se v dílu nekomentují, `tempo` dílu a věk, šev mezi částmi, nový druh dílu „o místě“, kontroly `podcast.py svy` a `pocty`.
+
 ## 0.12.3-o – 16. 12. 2026
 - rodokmen-podcast 0.3.18: neopakovat v dílu totéž („Řekni to jednou“), jména Tomáš Garrigue Masaryk a atentát na Heydricha.
 
