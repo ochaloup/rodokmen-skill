@@ -19,7 +19,7 @@ Generování trvá asi šestinu až sedminu délky zvuku. Kontrola přepisem na 
 3. Hned pusť další text. Hotovou nahrávku mezitím zpracuj:
    `python T/cely_dil.py rozdel podcast/<rod>/<díl> <model> <nahrávka>` a `python T/namluveni.py cisla <text.txt> <model> <nahrávka>`.
    Přepis celé nahrávky se dělá jen jednou, uloží se vedle ní. **Přepisy pouštěj po jednom**, tři najednou se navzájem zdrží.
-4. Slep díl (SKILL.md, krok 8) a ulož do gitu. Pak teprve další.
+4. Slep díl (SKILL.md, krok 8) a ulož do gitu (jen MP3 a texty, WAV ne). Pak teprve další.
 
 ## Kontrola
 Hlas zní plynule i tam, kde se splete, poslechem se chyba snadno přehlédne. Na 14 dílech řekl asi v každém druhém špatný letopočet

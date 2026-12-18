@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.24 – 18. 12. 2026
+- Uchovává se jen výsledné MP3, nahrávky WAV nepatří do gitu.
+
 ## 0.3.23 – 18. 12. 2026
 - `reference/namluveni.md`: Claude namluví celou řadu v AI Studiu sám přes Playwright, bez API klíče.
 - `namluveni.py`: skript pro prohlížeč, kontrola letopočtů a počtů v nahrávce, přesné ověření místa, společné přemluvení chybných částí.

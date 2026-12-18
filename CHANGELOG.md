@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-u – 18. 12. 2026
+- rodokmen-podcast 0.3.24: uchovává se jen výsledné MP3, nahrávky WAV nepatří do gitu.
+- Šablona `.gitignore` vynechává `*.wav`. Aktualizace projektu `.gitignore` nemění, ve starším projektu řádek doplní Claude před namlouváním.
+
 ## 0.12.3-t – 18. 12. 2026
 ### Nové
 - rodokmen-podcast 0.3.23: Claude namluví celou řadu podcastu v AI Studiu sám přes Playwright, bez API klíče. Najde špatně řečené

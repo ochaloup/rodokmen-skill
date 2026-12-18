@@ -75,7 +75,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `podcast/<rod>/reserse/` | paměť rešerše, obsah složky popisuje `reserse.md` |
 | `podcast/<rod>/<díl>/sumar.md` | sumář dílu |
 | `podcast/<rod>/<díl>/scenar/` | scénář po částech a `poznamky.md` od autora |
-| `podcast/<rod>/<díl>/zvuk/` | namluvené části |
+| `podcast/<rod>/<díl>/zvuk/` | namluvené části (WAV); pracovní, není v gitu |
 | `podcast/<rod>/<díl>/hodnoceni.txt`, `vrstvy.txt` | první poslech, známky posluchačů, značky vrstev |
 | `podcast/<rod>/<díl>/kontrola.md`, `dotaznik.md` | nálezy a zadání oprav, otázky pro posluchače |
 | `podcast/<rod>/NAVAZAT.md` | stav práce, další kroky a kde co je. Přepiš ho po každém kroku a před koncem práce, ať jde navázat po pádu |
@@ -239,6 +239,10 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    znovu.** Při žádosti o víc obrazu si autor rád přimyslí drobnost, a škrtáním výhrad vznikají falešné jistoty. Pak v `podcast/REJSTRIK.md` doplň, co přibylo, a po schválení dílu smaž u jeho řádků „návrh“.
 
 ## Krok 8 – Zvuk
+**Uchovává se jen výsledné MP3.** WAV (nahrávky i části `zvuk/`) nikdy do gitu: jedno namluvení řady má gigabajty a z historie se pak těžko
+odstraňuje. Před prvním zvukem ověř, že `.gitignore` projektu má řádek `*.wav` (starší projekty ho nemají, doplň ho). Na disku WAV nech,
+dokud se díl může opravovat; až ho uživatel schválí, nabídni jejich smazání.
+
 Uživatel části namluví v převodníku textu na řeč a stáhne nahrávky kamkoli.
 
 **Doporučení: Google AI Studio**, zdarma v prohlížeči po přihlášení účtem Google. Přímá adresa s modelem:
