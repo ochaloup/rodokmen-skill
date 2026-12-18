@@ -33,8 +33,9 @@ nebo počet (o rok, o deset), výjimečně vynechal větu nebo zopakoval odstave
 Nepřemlouvej celý díl. Chybné části z celé řady sesbírej a namluv je najednou:
 1. `python3 -I T/namluveni.py opravy <složka oprav> podcast/<rod>/<díl>:06 podcast/<rod>/<jiný díl>:04 …`
 2. Namluv `<složka oprav>/cely_dil.txt` stejnou smyčkou, pak `cely_dil.py rozdel <složka oprav> …` a `cisla`.
-3. **Opravu zkontroluj stejně přísně, než ji vložíš.** Může v ní být nová chyba nebo znovu tatáž. Opakuje-li se tatáž, změň ve větě
-   formulaci kolem čísla; změnu textu nejdřív ukaž uživateli (dřív / teď).
+3. **Opravu zkontroluj stejně přísně, než ji vložíš.** Může v ní být nová chyba nebo znovu tatáž. Vrátí-li se tatáž, další pokus se stejným
+   textem nepomůže. Napiš číslo jiným tvarem jen v textu k namluvení („šedesát dva“ → „dvaašedesát“), scénář se nemění.
+   Jiná formulace už je změna textu: nejdřív ji ukaž uživateli (dřív / teď).
 4. `python3 -I T/namluveni.py vloz <složka oprav>` přepíše části ve `zvuk/`. Dotčené díly znovu slep.
 
 Uživateli dej jen cesty k hotovým MP3 a místa, která má poslechnout (minuta a co tam má zaznít).
@@ -48,7 +49,8 @@ Uživateli dej jen cesty k hotovým MP3 a místa, která má poslechnout (minuta
 - **Selhání neznamená kvótu.** Stejný text prošel napotřetí, mezitím prošel jiný. Text o 29 000 znacích prošel, o 33 000 selhal,
   příčinou ale délka být nemusela.
 - **Vynechaná věta v přepisu nemusí chybět v nahrávce.** Přepis celé nahrávky občas větu přeskočí. Před přemluvením vždy `presne`.
-- **Tatáž chyba se umí vrátit.** Jeden letopočet řekl hlas i napodruhé o rok jinak, stejně sebejistě.
+- **Tatáž chyba se umí vrátit.** Jeden letopočet řekl hlas třikrát po sobě o rok jinak, stejně sebejistě. Jiný tvar číslovky zabral hned.
+- **Spor o jedno slovo rozhodne krátký výřez** s nápovědou pro přepis (`initial_prompt` s čísly psanými slovy), končící hned za číslem.
 - **Zlozvyky přepisu, které nejsou chybou hlasu:** „osma čtyřicet“, 840 místo osmačtyřiceti, „5 5 tisíce“ místo pěti a půl tisíce, „přesto“ místo „přes sto“.
 - **„Bez pauzy“ v `rozdel`** znamená jen kratší ticho. Poslechni šev, v tomto běhu byl vždy v pořádku.
 - **Slepení najednou s přepisem** se vlekly minuty místo vteřin, protože si braly stejná jádra. Nejdřív zkontroluj vytížení, pak teprve hledej chybu.
