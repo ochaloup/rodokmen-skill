@@ -1,5 +1,10 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.23 – 18. 12. 2026
+- `reference/namluveni.md`: Claude namluví celou řadu v AI Studiu sám přes Playwright, bez API klíče.
+- `namluveni.py`: skript pro prohlížeč, kontrola letopočtů a počtů v nahrávce, přesné ověření místa, společné přemluvení chybných částí.
+- `cely_dil.py` ukládá přepis vedle nahrávky, další kontrola ho nedělá znovu.
+
 ## 0.3.22 – 18. 12. 2026
 - `slep.py`: znělka se počítá na jednom jádře (vteřiny místo minut na vytíženém počítači).
 - `cely_dil.py usek` (přepis úseku s časy) a `cely_dil.py vystrih` (vyříznutí zopakovaného odstavce v tichu).

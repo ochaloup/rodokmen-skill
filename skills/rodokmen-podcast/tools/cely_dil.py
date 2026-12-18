@@ -18,6 +18,7 @@ Použití:
       Vyřízne úsek, hranice posune do středu nejbližšího ticha. Původní nahrávku nemění.
 <model> je název nebo složka modelu pro faster-whisper. Rozdělení potřebuje faster-whisper, numpy a ffmpeg."""
 import difflib
+import json
 import os
 import re
 import subprocess
@@ -114,7 +115,19 @@ def rozdel(dil, nazev_modelu, nahravky):
             rozdel_jednu(dil, m, prirazeno[nazev], moje)
 
 
-def zarovnej(m, x, moje):
+def soubor_prepisu(nahravka):
+    return Path(f"{nahravka}.prepis.json")
+
+
+def prepis(m, x, nahravka):
+    """Přepíše celou nahrávku na [[slovo, čas], …] a uloží vedle ní, aby ho kontrola čísel nedělala znovu."""
+    vysledek = [[w.word, round(float(w.start), 2)] for s in m.transcribe(x, language="cs", beam_size=1, word_timestamps=True,
+                                                                         condition_on_previous_text=False)[0] for w in s.words]
+    soubor_prepisu(nahravka).write_text(json.dumps(vysledek, ensure_ascii=False), encoding="utf-8")
+    return vysledek
+
+
+def zarovnej(m, x, moje, nahravka):
     """Přepíše celou nahrávku a zarovná ji s textem: (slyšená slova, jejich časy, čekaná slova, část každého slova, SequenceMatcher)."""
     cekam, cast = [], []
     for n, t in moje:
@@ -122,11 +135,10 @@ def zarovnej(m, x, moje):
         cekam += w
         cast += [n] * len(w)
     slysim, casy = [], []
-    for seg in m.transcribe(x, language="cs", beam_size=1, word_timestamps=True, condition_on_previous_text=False)[0]:
-        for w in seg.words:
-            for s in slova(w.word):
-                slysim.append(s)
-                casy.append(w.start)
+    for slovo, cas in prepis(m, x, nahravka):
+        for s in slova(slovo):
+            slysim.append(s)
+            casy.append(cas)
     return slysim, casy, cekam, cast, difflib.SequenceMatcher(None, slysim, cekam, autojunk=False)
 
 
@@ -152,7 +164,7 @@ def nacti(nahravka, *volby):
 def rozdel_jednu(dil, m, nahravka, moje):
     x = nacti(nahravka, "-ar", str(SR)).astype("float32") / 32768
     delka = len(x) / SR
-    slysim, casy, cekam, cast, sm = zarovnej(m, x, moje)
+    slysim, casy, cekam, cast, sm = zarovnej(m, x, moje, nahravka)
     print(f"{Path(nahravka).name}: {delka:.0f} s, {len(moje)} částí, shoda s textem {sm.ratio():.2f}")
     rozdily(slysim, casy, cekam, cast, sm)
     kde = {}
@@ -194,7 +206,7 @@ def over(dil, nazev_modelu, nahravky):
     for nazev, moje in skup:
         if nazev in prirazeno:
             x = nacti(prirazeno[nazev], "-ar", str(SR)).astype("float32") / 32768
-            vysledek = zarovnej(m, x, moje)
+            vysledek = zarovnej(m, x, moje, prirazeno[nazev])
             print(f"== {Path(prirazeno[nazev]).name} → {nazev}: shoda {vysledek[4].ratio():.2f}")
             rozdily(*vysledek)
 

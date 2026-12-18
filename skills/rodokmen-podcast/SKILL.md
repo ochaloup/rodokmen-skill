@@ -244,7 +244,7 @@ Uživatel části namluví v převodníku textu na řeč a stáhne nahrávky kam
 **Doporučení: Google AI Studio**, zdarma v prohlížeči po přihlášení účtem Google. Přímá adresa s modelem:
 https://aistudio.google.com/generate-speech?model=gemini-3.8-flash-tts. Osvědčil se mluvčí **Algieba** (jeden mluvčí) a Style
 **Podcast** (prosinec 2026). Model, mluvčího i styl zkontroluj na stránce před každým spuštěním, jiný styl mění přednes.
-Máš-li prohlížeč (Playwright, Claude in Chrome), můžeš stránku otevřít a text vložit sám; přihlásí se uživatel. Jinak uživatel části vkládá ručně a stahuje
+**Máš-li Playwright, namluv celou řadu sám podle `reference/namluveni.md`**; uživatel se jen přihlásí. Jinak uživatel části vkládá ručně a stahuje
 jako WAV. Přes API klíč je totéž placené. Modely, hlasy i limity se mění: před prací ověř, co je právě k dispozici, a nech
 uživatele poslechnout minutu na zkoušku. Celý rod nechej jedním hlasem i modelem, jinak je přechod mezi částmi slyšet.
 
@@ -283,7 +283,8 @@ Má to být rychlé, celý přepis nedělej. Zeptej se jen, kam uživatel nahrá
 3. `python3 -I PODCAST_DIR/tools/slep.py podcast/<rod>/<díl>/<název>.mp3 podcast/<rod>/<díl>/zvuk/*.wav` spojí části v pořadí čísel, na začátek a mezi ně
    dá znělku podle `podcast/ZNELKA.md` a vypíše časy kapitol. Vlastní znělku přidej jako `--znelka podcast/znelka.wav` hned za
    `slep.py`, hlasitost se srovná sama. Potřebuje `ffmpeg` a `numpy`.
-4. Ověř, že délka odpovídá součtu částí, a pošli uživateli cestu k souboru a časy kapitol.
+4. Zkontroluj čísla: `python PODCAST_DIR/tools/namluveni.py cisla <text.txt> <model> <nahrávka>` (hlas plete letopočty, postup v `reference/namluveni.md`).
+   Ověř, že délka odpovídá součtu částí, a pošli uživateli cestu k souboru a časy kapitol.
 
 **Po poslechu každého dílu** polož uživateli otázky z `reference/mereni.md`, zapiš známky a znovu spusť `podcast.py mereni`.
 Než začneš další díl nebo další rod, přečti `podcast/MERENI.csv` a podle `mereni.md` rozhodni, které nejvýš dvě věci změnit.
