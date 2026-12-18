@@ -12,6 +12,10 @@ Použití:
       části. Vypíše místa, kde hlas něco vynechal, přidal nebo řekl jinak.
   python cely_dil.py over <složka dílu> <model> <nahrávka.wav>...
       Jen kontrola bez řezání: vypíše s časem, co hlas vynechal, přidal navíc nebo řekl jinak.
+  python cely_dil.py usek <model> <nahrávka.wav> <od> <do>
+      Přepis úseku s časy (vteřiny od začátku nahrávky). Ber aspoň 30 vteřin, v kratším úseku přepis občas větu vynechá.
+  python cely_dil.py vystrih <nahrávka.wav> <nová.wav> <od> <do>
+      Vyřízne úsek, hranice posune do středu nejbližšího ticha. Původní nahrávku nemění.
 <model> je název nebo složka modelu pro faster-whisper. Rozdělení potřebuje faster-whisper, numpy a ffmpeg."""
 import difflib
 import os
@@ -195,6 +199,35 @@ def over(dil, nazev_modelu, nahravky):
             rozdily(*vysledek)
 
 
+def usek(nazev_modelu, nahravka, od, do):
+    x = nacti(nahravka, "-ss", str(od), "-to", str(do), "-ar", str(SR)).astype("float32") / 32768
+    for s in model(nazev_modelu).transcribe(x, language="cs", condition_on_previous_text=False)[0]:
+        t = od + s.start
+        print(f"{int(t // 60)}:{int(t % 60):02d} {s.text.strip()}")
+
+
+def vystrih(nahravka, nova, od, do):
+    import numpy as np
+    pauzy = [p for p in ticha(nacti(nahravka, "-ar", str(SR)).astype("float32") / 32768) if p[0] >= 0.3]
+    rezy = []
+    for t in (od, do):
+        nej = min(pauzy, key=lambda p: max(p[1] - t, t - p[2], 0))
+        if max(nej[1] - t, t - nej[2], 0) > 1.5:
+            sys.exit(f"U {t} s není do 1,5 s žádné ticho. Nic neukládám.")
+        rezy.append((nej[1] + nej[2]) / 2)
+    if rezy[1] <= rezy[0]:
+        sys.exit("Oba časy padly do stejného ticha. Nic neukládám.")
+    with wave.open(nahravka) as w:
+        sr = w.getframerate()
+    plne = nacti(nahravka)
+    with wave.open(nova, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(np.concatenate([plne[:int(rezy[0] * sr)], plne[int(rezy[1] * sr):]]).tobytes())
+    print(f"vystřiženo {rezy[0]:.2f}–{rezy[1]:.2f} s, uloženo {nova}")
+
+
 def main():
     i = sys.argv.index("--deleni") if "--deleni" in sys.argv else None
     a = [v for k, v in enumerate(sys.argv[1:], 1) if not v.startswith("--") and (i is None or k != i + 1)]
@@ -204,6 +237,10 @@ def main():
         over(Path(a[1]), a[2], a[3:])
     elif len(a) >= 4 and a[0] == "rozdel":
         rozdel(Path(a[1]), a[2], a[3:])
+    elif len(a) == 5 and a[0] == "usek":
+        usek(a[1], a[2], float(a[3]), float(a[4]))
+    elif len(a) == 5 and a[0] == "vystrih":
+        vystrih(a[1], a[2], float(a[3]), float(a[4]))
     else:
         sys.exit(__doc__)
 

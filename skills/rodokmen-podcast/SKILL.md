@@ -256,6 +256,9 @@ ověř v dokumentaci). Dvě značky hned za sebou nedávej. Uživatel vloží ce
 Díl o víc částech poslechu: `… text podcast/<rod>/<díl> --deleni 01-06,07-13` udělá `cely_dil_cast1.txt`, `cely_dil_cast2.txt` …,
 každý se namluví zvlášť.
 
+**Pozor při práci v prohlížeči:** po načtení stránky má AI Studio jiného mluvčího a žádný styl. Nastav je a stránku mezi díly
+neobnovuj, jen vyměň text. Po chybě (kvóta) zůstává ke stažení předchozí nahrávka, proto ověř, že se změnila její délka.
+
 ### Slepení dílu
 Má to být rychlé, celý přepis nedělej. Zeptej se jen, kam uživatel nahrávky stáhl; na jménech souborů a pořadí nezáleží.
 0. **Je-li celý díl v jedné nahrávce:** `python PODCAST_DIR/tools/cely_dil.py rozdel podcast/<rod>/<díl> <model> <nahrávka.wav>…`
@@ -266,6 +269,11 @@ Má to být rychlé, celý přepis nedělej. Zeptej se jen, kam uživatel nahrá
    skoro vždy začínají letopočtem; kvůli tomu dřívější hledání začátků selhávalo. Krátký přepis občas „vymyslí“ text
    (titulky, opakované slovo), proto rozhoduje zarovnání celku. `over` jen zkontroluje, nic neřeže.
    Pak pokračuj krokem 2.
+   **Hlas občas zopakuje celý odstavec.** Kontrola to ukáže jako „NAVÍC“ a o kus dál „VYNECHÁNO“, i když nic nechybí. Přečti
+   obě místa (`cely_dil.py usek <model> <nahrávka> <od> <do>`), druhé znění vyřízni (`cely_dil.py vystrih <nahrávka> <nová> <od> <do>`),
+   šev znovu přečti a teprve pak rozděluj. Přemlouvat není potřeba. Opravdu vynechaný text se přemluvit musí.
+   **WAV z AI Studia má v hlavičce dvojnásobný datový tok.** `ffmpeg -ss` před `-i` proto skočí na špatné místo. Dávej `-ss` až za `-i`,
+   nebo použij nástroje výše; celé čtení souboru a řezání tím netrpí.
 1. `python PODCAST_DIR/tools/nahravky.py podcast/<rod>/<díl> <model> <nahrávky…>` přepíše prvních a posledních deset vteřin každé nahrávky,
    pozná podle nich část, vynechá stejné soubory a uloží je jako `zvuk/<název části>.wav`. Když něco chybí, nesedí nebo je
    část namluvená dvakrát různě, neuloží nic a vypíše proč. Přepisy přelétni očima: utržený konec řekni uživateli.

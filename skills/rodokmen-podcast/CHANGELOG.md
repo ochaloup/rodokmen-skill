@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.22 – 18. 12. 2026
+- `cely_dil.py usek` (přepis úseku s časy) a `cely_dil.py vystrih` (vyříznutí zopakovaného odstavce v tichu).
+- Pasti AI Studia: špatný datový tok v hlavičce WAV, zopakované odstavce, výchozí mluvčí po načtení stránky.
+
 ## 0.3.21 – 18. 12. 2026
 - Namluvení: přímá adresa AI Studia s modelem, mluvčí Algieba a styl Podcast, kontrola nastavení před spuštěním.
 
