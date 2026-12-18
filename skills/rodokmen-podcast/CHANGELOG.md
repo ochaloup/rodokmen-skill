@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.25 – 18. 12. 2026
+- `namluveni.py` přijme i krátký text (oprava jednoho odstavce), dřív ho hlásil jako chybu.
+
 ## 0.3.24 – 18. 12. 2026
 - Uchovává se jen výsledné MP3, nahrávky WAV nepatří do gitu.
 

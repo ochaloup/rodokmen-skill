@@ -21,7 +21,8 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
    `<rod>/<díl>/scenar.md`, `vypravec.txt` a `vypravec_ai_studio.txt`.
 2. **Uživatel schválí storyboard** dřív, než se kreslí. U prvního dílu rodu ať nejdřív namluví asi minutu (pilot) a potvrdí hlas a tón.
 3. **Namluvení:** uživatel vloží text do Google AI Studia (https://aistudio.google.com/generate-speech) a stáhne WAV
-   jako `<rod>/<díl>/vypravec.wav`. Hlas a styl, které si vybral, zapiš do `animace/POSTUP.md` projektu; další díly stejně.
+   jako `<rod>/<díl>/vypravec.wav`. Nebo namluv sám přes prohlížeč: `reference/namluveni.md` skillu rodokmen-podcast
+   (`namluveni.py skript … --mluvci <hlas> --styl <styl>`). Letopočty vždy ověř (`namluveni.py cisla`), hlas je občas řekne špatně. Hlas a styl, které si vybral, zapiš do `animace/POSTUP.md` projektu; další díly stejně.
    Zvuk k animaci patří do gitu i jako WAV, video se často překresluje (na rozdíl od nahrávek podcastu; výjimka `!animace/**/*.wav` v `.gitignore`).
 4. **Kreslení:** zkopíruj `ANIMACE_DIR/tools/sablona/*` do `animace/<rod>/<díl>/` a scény piš podle `reference/kresba.md`.
 5. **Časování:** `<python s faster-whisper> casy.py <díl>/vypravec.wav <model>` vypíše začátky vět. Dvojice
@@ -29,12 +30,17 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
    Při přepisu si všímej míst, kde hlas zkomolil slovo, a řekni je uživateli (čas a co slyšíš).
    `pauzy.py` posune pauzu do nejbližšího ticha mezi větami, vyplní ji šumem z nahrávky a zkrátí ji, když nahrávka
    sama mlčí dlouho; opravené časy zapíše zpět do `pauzy.js`. Jeho výpis projdi.
-6. **Kontrola náhledem:** `node nahled.mjs <díl>/scena.html <složka> 5 12 30` uloží snímky v daných vteřinách; skládej je
-   `montage` do jednoho obrázku a prohlédni. Každý záběr aspoň jednou, nejdelší titulky, začátek, prostředek a konec každé pauzy.
+6. **Kontrola animace (povinná, před každým celým renderem i po každé opravě):**
+   a) `node kontrola.mjs <díl>/scena.html` projde celý díl po půl vteřině. Musí skončit „nálezů: 0“. Hlídá, že věci skončí, kde mají
+      (klíč v ruce příjemce, mince na hromádce), že nejsou vidět dřív, než mají naskočit, že texty nepřetékají, nic je nezakrývá
+      a letopočet nestojí před postavou. Co hlídat, zapisuje scéna sama (`reference/kresba.md` → Kontrola).
+   b) Pohled: `node nahled.mjs <díl>/scena.html <složka> --scena 5 12 30` uloží snímky v daných vteřinách; skládej je
+   `montage` do jednoho obrázku a prohlédni. Každý záběr aspoň dvakrát (před
+      hlavním dějem a po něm), nejdelší titulky, začátek, prostředek a konec každé pauzy. Automatika nepozná, že je obraz divný.
    Hlášky `CHYBA:` (pauza uprostřed přechodu, chyba skriptu, u titulků přetečení a rok slovy) oprav před renderem.
 7. **Úvod a závěr:** `uvod.html` (`uvod({rod, dil})`, živá pohlednice vesnice s názvem, 7 s) a `zaver.html`
    (`zaver({nazev, zdroje, radky})`, pergamen se zdroji ze scénáře a datem).
-8. **Video:**
+8. **Video** (po renderu prohlédni i snímky z hotového MP4 a ověř délku a zvuk):
    `node render.mjs <díl>/uvod.html <díl>/uvod.mp4 --audio spolecne/znelka.wav`,
    `node render.mjs <díl>/zaver.html <díl>/zaver.mp4`,
    `node render.mjs <díl>/scena.html <díl>/dil.mp4 --audio <díl>/vypravec_pauzy.wav`,

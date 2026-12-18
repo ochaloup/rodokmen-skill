@@ -140,14 +140,23 @@ function bublina(rodic, id, x, y, text, velikost = 44, barva = '#fff7d6', italic
   const radky = text.split('\n');
   const w = Math.max(...radky.map(r => r.length)) * velikost * 0.55 + 50;
   const h = radky.length * velikost * 1.25 + velikost * 0.5;
-  el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 18, fill: barva, stroke: OBRYS, 'stroke-width': 4 }, g);
+  g.dataset.ram = 1;
+  const ram = el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 18, fill: barva, stroke: OBRYS, 'stroke-width': 4 }, g);
   radky.forEach((r, i) => {
     const t = el('text', { x: 0, y: -h / 2 + velikost * 0.25 + (i + 1) * velikost * 1.2 - velikost * 0.2, 'font-size': velikost, 'text-anchor': 'middle', fill: '#333', 'font-weight': 'bold', 'font-style': italic ? 'italic' : 'normal' }, g);
     t.textContent = r;
+    const sirka = t.getComputedTextLength() + velikost;
+    if (sirka > Number(ram.getAttribute('width'))) { ram.setAttribute('width', sirka); ram.setAttribute('x', -sirka / 2); }
   });
   gsap.set(g, { opacity: 0 });
   return g;
 }
+
+const KONTROLY = [];
+/** Pro kontrola.mjs: v čase scény t má být střed prvku co nejdál tol px od středu kde (prvek nebo [x, y]). */
+function cekam(t, co, kde, popis, tol = 25) { KONTROLY.push({ t, co, kde, popis, tol }); }
+/** Pro kontrola.mjs: v čase scény t ještě (nebo už) nesmí být prvek vidět. */
+function nevidet(t, co, popis) { if (t > 0) KONTROLY.push({ t, co, popis, nevidet: true }); }
 
 /** Vloží do časové mapy [[čas v nahrávce, čas ve scéně]] pauzy [[čas v původní nahrávce, délka, sekundy scény]]: obraz stojí, nebo za pauzu přehraje dané sekundy scény. */
 function sPauzami(casy, pauzy) {
@@ -196,7 +205,7 @@ function rokVRohu(svg, text) {
   t.textContent = text;
   return {
     g,
-    rok: (tl, cas, txt) => tl.set(t, { textContent: txt }, cas),
+    rok: (tl, cas, txt) => tl.set(t, { textContent: txt, attr: { 'font-size': txt.length > 8 ? 20 : 32 } }, cas),
     pocitej: (tl, cas, od, kam, d) => { const o = { v: od }; tl.to(o, { v: kam, duration: d, ease: 'none', onUpdate: () => { t.textContent = String(Math.round(o.v)); } }, cas); },
   };
 }
@@ -228,7 +237,7 @@ function osa(titulekEl, { titulky = false } = {}) {
         if (c[i][0] > c[i - 1][0] && b === c[i - 1][1] && prechody.some(([z, k]) => z < b && b < k)) console.error(`PAUZA UPROSTŘED PŘECHODU: obraz stojí ve scéně v ${b.toFixed(2)} s, přechod dej až za pauzu`);
       }
       const mapa = x => { for (let i = 1; i < c.length; i++) if (x <= c[i][0]) { const [a0, b0] = c[i - 1], [a1, b1] = c[i]; return b0 + (x - a0) * (b1 - b0) / (a1 - a0); } return c[c.length - 1][1]; };
-      window.DELKA = c[c.length - 1][0]; window.seek = x => { tl.seek(mapa(x), false); }; tl.seek(0);
+      window.DELKA = c[c.length - 1][0]; window.seek = x => { tl.seek(mapa(x), false); }; window.seekScena = x => { tl.seek(x, false); }; window.KONEC = konec; window.PRECHODY = prechody; tl.seek(0);
     },
   };
 }

@@ -31,6 +31,17 @@ Scéna je jedno SVG 1280×720 a časová osa GSAP. Kresba je z `lib/kresba.js`, 
 - `pauzy.py` vloží pauzy do kopie nahrávky (`vypravec_pauzy.wav`) a vyplní je šumem místnosti z téže mezery
   s prolínačkou, nikdy digitální nulou (to je slyšet jako vypnutí a lupnutí). Původní nahrávka zůstává.
 
+## Kontrola (`kontrola.mjs`)
+- `cekam(t, co, kde, popis, tol)`: v čase scény `t` má být střed věci nejdál `tol` px od středu `kde` (prvek nebo `[x, y]`). Napiš ji ke každé
+  věci, která někam letí, padá nebo ji někdo nese. `nevidet(t, co, popis)`: v tom čase ještě nesmí být vidět.
+- `sablona/pomocnici.js` je zapisuje sám: `predej` (z ruky do ruky, polohu dlaní počítá), `objev`, `ukaz`, `dosedni` (pečeť).
+  Nepočítej polohu ruky od oka, použij `clovek(…).ruka(strana, úhel)`.
+- Věc, kterou nesmí zakrýt letopočet, dostane třídu `hlidej` (postavy ji mají samy). Skupina s `data-ram` hlídá přetečení textu z rámečku.
+  Záměrné zakrytí (text se teprve píše, listy kalendáře) označ `data-odkryva`.
+- Kontrolu si ověř: schválně posuň jeden cíl a zakryj jeden nápis, musí to ohlásit. Nula nálezů napoprvé je podezřelá.
+- Z praxe: `tl.fromTo(…, { immediateRender: false })` patří do druhého objektu, jinak je věc vidět od začátku. Šířku rámečku měř
+  (`getComputedTextLength`), neodhaduj z počtu písmen. Nejjednodušší časování je psát scénu rovnou v čase nahrávky.
+
 ## Na co si dát pozor
 - Zvýraznění (záře, šipka, jmenovka) se hýbe s tím, co zvýrazňuje: když se posouvá fronta, posouvá se i záře.
 - Dobové věci: pečeť, ne razítko; podpis negramotného třemi šikmými křížky ×××; oblečení podle stavu.

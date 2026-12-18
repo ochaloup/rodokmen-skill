@@ -63,7 +63,7 @@ JS = r"""async (page) => {
   const stav = { mluvci, styl, znaku: text.length, sekund: Math.round((Date.now() - start) / 1000), bezi: await bezi.count() > 0, prehravac: t.slice(t.indexOf('Add speech block'), t.indexOf('Run settings')) };
   const tl = page.locator('button', { hasText: /^download$/ }).first();
   stav.predtim = predtim; stav.delka = await cas();
-  if (stav.bezi || stav.delka === predtim || /^0:0\d$/.test(stav.delka) || t.includes('Failed to generate') || stav.sekund < 20 || !(await tl.count())) return { ...stav, CHYBA: t };
+  if (stav.bezi || stav.delka === predtim || /^0:0\d$/.test(stav.delka) || t.includes('Failed to generate') || stav.sekund < 5 || !(await tl.count())) return { ...stav, CHYBA: t };
   const [d] = await Promise.all([page.waitForEvent('download', { timeout: 100000 }), tl.click()]);
   await d.saveAs(@CIL@);
   return { ...stav, nazev: d.suggestedFilename(), chyba: await d.failure() };

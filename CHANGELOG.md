@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-v – 18. 12. 2026
+- rodokmen-animace 0.3.0: povinná kontrola animace před renderem (`kontrola.mjs`) a pomocníci pro předávání věcí.
+- rodokmen-podcast 0.3.25: `namluveni.py` přijme i krátký text.
+
 ## 0.12.3-u – 18. 12. 2026
 - rodokmen-podcast 0.3.24: uchovává se jen výsledné MP3, nahrávky WAV nepatří do gitu.
 - Šablona `.gitignore` vynechává `*.wav` kromě zvuku k animacím a vlastní znělky. Aktualizace projektu `.gitignore` nemění, ve starším projektu řádek doplní Claude před namlouváním.

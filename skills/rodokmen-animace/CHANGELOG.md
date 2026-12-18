@@ -1,5 +1,11 @@
 # Co je nového (rodokmen-animace)
 
+## 0.3.0 – 18. 12. 2026
+- Povinná kontrola animace před renderem: nový `kontrola.mjs` projde celý díl a ohlásí věci mimo místo, předčasně viditelné,
+  přetékající nebo zakryté texty a postavy za letopočtem. K tomu prohlídka snímků.
+- `sablona/pomocnici.js`: předání z ruky do ruky, pečeť a objevování věcí, které se samy zapíšou ke kontrole.
+- Rámeček bubliny se měří podle textu, `nahled.mjs --scena` bere čas scény bez pauz.
+
 ## 0.2.1 – 18. 12. 2026
 - Zvuk k animacím se ukládá do gitu i jako WAV, na rozdíl od nahrávek podcastu.
 
