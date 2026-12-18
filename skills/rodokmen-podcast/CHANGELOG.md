@@ -1,6 +1,7 @@
 # Co je nového ve skillu rodokmen-podcast
 
 ## 0.3.22 – 18. 12. 2026
+- `slep.py`: znělka se počítá na jednom jádře (vteřiny místo minut na vytíženém počítači).
 - `cely_dil.py usek` (přepis úseku s časy) a `cely_dil.py vystrih` (vyříznutí zopakovaného odstavce v tichu).
 - Pasti AI Studia: špatný datový tok v hlavičce WAV, zopakované odstavce, výchozí mluvčí po načtení stránky.
 
