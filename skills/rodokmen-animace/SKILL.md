@@ -52,6 +52,8 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
 
 ## Zásady
 - **Fakta jen ze sumáře** dílu podcastu. Co v něm není, ve scénáři ani v obraze nebude (ani „pro vtip“).
+- **Žádné „nevíme“:** vypravěč dětem říká, jak to bylo. Věty „kdo to postavil, nevíme“ nebo „zapsané to není“ do textu nepatří,
+  do obrazu ani otazníky. Postup je v `reference/scenar.md` → Nejistota.
 - **Nesměje se** smrti, nemoci, chudobě ani trestům. Úmrtí se řekne věcně a bez vtipu.
 - **Bez titulků:** díl je česky a namluvený, titulky se nedělají. Jen na výslovné přání `osa(titulek, { titulky: true })`;
   pak letopočty a čísla v titulku číslicemi a nejvýš dva řádky. Bez titulků mají pozadí scén celou výšku 720 px.

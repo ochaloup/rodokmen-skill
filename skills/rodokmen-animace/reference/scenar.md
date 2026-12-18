@@ -17,6 +17,15 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
 - **Dobu ukazuje obraz:** u dílů z historie je pořád vlevo dole letopočet (neznámý jako „cca 1800“); ve storyboardu u každého záběru rok.
 - **Kdo komu:** u koupě a předání napiš do storyboardu, co jde kterým směrem, aby to bylo vidět i bez slov.
 
+## Nejistota
+V textu ani v obraze není „nevíme“, „není zapsané“, „možná“ ani otazník. Místo toho:
+- Je-li nejpravděpodobnější výklad opřený o sumář (koupil místo „pro vystavení chalupy“ a později chalupu prodával), řekni ho rovnou:
+  „Tak si postavil chalupu.“ Totéž platí pro práci doloženou u stejně postavených sousedů.
+- Nemá-li oporu, celou věc vynech. Nic se kvůli tomu nevymýšlí: jména, čísla, data ani důvody jednání.
+- Každé takové zjednodušení zapiš do `scenar.md` (oddíl 4) i s tím, co je doložené, a řekni ho uživateli při schvalování.
+  Do dat rodokmenu se nepřenáší.
+- Přibližná čísla („asi deset kop“) a pověry a omyly tehdejších lidí v textu být smějí.
+
 ## Co odevzdá do `animace/<rod>/<díl>/`
 `scenar.md` s oddíly:
 1. **Epizody** – tabulka rok, epizoda, bloky textu.

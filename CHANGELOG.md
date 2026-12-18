@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-w – 18. 12. 2026
+- rodokmen-animace 0.3.1: ve vyprávění pro děti není „nevíme“ ani otazníky.
+
 ## 0.12.3-v – 18. 12. 2026
 - rodokmen-animace 0.3.0: povinná kontrola animace před renderem (`kontrola.mjs`) a pomocníci pro předávání věcí.
 - rodokmen-podcast 0.3.25: `namluveni.py` přijme i krátký text.

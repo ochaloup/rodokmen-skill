@@ -1,5 +1,8 @@
 # Co je nového (rodokmen-animace)
 
+## 0.3.1 – 18. 12. 2026
+- Vypravěč dětem neříká „nevíme“: pravděpodobný výklad opřený o sumář řekne rovnou, ostatní vynechá, zjednodušení se zapíše do scénáře.
+
 ## 0.3.0 – 18. 12. 2026
 - Povinná kontrola animace před renderem: nový `kontrola.mjs` projde celý díl a ohlásí věci mimo místo, předčasně viditelné,
   přetékající nebo zakryté texty a postavy za letopočtem. K tomu prohlídka snímků.
