@@ -22,6 +22,7 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
 2. **Uživatel schválí storyboard** dřív, než se kreslí. U prvního dílu rodu ať nejdřív namluví asi minutu (pilot) a potvrdí hlas a tón.
 3. **Namluvení:** uživatel vloží text do Google AI Studia (https://aistudio.google.com/generate-speech) a stáhne WAV
    jako `<rod>/<díl>/vypravec.wav`. Hlas a styl, které si vybral, zapiš do `animace/POSTUP.md` projektu; další díly stejně.
+   Zvuk k animaci patří do gitu i jako WAV, video se často překresluje (na rozdíl od nahrávek podcastu; výjimka `!animace/**/*.wav` v `.gitignore`).
 4. **Kreslení:** zkopíruj `ANIMACE_DIR/tools/sablona/*` do `animace/<rod>/<díl>/` a scény piš podle `reference/kresba.md`.
 5. **Časování:** `<python s faster-whisper> casy.py <díl>/vypravec.wav <model>` vypíše začátky vět. Dvojice
    [čas v nahrávce, čas ve scéně] dej do `O.hotovo`. Pauzy do `pauzy.js`, pak `python3 -I pauzy.py <díl>/vypravec.wav <díl>/pauzy.js <díl>/vypravec_pauzy.wav`.

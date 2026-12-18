@@ -1,5 +1,8 @@
 # Co je nového (rodokmen-animace)
 
+## 0.2.1 – 18. 12. 2026
+- Zvuk k animacím se ukládá do gitu i jako WAV, na rozdíl od nahrávek podcastu.
+
 ## 0.2.0 – 18. 12. 2026
 Podle připomínek k prvnímu dílu.
 

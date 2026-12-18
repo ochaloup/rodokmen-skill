@@ -240,7 +240,8 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 
 ## Krok 8 – Zvuk
 **Uchovává se jen výsledné MP3.** WAV (nahrávky i části `zvuk/`) nikdy do gitu: jedno namluvení řady má gigabajty a z historie se pak těžko
-odstraňuje. Před prvním zvukem ověř, že `.gitignore` projektu má řádek `*.wav` (starší projekty ho nemají, doplň ho). Na disku WAV nech,
+odstraňuje. Před prvním zvukem ověř, že `.gitignore` projektu má řádky `*.wav`, `!animace/**/*.wav` a `!podcast/znelka.wav`
+(starší projekty je nemají, doplň je; zvuk k animacím a vlastní znělka v gitu zůstávají). Na disku WAV nech,
 dokud se díl může opravovat; až ho uživatel schválí, nabídni jejich smazání.
 
 Uživatel části namluví v převodníku textu na řeč a stáhne nahrávky kamkoli.

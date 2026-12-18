@@ -5,8 +5,10 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *.tar.gz
-# nahrávky WAV jen pracovně na disku, do gitu patří hotové MP3
+# nahrávky WAV jen pracovně na disku, do gitu patří hotové MP3; výjimka: zvuk k animacím a vlastní znělka
 *.wav
+!animace/**/*.wav
+!podcast/znelka.wav
 # web – závislosti, build a vše, co generuje `npm run data`
 web/node_modules/
 web/dist/
