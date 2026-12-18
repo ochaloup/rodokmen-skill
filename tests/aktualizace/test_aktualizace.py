@@ -10,7 +10,7 @@ import glob, os, shutil, subprocess, sys, tempfile, time, traceback
 
 SKILL = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "skills/rodokmen")
 RADKY = [f"radek {i}" for i in range(1, 21)]
-POCET = 21   # počet případů v pripady()
+POCET = 22   # počet případů v pripady()
 PRESKOCENO = "přeskočeno: "   # případ, který tu nejde vyzkoušet (počítá se zvlášť)
 
 
@@ -364,6 +364,36 @@ def pripady(koren):
         assert cti(cizi) == "cizi\n", out
         assert not os.path.islink(proj(".skill_verze")) and cti(proj(".skill_verze")) == "9.9.9\n", out
         yield ".claude a .skill_verze jako odkaz mimo projekt se nezapíšou"
+
+    # 16. pracovni/ jako odkaz na jiný disk: aktualizace proběhne, záloha se zapíše tam; odkaz uvnitř ven se odmítne
+    p = os.path.join(koren, "projekt2")
+    spust(s, p)
+    disk = os.path.join(koren, "disk")
+    os.rename(proj("pracovni"), disk)
+    try:
+        os.symlink(disk, proj("pracovni"), target_is_directory=True)
+    except (OSError, NotImplementedError):
+        yield PRESKOCENO + "odkaz nejde vytvořit (chybí oprávnění)"
+    else:
+        puvodni = cti(sab("src", "uvod.astro")).splitlines()
+        zapis(sab("src", "uvod.astro"), text(zmen(puvodni, 3, "radek 4 ze sablony")))
+        zapis(proj("web", "src", "uvod.astro"), text(zmen(puvodni, 3, "radek 4 vlastni")))
+        mapa = text(zmen(cti(sab("src", "mapa.astro")).splitlines(), 2, "radek 3 z dalsi sablony"))
+        zapis(sab("src", "mapa.astro"), mapa)
+        out = spust(s, p)
+        assert "POZOR" not in out, out
+        assert cti(proj("web", "src", "mapa.astro")) == mapa, out
+        assert "web/src/uvod.astro" in sekce(out, "Ke kontrole"), out
+        nova = glob.glob(os.path.join(disk, "zaloha_*", "nova_sablona", "web", "src", "uvod.astro"))
+        assert nova and cti(nova[-1]) == cti(sab("src", "uvod.astro")), out
+        spust(s, p, "--vyreseno", "web/src/uvod.astro")
+        assert cti(proj(".skill_sablona", "web", "src", "uvod.astro")) == cti(sab("src", "uvod.astro"))
+        shutil.rmtree(proj(".skill_sablona", "tools"))
+        os.symlink(venku, proj(".skill_sablona", "tools"), target_is_directory=True)
+        pred = sorted(os.listdir(venku))
+        out = spust(s, p)
+        assert "POZOR" in out and sorted(os.listdir(venku)) == pred, out
+        yield "pracovni/ jako odkaz na jiný disk: aktualizace proběhne, jiné odkazy ven se dál odmítnou"
 
 
 def main():

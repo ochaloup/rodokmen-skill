@@ -6,6 +6,11 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-r – 18. 12. 2026
+- `novy_projekt.py`: složka `pracovni/` smí být odkaz na jiný disk (kvůli místu). Dřív aktualizace takového projektu
+  přeskočila všechny soubory `web/` a `tools/`, ale číslo verze zvedla.
+- Šablona `.gitignore` ignoruje `pracovni` i jako odkaz.
+
 ## 0.12.3-q – 18. 12. 2026
 - rodokmen-podcast 0.3.20: kontrola „nevíme“ pozná i „neznáme“, „není jisté“, „nedochovalo se“ a „nikdo nezapsal“.
 

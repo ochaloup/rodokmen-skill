@@ -240,7 +240,8 @@ o každém souboru a vypíše seznam:
 - **Přepsáno, původní verze v záloze**: projekt ze starší verze bez `.skill_sablona/`. Upravené soubory nahradila nová
   verze a původní jsou v `pracovni/zaloha_<datum>/puvodni/`; vlastní úpravy z nich převezmi (porovnej soubory).
 
-Odkaz (symlink, junction) ve `web/`, `tools/`, `.skill_sablona/` nebo `pracovni/`, který vede mimo projekt, a odkaz
+Složka `pracovni/` smí být odkaz na jiný disk (kvůli místu), zálohy se zapíšou tam.
+Odkaz (symlink, junction) ve `web/`, `tools/`, `.skill_sablona/` nebo uvnitř `pracovni/`, který vede mimo projekt, a odkaz
 nebo složku na místě zálohy skript odmítne s hláškou POZOR a soubory za nimi přeskočí (bez zálohy nic nepřepíše).
 
 `web/package-lock.json` (mění ho `npm install`) se neslučuje: změnila-li ho šablona, vezme se nový a starý jde do zálohy.
