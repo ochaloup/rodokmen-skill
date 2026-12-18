@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.21 – 18. 12. 2026
+- Namluvení: přímá adresa AI Studia s modelem, mluvčí Algieba a styl Podcast, kontrola nastavení před spuštěním.
+
 ## 0.3.20 – 18. 12. 2026
 - `podcast.py pocty` počítá do „nevíme“ i „neznáme“, „není jisté“, „nedochovalo se“ a „nikdo nezapsal“.
 

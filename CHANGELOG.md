@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-s – 18. 12. 2026
+- rodokmen-podcast 0.3.21: přímá adresa AI Studia, mluvčí Algieba, styl Podcast.
+
 ## 0.12.3-r – 18. 12. 2026
 - `novy_projekt.py`: složka `pracovni/` smí být odkaz na jiný disk (kvůli místu). Dřív aktualizace takového projektu
   přeskočila všechny soubory `web/` a `tools/`, ale číslo verze zvedla.

@@ -241,8 +241,10 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
 ## Krok 8 – Zvuk
 Uživatel části namluví v převodníku textu na řeč a stáhne nahrávky kamkoli.
 
-**Doporučení: Google AI Studio**, zdarma v prohlížeči po přihlášení účtem Google, https://aistudio.google.com/generate-speech.
-Osvědčil se model `gemini-3.8-flash-tts` s hlasem **Algieba** (jeden mluvčí, prosinec 2026). Části se vkládají ručně a stahují
+**Doporučení: Google AI Studio**, zdarma v prohlížeči po přihlášení účtem Google. Přímá adresa s modelem:
+https://aistudio.google.com/generate-speech?model=gemini-3.8-flash-tts. Osvědčil se mluvčí **Algieba** (jeden mluvčí) a Style
+**Podcast** (prosinec 2026). Model, mluvčího i styl zkontroluj na stránce před každým spuštěním, jiný styl mění přednes.
+Máš-li prohlížeč (Playwright, Claude in Chrome), můžeš stránku otevřít a text vložit sám; přihlásí se uživatel. Jinak uživatel části vkládá ručně a stahuje
 jako WAV. Přes API klíč je totéž placené. Modely, hlasy i limity se mění: před prací ověř, co je právě k dispozici, a nech
 uživatele poslechnout minutu na zkoušku. Celý rod nechej jedním hlasem i modelem, jinak je přechod mezi částmi slyšet.
 
