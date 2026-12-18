@@ -17,7 +17,6 @@ text{font-family:"Comic Neue","Comic Sans MS","DejaVu Sans",sans-serif}
     <path d="M0 520 Q 300 470 640 510 T 1280 500 V720 H0Z" fill="#8bbf5c"/>
   </g>
   <g id="sc1"></g><g id="sc2"></g>
-  <rect x="0" y="640" width="1280" height="80" fill="rgba(0,0,0,.55)"/>
   <text id="titulek" x="640" y="690" fill="#fff" font-size="28" text-anchor="middle"></text>
 </svg>
 <script src="../../node_modules/gsap/dist/gsap.min.js"></script>
@@ -27,6 +26,8 @@ text{font-family:"Comic Neue","Comic Sans MS","DejaVu Sans",sans-serif}
 const $ = id => document.getElementById(id);
 const O = osa($('titulek'));
 const { tl, rekni, pop, ukaz, pryc, chuze, mrk } = O;
+// letopočet vlevo dole jen u dílů z historie; neznámý rok jako „cca 1800“
+const ROK = rokVRohu($('s'), '1754');
 gsap.set($('sc2'), { opacity: 0 });
 
 // 1 · 0–6 s: rok a chalupa

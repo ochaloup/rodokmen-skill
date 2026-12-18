@@ -10,11 +10,17 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
   s překvapivou třetí položkou, úřednická pedanterie.
 - **Srovnání** velikosti, ceny nebo vzdálenosti s něčím, co si dnešní dítě představí (fotbalové hřiště, autobus), ale jen tam, kde pomáhá.
 - Nesměje se smrti, nemoci, chudobě ani trestům.
+- **Drobnosti pro pozorné (easter eggs):** 5–7 na díl, nikdy v každém záběru. Malá němá gesta vedle hlavního děje:
+  někdo šlápne na hrábě, jeden zlaťák pro faráře upadne a odkutálí se, písař se šťourá brkem v nose, z vah odpadne prkno,
+  za oknem projde kazatel, který „ještě nedorazil“, kráva vykoukne, když se počítá do pěti, kráva se zděšeně dívá,
+  když ji mají rozdělit na čtvrtiny. Smí jen to, co neodporuje faktům a nesměje se smrti, nemoci, chudobě ani trestům.
+- **Dobu ukazuje obraz:** u dílů z historie je pořád vlevo dole letopočet (neznámý jako „cca 1800“); ve storyboardu u každého záběru rok.
+- **Kdo komu:** u koupě a předání napiš do storyboardu, co jde kterým směrem, aby to bylo vidět i bez slov.
 
 ## Co odevzdá do `animace/<rod>/<díl>/`
 `scenar.md` s oddíly:
 1. **Epizody** – tabulka rok, epizoda, bloky textu.
-2. **Storyboard** – č., odhad času, text vypravěče, co je vidět, co se hýbe, komický postup.
+2. **Storyboard** – č., odhad času, rok, text vypravěče, co je vidět, co se hýbe, komický postup, drobnost (jen u 5–7 záběrů).
 3. **Postavy a předměty k nakreslení** – oblečení a barvy podle doby a stavu.
 4. **Fakta a odkud jsou** – každé tvrzení s řádkem sumáře.
 5. **Výslovnost a čísla** – slova, která hlas může zkomolit, a náhrada pro každé.
@@ -26,7 +32,7 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
 ## Text pro hlas
 - Číslovky a letopočty slovy a jednoznačně: „jeden zlatý“, ne holé „zlatý“ (hlas přečte „pět zlatých“); „Josef Druhý“, ne „II.“.
 - Slova, která hlas komolí („napraví“ → „napaví“), obejde jiným slovem („dá do pořádku“).
-- Titulky v obraze píšou letopočty číslicemi; to řeší kreslení, ne text pro hlas.
+- Díl je bez titulků, čísla tedy slyší divák jen od hlasu: musí znít jednoznačně.
 
 ## Značky Google AI Studia (prosinec 2026)
 - **Gemini 3.8 Flash TTS:** značky ve špičatých závorkách, jen pauzy a zvuky hlasu: `<short pause>`, `<long pause>`, `<whispers>`,

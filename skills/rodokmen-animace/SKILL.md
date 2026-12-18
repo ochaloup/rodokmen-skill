@@ -1,6 +1,6 @@
 ---
 name: rodokmen-animace
-description: Krátký kreslený animovaný film (3–5 minut) k dílu rodinného podcastu, hlavně pro děti. Scénář s vtipem napíše Fable ze sumáře dílu, uživatel ho namluví v Google AI Studiu a Claude nakreslí scény (SVG + GSAP), načasuje je podle nahrávky, přidá titulky, úvodní pohlednici se znělkou a závěr se zdroji a vyrenderuje MP4. Spuštění „/rodokmen-animace <rod> <díl>“. Spouštěcí fráze: „animovaný díl“, „kreslené video“, „animace pro děti“, „video k podcastu“.
+description: Krátký kreslený animovaný film (3–5 minut) k dílu rodinného podcastu, hlavně pro děti. Scénář s vtipem napíše Fable ze sumáře dílu, uživatel ho namluví v Google AI Studiu a Claude nakreslí scény (SVG + GSAP), načasuje je podle nahrávky, přidá úvodní pohlednici se znělkou a závěr se zdroji a vyrenderuje MP4. Spuštění „/rodokmen-animace <rod> <díl>“. Spouštěcí fráze: „animovaný díl“, „kreslené video“, „animace pro děti“, „video k podcastu“.
 ---
 
 # Animovaný díl k podcastu
@@ -26,9 +26,11 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
 5. **Časování:** `<python s faster-whisper> casy.py <díl>/vypravec.wav <model>` vypíše začátky vět. Dvojice
    [čas v nahrávce, čas ve scéně] dej do `O.hotovo`. Pauzy do `pauzy.js`, pak `python3 -I pauzy.py <díl>/vypravec.wav <díl>/pauzy.js <díl>/vypravec_pauzy.wav`.
    Při přepisu si všímej míst, kde hlas zkomolil slovo, a řekni je uživateli (čas a co slyšíš).
+   `pauzy.py` posune pauzu do nejbližšího ticha mezi větami, vyplní ji šumem z nahrávky a zkrátí ji, když nahrávka
+   sama mlčí dlouho; opravené časy zapíše zpět do `pauzy.js`. Jeho výpis projdi.
 6. **Kontrola náhledem:** `node nahled.mjs <díl>/scena.html <složka> 5 12 30` uloží snímky v daných vteřinách; skládej je
    `montage` do jednoho obrázku a prohlédni. Každý záběr aspoň jednou, nejdelší titulky, začátek, prostředek a konec každé pauzy.
-   Hlášky `CHYBA:` (titulek se nevejde, rok slovy, chyba skriptu) oprav před renderem.
+   Hlášky `CHYBA:` (pauza uprostřed přechodu, chyba skriptu, u titulků přetečení a rok slovy) oprav před renderem.
 7. **Úvod a závěr:** `uvod.html` (`uvod({rod, dil})`, živá pohlednice vesnice s názvem, 7 s) a `zaver.html`
    (`zaver({nazev, zdroje, radky})`, pergamen se zdroji ze scénáře a datem).
 8. **Video:**
@@ -44,9 +46,19 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
 ## Zásady
 - **Fakta jen ze sumáře** dílu podcastu. Co v něm není, ve scénáři ani v obraze nebude (ani „pro vtip“).
 - **Nesměje se** smrti, nemoci, chudobě ani trestům. Úmrtí se řekne věcně a bez vtipu.
-- **Titulky se čtou:** letopočty, data a velká čísla číslicemi („Roku 1757“, „8. ledna 1783“, „400 000“, „Josef II.“),
-  i když text pro hlas je má slovy. Nejvýš dva řádky.
-- **Čas na pochopení:** po informativní scéně nech větu doznít a obraz asi 1,3 s stát v tichu, pak přechod. Po vtipu ne;
-  pointa, která má vyznít (zvuk, gesto), dostane 3–4 s a musí začít hned za větou.
+- **Bez titulků:** díl je česky a namluvený, titulky se nedělají. Jen na výslovné přání `osa(titulek, { titulky: true })`;
+  pak letopočty a čísla v titulku číslicemi a nejvýš dva řádky. Bez titulků mají pozadí scén celou výšku 720 px.
+- **Čas na pochopení:** po informativní scéně nech větu doznít a obraz asi 1 s stát, pak přechod. Pauza je i s mezerou
+  v nahrávce nejvýš 1,8 s. Po vtipu ne; pointa, která má vyznít (zvuk, gesto), dostane 3–4 s a musí začít hned za větou.
+- **Ticho není ticho:** do pauzy patří šum místnosti z nahrávky, nikdy digitální nula. Náhlé vypnutí šumu nebo řez
+  uprostřed zvuku je slyšet jako lupnutí (`pauzy.py` to řeší samo).
+- **Drobnosti pro pozorné (easter eggs):** 5–7 na díl, víc jen když jsou opravdu dobré, nikdy v každé scéně.
+  Malý vtip vedle hlavního děje, ne místo něj; nepřekryje to, o čem vypravěč mluví. Navrhuje je Fable ve storyboardu.
+- **Letopočet v rohu:** u dílů z historie je vlevo dole pergamen s rokem (`rokVRohu`), v každé scéně na očích.
+  Mění se s dějem; neznámý přesný rok jako „cca 1800“. U dílů z dneška nebo bez roku ne.
+- **Co letí, někam doletí:** číslo, mince nebo papír, který se rozletí, skončí na místě, kde ho divák vidí a pochopí
+  (nejlépe tam, kde se objeví v další scéně), a zůstane tam.
+- **Kdo komu:** při koupi, prodeji nebo předání musí být z obrazu jasné, kdo dává a kdo dostává (peníze jedním směrem,
+  věc druhým), i bez titulků.
 - **Dobové reálie správně:** kdo neuměl psát, podepsal se třemi šikmými křížky „×××“, ne „+++“. Pečeť, ne razítko.
 - Připomínky uživatele k jednomu dílu, které platí obecně, zapiš do `animace/POSTUP.md` projektu a navrhni je do tohoto skillu.

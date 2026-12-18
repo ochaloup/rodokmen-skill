@@ -186,18 +186,35 @@ function vypis(el0, radky, vel) {
   radky.forEach((r, i) => { const s = document.createElementNS(NS, 'tspan'); s.setAttribute('x', 640); s.setAttribute('y', radky.length === 1 ? 690 : 672 + i * (vel + 4)); s.textContent = r; el0.appendChild(s); });
 }
 
-/** Časová osa s pomocníky: rekni (titulek), pop (objevení), pryc, chuze, mrk. */
-function osa(titulekEl) {
+/** Letopočet vlevo dole na pergamenu, pořád na očích (jen díly z historie). Vrací { g, rok(t, text), pocitej(t, od, kam, d) }. */
+function rokVRohu(svg, text) {
+  const g = el('g', { id: 'rokVRohu' }, svg);
+  gsap.set(g, { x: 24, y: 640 });
+  el('path', { d: 'M8 0 Q0 0 0 10 V46 Q0 56 8 56 H140 Q148 56 148 46 V10 Q148 0 140 0Z', fill: '#f3e4bf', stroke: '#8a6a3a', 'stroke-width': 3 }, g);
+  for (const x of [6, 142]) el('ellipse', { cx: x, cy: 28, rx: 7, ry: 30, fill: '#e2cc98', stroke: '#8a6a3a', 'stroke-width': 3 }, g);
+  const t = el('text', { x: 74, y: 40, 'font-size': 32, 'text-anchor': 'middle', fill: '#5a3a1b', 'font-weight': 'bold' }, g);
+  t.textContent = text;
+  return {
+    g,
+    rok: (tl, cas, txt) => tl.set(t, { textContent: txt }, cas),
+    pocitej: (tl, cas, od, kam, d) => { const o = { v: od }; tl.to(o, { v: kam, duration: d, ease: 'none', onUpdate: () => { t.textContent = String(Math.round(o.v)); } }, cas); },
+  };
+}
+
+/** Časová osa s pomocníky: rekni (titulek, jen s { titulky: true }), pop (objevení), pryc, chuze, mrk. */
+function osa(titulekEl, { titulky = false } = {}) {
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+  const prechody = [];
   return {
     tl,
     rekni: (t, txt) => {
+      if (!titulky) return;
       const [radky, vel] = zalom(titulekEl, txt);
       tl.call(() => vypis(titulekEl, radky, vel), null, t);
     },
     pop: (t, co, d = 0.4) => tl.fromTo(co, { scale: 0, opacity: 1, transformOrigin: '50% 50%' }, { scale: 1, duration: d, ease: 'back.out(2)' }, t),
-    ukaz: (t, co, d = 0.4) => tl.to(co, { opacity: 1, duration: d }, t),
-    pryc: (t, co, d = 0.3) => tl.to(co, { opacity: 0, duration: d }, t),
+    ukaz: (t, co, d = 0.4) => { prechody.push([t, t + d]); return tl.to(co, { opacity: 1, duration: d }, t); },
+    pryc: (t, co, d = 0.3) => { prechody.push([t, t + d]); return tl.to(co, { opacity: 0, duration: d }, t); },
     chuze: (t, co, x, d) => {
       tl.to(co, { x, duration: d, ease: 'power1.inOut' }, t);
       tl.to(co.querySelector('.telo, .krava'), { y: -8, duration: 0.15, repeat: Math.max(1, Math.round(d / 0.15) - 1), yoyo: true, ease: 'sine.inOut' }, t);
@@ -206,6 +223,10 @@ function osa(titulekEl) {
     hotovo: (konec, casy) => {
       tl.set({}, {}, konec);
       const c = casy || [[0, 0], [konec, konec]];
+      for (let i = 1; i < c.length; i++) {
+        const b = c[i][1];
+        if (c[i][0] > c[i - 1][0] && b === c[i - 1][1] && prechody.some(([z, k]) => z < b && b < k)) console.error(`PAUZA UPROSTŘED PŘECHODU: obraz stojí ve scéně v ${b.toFixed(2)} s, přechod dej až za pauzu`);
+      }
       const mapa = x => { for (let i = 1; i < c.length; i++) if (x <= c[i][0]) { const [a0, b0] = c[i - 1], [a1, b1] = c[i]; return b0 + (x - a0) * (b1 - b0) / (a1 - a0); } return c[c.length - 1][1]; };
       window.DELKA = c[c.length - 1][0]; window.seek = x => { tl.seek(mapa(x), false); }; tl.seek(0);
     },
