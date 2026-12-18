@@ -9,6 +9,7 @@ Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to 
 ## 0.12.3-u – 18. 12. 2026
 - rodokmen-podcast 0.3.24: uchovává se jen výsledné MP3, nahrávky WAV nepatří do gitu.
 - Šablona `.gitignore` vynechává `*.wav` kromě zvuku k animacím a vlastní znělky. Aktualizace projektu `.gitignore` nemění, ve starším projektu řádek doplní Claude před namlouváním.
+- rodokmen-animace 0.2.1: zvuk k animacím se ukládá do gitu i jako WAV.
 
 ## 0.12.3-t – 18. 12. 2026
 ### Nové
