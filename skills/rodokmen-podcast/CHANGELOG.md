@@ -1,5 +1,14 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.19 – 18. 12. 2026
+- Neznámé osobní rozhodnutí se v dílu nekomentuje („proč se přihlásil, nevíme“, „dětem nikdy neřekl“); jde jako otázka pro rodinu do oddílu 10 sumáře. „Nevíme“ jen u dějinné souvislosti, nejvýš 2–3× za díl.
+- Sumář má `tempo` (desetiletí / měsíce). U dílu po měsících se věk říká na začátku a u velkých zlomů, nejvýš 3× za díl.
+- Šev mezi částmi: konec části se neopakuje na začátku další; druhá nahrávka dílu začíná nejvýš dvěma větami. Dějinná událost se v dílu vysvětluje jednou. Domácnost („kdo je doma“) jen při změně.
+- Díl, který stojí hlavně na vzpomínkách, je vždy vzpomínkový (bez tématu); víc pamětníků se doplňuje.
+- Nový druh dílu „o místě“: rodina 2–3× za díl, bez předbíhání („budou tu jednou žít“), `kotvy` u něj nevyžaduje předka v každé části.
+- Ženy a děti jen z látky; „nic doloženého“ je platný řádek sumáře.
+- Nové kontroly `podcast.py svy` (šev mezi částmi) a `podcast.py pocty` (věk, domácnost, „nevíme“, předbíhání, výklad ve víc částech). `sumar` hlídá druh, tempo a téma vzpomínkového dílu.
+
 ## 0.3.18 – 16. 12. 2026
 - Nový oddíl pro autora „Řekni to jednou“: každý fakt má v dílu jedno místo, neopakovat ho ani jinými slovy nebo jako důsledek.
 - Zmírněna pravidla, která opakování vynucovala: rok, jméno války a „v tom pluku byl náš člověk“ jen při změně, ne v každé části.

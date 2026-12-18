@@ -24,8 +24,9 @@ Jediný soubor, který autor scénáře dostane. Projekt ani rešerši nevidí, 
 rod: …            dil: 2 z 5        nazev: …
 obdobi: 1701–1799 verze: 1 (datum)  delka: asi 40 minut
 predci: číslo, jméno, roky, role v dílu
-druh: časový / podrobný
-tema: věcná otázka na dobu, ke které se díl vrací
+druh: časový / podrobný / vzpomínkový / o místě
+tempo: desetiletí / měsíce   (podle něj autor říká věk, pro_autora.md)
+tema: věcná otázka na dobu, ke které se díl vrací; u vzpomínkového „žádné“
 ---
 ## 1. Pokyny pro autora        text z pro_autora.md, přání uživatele k dílu, schválené úryvky jako vzor tónu
 ## 2. O čem díl je              **svět jako zařazení století: 4–5 velkých věcí do zásoby (v dílu zazní 2–3), které zná každý, a jak spolu souvisely, na 6–8 vět; totéž kratší pro další století**; jaké období českých dějin to je a co se v něm změnilo; co rodina na začátku a na konci měla, co se změnilo, co si má posluchač odnést
@@ -39,7 +40,9 @@ tema: věcná otázka na dobu, ke které se díl vrací
 ## 7. Míry a peníze             každé číslo z dílu a jeho převody; pro každou dobu řádek „- **Kupní síla <roky>:** …“ (kráva, roční mzda čeledína)
 ## 8. Návrhy vyprávění          2–3 možné začátky, závěr, pořadí, co kde připomenout
 ## 9. Co vyložit a co jen ukotvit  tabulka: věc | vyložit podrobně tady / jen ukotvit | ukotvující věta | kde je věc vyložená (z `podcast/REJSTRIK.md`; odkaz na ni jen volitelný)
-## 10. Nejistoty a zákazy       otázky bez odpovědi, sporné věci, co neříkat, citlivé věci, časté omyly
+## 10. Nejistoty a zákazy       otázky bez odpovědi, sporné věci, co neříkat, citlivé věci, časté omyly;
+                               „### Otázky pro rodinu“: neznámé pohnutky a rozhodnutí předků (proč odešel, proč se přihlásil).
+                               Do dílu nepatří, jdou do úkolů projektu jako otázky pro příbuzné
 ## 11. Zdroje                   úplný seznam s odkazy
 ## 12. Změny                    od druhé verze: co je nové a kterých částí scénáře se to týká
 ```
@@ -58,7 +61,8 @@ kontroluje je `podcast.py sumar`. Pod řádkem může být, kolik odrážek lát
 - Čechy: kdo vládne, co nařídil, daně, odvody, mor, úroda; co posluchač zná ze školy (K, zdroj)
 - místo: co se stalo ve vsi, na panství a v kraji, co sem dolehlo a jak to tam vypadalo (D/O, zdroj)
 - jak se žilo: den a rok chalupníka, co jedl, kolik dní pracoval pro pána (O, zdroj)
-- ženy a děti: co dělala hospodyně, nádenice nebo vdova, kolik dětí přežilo, kdy šly do služby; co z toho víme o našich (O/D, zdroj)
+- ženy a děti: co dělala hospodyně, nádenice nebo vdova, kolik dětí přežilo, kdy šly do služby; co z toho víme o našich (O/D, zdroj);
+  když zdroj nic nemá, „nic doloženého“ a autor o nich mlčí
 - co to znamenalo pro člověka: o kolik víc platil na daních, co směl a nesměl kvůli moru, koho odvedli (O, zdroj)
 - co posluchače překvapí: …
 - most k rodině: příčina / podmínky / souběh – jednou větou, proč tohle vyprávíme u Nováků

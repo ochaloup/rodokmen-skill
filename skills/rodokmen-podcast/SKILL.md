@@ -61,6 +61,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
      podcast jiného rodu střídmě: nejvýš jeden dva za díl, jen kde posluchači opravdu pomůže, a nikdy místo ukotvení.
      Na díly téže řady se smí odkazovat volně, hlavně jako most na konci dílu.
    - **Vysvětlení velké události** (4–6 vět, zásada 2) je ukotvení, ne podrobný výklad. Zazní v každém dílu, kterého se týká, i když už bylo jinde.
+     Uvnitř jednoho dílu jen jednou, dál se událost jen jmenuje.
    - Co je kde vyložené, vede `podcast/REJSTRIK.md`. Týká se to pramenů, robotních pravidel, měr, stavů na vsi i dějinných událostí.
 9. **Ohled na lidi.** Žijící osoby a jejich soukromí vynech. Bolestné věci zemřelých (nemanželské dítě, rozvod, trest, nemoc)
    řekni věcně, bez hodnocení, a jen když s tím uživatel souhlasí.
@@ -131,8 +132,14 @@ téma, co se v rodině změnilo, nejsilnější příběhy, slabá místa, délk
 - **Podrobné díly** zůstanou u jedné věci a jdou do hloubky: voják a jeho cesta válkou (výcvik, fronta, bitvy, zajetí, místa,
   návrat), emigrace, dětství podle vzpomínek, jedno místo. Mají vlastní rešerši a sumář stejně důkladné jako časový díl.
   Časový díl z nich řekne jen to hlavní a odkáže na ně.
-- **Vzpomínkové díly** stojí na pamětech, deníku nebo nahrávce jednoho člověka a jsou vyprávěcí, ne věcné: hlavní slovo má
-  pamětník, téma ani otázku nemají. Před sumářem se zeptej na souhlas a postupuj podle `reference/vzpominky.md`.
+- **Vzpomínkové díly** stojí na pamětech, deníku nebo nahrávkách a jsou vyprávěcí, ne věcné: hlavní slovo mají
+  pamětníci, téma ani otázku nemají. Díl, jehož látku nesou hlavně vzpomínky, je vzpomínkový vždy. Před sumářem se zeptej
+  na souhlas a postupuj podle `reference/vzpominky.md`.
+- **Díly o místě** vyprávějí kraj ve staletích, kdy v něm rodina ještě nežila nebo není hlavní. Rodina v nich zazní
+  dvakrát třikrát (začátek, první opravdový výskyt, konec) a nepředbíhá se.
+
+Každý díl má v sumáři **tempo**: `desetiletí` (skáče po letech a mezi lidmi) nebo `měsíce` (jeden člověk po měsících, vzpomínky).
+Podle tempa autor říká věk (`pro_autora.md`).
 
 **Téma** patří dílu, ne celé řadě. Je to věcná otázka na dobu, například „jak těžké bylo tehdy získat dům a jak si
 s tím poradila naše rodina“. Vychází z doložených událostí a v dalším díle může být jiné.
@@ -198,6 +205,9 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    svědek, kdo je doma, co rodina ví nebo neví, uniforma, kdo rozhodoval), i jinými slovy nebo jako důsledek. Nech jen výskyt, kde fakt
    působí nejvíc. Druhý smí zůstat, jen když přidá něco nového. Nejvíc se opakuje na začátcích a koncích částí a tam,
    kde děj stojí několik částí na jednom místě.
+   `podcast.py svy podcast/<rod>/<díl>` porovná konec každé části se začátkem další a hlásí společná jména, čísla a slova.
+   `podcast.py pocty podcast/<rod>/<díl>` spočítá věk, „kdo je doma“, „nevíme“ a předbíhání („budou jednou“) za celý díl
+   a mezi částmi vypíše jména, která mají výklad ve víc částech. Co přes mez, přečti a nech jen výskyt, který nese děj.
 4. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.
    **Závěr:** odpověď na otázku dílu má dvě tři věty a jednu myšlenku. Výčet „zaprvé, zadruhé“, znovu vyjmenované osoby,
@@ -271,5 +281,7 @@ Než začneš další díl nebo další rod, přečti `podcast/MERENI.csv` a pod
 ## Krok 9 – Aktualizace
 Spouštěč: nový údaj v rodokmenu, naskenovaná kniha, připomínka posluchače.
 1. Nový zdroj → výpisek → list předka a časová osa → sumář. Nové údaje projdou oponentem. Zvedni verzi sumáře a vyplň oddíl Změny.
+   Změnila-li se pravidla skillu, přenes změněné odstavce z `pro_autora.md` do oddílu 1 sumáře na jejich místo. Celý oddíl
+   nepřepisuj: pokyny bývají upravené pro díl (slova k vysvětlení, měna, hlavní postava).
 2. Autor dostane nový sumář a dosavadní scénář a přepíše jen dotčené části.
 3. `podcast.py stav podcast/<rod>/<díl>` ukáže, co je potřeba znovu namluvit. Ostatní zvuk zůstává.

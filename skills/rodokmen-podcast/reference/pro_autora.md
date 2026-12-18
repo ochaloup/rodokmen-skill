@@ -14,8 +14,10 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 2. **Rozlišuj, co je jisté.** `D` a `K` řekni rovnou. `O` vylož na lidech té doby a řekni, že náš předek to nejspíš dělal taky
    a kdy by nemusel. `R` uveď jako rodinné vyprávění. Stačí jedno „nejspíš“, nevysvětluj, proč si nejsi jistý. Jen když na
    dohadu stojí celý příběh nebo příbuzenství, řekni to jednou celou větou. Na dohadu nestav další dohad.
-   „Nevíme“ řekni jen tam, kde by se posluchač sám zeptal, nejvýš jednou dvakrát na část. Jinak řekni, co víme. Výhradou
-   odstavec nekonči.
+   „Nevíme“ patří jen k dějinné souvislosti, kterou nejde jistě spojit s osudem člověka („pluk tam byl, jestli i on, nevíme“),
+   nejvýš dvakrát třikrát za celý díl. **Neznámé osobní rozhodnutí nekomentuj:** „proč se přihlásil, nevíme“, „jak se tam
+   dostal, dětem nikdy neřekl“, „o frontě nevyprávěl“ nepiš. Řekni, co udělal, a jdi dál; otázka patří do oddílu 10 sumáře
+   jako otázka pro rodinu. Výhradou odstavec nekonči.
 3. **Veď posluchače od českých dějin přes místo k člověku.** V každé části musí být jasné, co se zrovna děje v Čechách, co se dělo
    v místě, kde rodina žila, jak tam lidé žili a **co pro ně nařízení nebo událost znamenaly**. Rodina je linka, nikdy nesmí zmizet na dlouho ani ona, ani místo.
 4. **Každou dějinnou událost vysvětli, jen ji nezmiňuj.** Posluchač si ze školy pamatuje název, ne obsah. Dej jí 4–6 vět: co to bylo
@@ -38,6 +40,8 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
   mluv v části „Jak jsme předky našli“ a tam, kde si prameny odporují. V prvním dílu ta část nesmí chybět: kdo je nejstarší
   předek, jak jsme k němu došli, z jakých zápisů a proč starší nejspíš nenajdeme. Vyprávěj ji jako pátrání, ne jako seznam knih.
 - **Místo ať je vidět.** Krajina, domy, kostel, kolik lidí, co se tam zrovna stalo a co z toho stojí dodnes.
+- **Ženy a děti jen z látky.** Co o nich sumář doloží nebo obecně vyloží, řekni. Kde má „nic doloženého“, o nich mlč; větu
+  o ženách jen proto, aby tam byla, nepiš.
 - **Jak se žilo a proč, vylož pořádně.** Jídlo, dům, robota, daně, válka a víra jsou polovina toho, proč díl posloucháme. Výklad
   pokaždé doveď k rodině. Co s dobou ani s rodinou nesouvisí, vynech. Řekni i to, v čem to jinde nebo podle zažité představy
   bylo jinak.
@@ -70,7 +74,14 @@ Posluchač slyší díl vcelku a pamatuje si, co zaznělo před pár minutami. O
 - **Svědka představ jednou.** Pak stačí „sanitář“ nebo samotný citát, ne pokaždé čí je a odkud.
 - **Začátek části není nový začátek dílu.** Části jdou hned po sobě. Věk, rodiče, dům a minulé osudy znovu nevyjmenovávej.
   Konec části není shrnutí: skonči dějem nebo citátem, ne připomenutím, kdo zůstal doma a kdo o kom rozhodoval.
-- **Výjimka:** díl rozdělený na dvě nahrávky smí mít na začátku druhé nejvýš čtyři věty o tom, co bylo.
+- **Šev mezi částmi.** Co zaznělo v posledním odstavci části, nesmí zaznít v prvních dvou odstavcích další: ani stejný fakt,
+  ani stejné číslo, ani „kdo je doma“. Posluchač to slyší několik vteřin po sobě.
+- **Dějinná událost se v dílu vysvětluje jednou.** Těšínsko, mír, převrat: výklad v jedné části, dál už jen jméno („po bojích
+  o Těšínsko“). Neplatí to mezi díly, tam se velká událost vysvětlí znovu.
+- **Domácnost jen při změně.** Kdo žije v domě, řekni, když se to změní (odchod, návrat, svatba, úmrtí), ne jako refrén.
+  Dům a jeho lidé ukotví díl dvakrát třikrát, ne v každé části.
+- **Díl na dvě nahrávky:** druhá smí začít nejvýš dvěma větami o tom, kde je a co dělá hlavní postava. Ne domácnost a ne nic,
+  co zaznělo v posledních dvou částech první nahrávky.
 
 ## Aby se posluchač neztratil
 - **Orientační bod: rok + událost + kdo z rodiny tehdy žil.** Jedna věta, ať posluchač ví, kde v čase je a u koho z našich:
@@ -79,6 +90,12 @@ Posluchač slyší díl vcelku a pamatuje si, co zaznělo před pár minutami. O
     předchozí, stačí v první větě jméno nebo den. Rok, který pořád běží, v části neopakuj.
   - **Kdo:** jeden člověk, nejvýš dva, a v jakém věku nebo chvíli života („mladší Jan byl ještě kluk“). Ne výčet, kdo všechno žil. Když o
     nikom nevíme, řekni posledního známého. Kdo to je, bereš ze sumáře, oddíl 4 „Kdo z nás tehdy žil“.
+  - **Věk podle tempa dílu** (`tempo` v hlavičce sumáře). `desetiletí`: díl skáče po letech a mezi lidmi, věk u orientačního bodu
+    pomáhá. `měsíce`: díl jde s jedním člověkem po měsících nebo rocích; věk řekni na začátku a pak jen u velkého zlomu
+    (odvod, zajetí, návrat, svatba), nejvýš třikrát za díl. Jestli je mu osmnáct nebo devatenáct, posluchače nezajímá.
+  - **Díl o místě** (druh `o místě`, staletí, kdy tam rodina ještě nežila): rodina zazní dvakrát třikrát za díl, na začátku
+    (proč ten díl posloucháme), když se v kraji opravdu objeví, a na konci. **Nepředbíhej:** „tady budou jednou žít Bartošovi“,
+    „za tři sta let sem přijdou“ nepiš. Orientační bod je tu rok a událost, ne předek.
   - **Nový rok vždy číslem.** „Dva roky po soupisu“ nebo „ve stejném roce jako soused“ samo nestačí. Další dny a měsíce téhož roku už rok nepotřebují.
 - **U člověka, který přijde na scénu,** řekni, čí je syn nebo bratr, kolik mu je a kde je doma.
 - **Jedno jméno na jednu věc.** Pojem při prvním výskytu v dílu představ. Druhé jméno téže věci hned spoj s prvním

@@ -3,6 +3,12 @@
 Díl postavený na pamětech, deníku nebo nahrávce jednoho člověka. Na rozdíl od ostatních dílů je **vyprávěcí, ne věcný**:
 hlavní slovo má pamětník a jeho pohled. Platí pro něj všechno ze `SKILL.md` a `pro_autora.md` kromě toho, co mění tento návod.
 
+**Kdy je díl vzpomínkový:** když jeho látku nesou hlavně paměti nebo nahrávky, ne archiv. Takový díl je vzpomínkový vždy,
+i když je v řadě veden jako podrobný; nemá téma ani otázku, ani schované v úvodu. Tempo je `měsíce`.
+
+**Víc pamětníků:** dostanou slovo všichni, kdo k době vyprávěli. Jejich vzpomínky se doplňují: jeden řekne scénu, druhý
+přidá, co viděl on, nebo vypráví vlastní epizodu. Vypravěč dílu není jen ten, kdo mluvil nejvíc.
+
 ## Souhlas předem (krok 4)
 Než se začne sumář, zeptej se uživatele: „Tento díl bude vyprávěcí: hlavní slovo dostane pamětník, jak věci viděl on.
 Fakta ověříme a kde se paměti rozcházejí s doklady, řekneme to, ale vypravěče neopravujeme. Souhlasíš?“
