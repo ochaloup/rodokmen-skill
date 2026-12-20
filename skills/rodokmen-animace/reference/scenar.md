@@ -5,6 +5,9 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
 ## Podoba
 - Jeden vypravěč mimo obraz, plochá kreslená animace. Hrdinou bývá rod, ne jeden člověk; u tematického dílu samo téma.
 - Délka 3–5 minut, asi 2 slova za vteřinu (480 slov ≈ 4 minuty). Storyboard 6–10 záběrů na minutu.
+- **Žádné bleskové záběry.** Každý obraz je vidět aspoň 2,5 vteřiny, lépe 4 a víc; kratší divák nestihne přečíst. Krátká věta nedostane
+  vlastní obraz: vypravěč ji řekne k předchozímu záběru. Výčet („nejdřív…, pak…, nakonec…“) jde do jednoho obrazu, kde obrázky
+  postupně přibývají a zůstanou stát. Ani rychlé střídání dne a noci nebo ročních dob, stačí jedna pomalá proměna.
 - **Má to být zábava:** vtipné, živé a přirozené vyprávění, ne výklad. To má přednost před úplností.
 - **Vypravěč nepopisuje, co je vidět.** Dodává, co obraz sám neřekne: jméno, důvod, cenu, citát, pointu. Když kamera jede po cestě,
   neříká „vydáme se po cestě“, stačí „a teď kousek časem“. Přesun v čase a místě nese obraz. Výjimka: vtip z rozporu slova a obrazu.

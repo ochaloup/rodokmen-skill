@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-y – 20. 12. 2026
+### Návody
+- rodokmen-animace 0.4.1: žádné bleskové záběry, každý obraz je vidět aspoň 2,5 vteřiny.
+
 ## 0.12.3-x – 20. 12. 2026
 ### Opravy
 - Web na Cloudflare: ve videu i zvuku jde přeskakovat. Přihlašovací brána posílala vždy celý soubor, takže šlo jen spustit

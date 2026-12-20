@@ -1,5 +1,9 @@
 # Co je nového (rodokmen-animace)
 
+## 0.4.1 – 20. 12. 2026
+- Žádné bleskové záběry: každý obraz je vidět aspoň 2,5 vteřiny. Krátkou větu řekne vypravěč k předchozímu záběru, výčet se ukáže
+  v jednom obraze. Délka záběrů se kontroluje před renderem.
+
 ## 0.4.0 – 20. 12. 2026
 Podle toho, kde se děti při prvním promítání ztrácely.
 - Scénář: doporučení, jak dítěti ukázat, kde jsme a kdo je kdo. Přednost má přirozené a vtipné vyprávění, hodně zařídí obraz.

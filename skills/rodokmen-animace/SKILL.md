@@ -37,6 +37,8 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
    b) Pohled: `node nahled.mjs <díl>/scena.html <složka> --scena 5 12 30` uloží snímky v daných vteřinách; skládej je
    `montage` do jednoho obrázku a prohlédni. Každý záběr aspoň dvakrát (před
       hlavním dějem a po něm), nejdelší titulky, začátek, prostředek a konec každé pauzy. Automatika nepozná, že je obraz divný.
+   c) Délka záběrů: spočítej, jak dlouho je každý obraz vidět (i výměny uvnitř scény). Pod 2,5 vteřiny ho zruš a větu nech
+      k předchozímu záběru, nebo ho prodluž pauzou v tichu na jeho konci (`reference/scenar.md` → Podoba).
    Hlášky `CHYBA:` (pauza uprostřed přechodu, chyba skriptu, u titulků přetečení a rok slovy) oprav před renderem.
 7. **Úvod a závěr:** `uvod.html` (`uvod({rod, dil})`, živá pohlednice vesnice s názvem, 7 s) a `zaver.html`
    (`zaver({nazev, zdroje, radky})`, pergamen se zdroji ze scénáře a datem).
