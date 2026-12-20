@@ -6,6 +6,8 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
 - Jeden vypravěč mimo obraz, plochá kreslená animace. Hrdinou je rod, ne jeden člověk.
 - Délka 3–5 minut, asi 2 slova za vteřinu (480 slov ≈ 4 minuty). Storyboard 6–10 záběrů na minutu.
 - **Má to být zábava:** vtipné, živé a přirozené vyprávění, ne výklad. To má přednost před úplností.
+- **Vypravěč nepopisuje, co je vidět.** Dodává, co obraz sám neřekne: jméno, důvod, cenu, citát, pointu. Když kamera jede po cestě,
+  neříká „vydáme se po cestě“, stačí „a teď kousek časem“. Přesun v čase a místě nese obraz. Výjimka: vtip z rozporu slova a obrazu.
 - **Humor se nevymýšlí od nuly**, stojí na osvědčených postupech a na prameni: running gag (třeba ceny v kravách a „krávy mlčí“),
   kontrast velkých dějin a malého člověka, obraz doslova ilustruje citát z pramene, suchý vypravěč, trojí opakování
   s překvapivou třetí položkou, úřednická pedanterie.
@@ -38,7 +40,8 @@ Před odevzdáním:
 1. `python3 -I ANIMACE_DIR/tools/opakovani.py <rod>/<díl>/vypravec.txt` vypíše opakované obraty, začátky vět a kolikrát zazní
    vzdálenost, rok, věk a příbuzenství. Jsou to místa k přečtení, ne zákazy.
 2. Přečti text nahlas vcelku. Co zní jako výčet nebo odškrtávání bodů, přepiš nebo přesuň do obrazu.
-3. U každého odstavce: je tu něco, kvůli čemu se dítě usměje nebo zbystří? Když dva za sebou nemají nic, přepiš je.
+3. U každé věty: ukáže to obraz i beze slov? Pak ji škrtni nebo řekni něco, co v obraze není.
+4. U každého odstavce: je tu něco, kvůli čemu se dítě usměje nebo zbystří? Když dva za sebou nemají nic, přepiš je.
 
 ## Nejistota
 V textu ani v obraze není „nevíme“, „není zapsané“, „možná“ ani otazník. Místo toho:
