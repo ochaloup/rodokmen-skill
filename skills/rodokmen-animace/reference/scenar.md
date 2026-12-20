@@ -3,7 +3,7 @@
 Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podcastu a toto zadání. Nic nedohledává.
 
 ## Podoba
-- Jeden vypravěč mimo obraz, plochá kreslená animace. Hrdinou je rod, ne jeden člověk.
+- Jeden vypravěč mimo obraz, plochá kreslená animace. Hrdinou bývá rod, ne jeden člověk; u tematického dílu samo téma.
 - Délka 3–5 minut, asi 2 slova za vteřinu (480 slov ≈ 4 minuty). Storyboard 6–10 záběrů na minutu.
 - **Má to být zábava:** vtipné, živé a přirozené vyprávění, ne výklad. To má přednost před úplností.
 - **Vypravěč nepopisuje, co je vidět.** Dodává, co obraz sám neřekne: jméno, důvod, cenu, citát, pointu. Když kamera jede po cestě,
@@ -23,7 +23,10 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
 ## Aby se děti neztratily (doporučení, ne seznam k odškrtání)
 Cíl je jediný: dítě ví, kde jsme a o kom je řeč. Jak to zařídit, vyber podle scény. Často stačí obraz, jmenovka nebo mapka
 a vypravěč nemusí říct nic. **Když vysvětlení zdržuje nebo zní jako učebnice, vyhrává příběh.**
-- Scéna má něco změnit pro rodinu. Velké dějiny jen tam, kde se rodiny dotkly.
+- Každý díl má hlavní příběh nebo téma. Může to být rodina, ale i řemeslo, ves nebo událost. Scéna k němu má patřit:
+  posouvá děj, něco dovysvětlí, navodí dobu a atmosféru nebo pobaví. Rodina v ní být nemusí.
+- Ubrat nebo zkrátit stojí za úvahu jen scénu, která od hlavního příběhu odvádí a dítě po ní neví, proč tam byla.
+  Často stačí ji s příběhem spojit jednou větou nebo obrazem.
 - Osvědčily se nejvýš dvě generace hrdinů. Starší předek jednou větou a obrazem, třeba cestou po časové ose rovnou na místo děje.
 - Začni klidně: kde jsme, kdy a o kom to bude. I to může být vtipné.
 - Vzdálenost řekni jednou, u místa, na kterém záleží („tři čtvrtě hodiny pěšky“). Jinde ji ukáže mapka.
@@ -61,7 +64,8 @@ V textu ani v obraze není „nevíme“, „není zapsané“, „možná“ an
 5. **Výslovnost a čísla** – slova, která hlas může zkomolit, a náhrada pro každé.
 6. **Studované zdroje** – krátké řádky do závěrečných titulků (pramen, roky, archiv).
 7. **Značky AI Studia** – které použil a proč.
-8. **Kdo a kde** – po scénách: kdo je v záběru, jak divák ví, kdo to je, kde jsme a co se tím změnilo pro rodinu.
+8. **Kdo a kde** – po scénách: kdo je v záběru, jak divák ví, kdo to je, kde jsme a čím scéna patří k příběhu
+   (děj, vysvětlení, atmosféra, vtip).
    Jen pracovní kontrola srozumitelnosti: stačí, že to dítě vidí v obraze. Do textu se kvůli tabulce nic nepřidává.
 
 `vypravec.txt` (čistý text) a `vypravec_ai_studio.txt` (stejný text se značkami výrazu). Vždy obě verze.

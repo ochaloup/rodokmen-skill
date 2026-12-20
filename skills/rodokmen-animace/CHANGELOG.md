@@ -5,7 +5,7 @@ Podle toho, kde se děti při prvním promítání ztrácely.
 - Scénář: doporučení, jak dítěti ukázat, kde jsme a kdo je kdo. Přednost má přirozené a vtipné vyprávění, hodně zařídí obraz.
 - Vypravěč nepopisuje, co je vidět v obraze; dodává jméno, důvod, cenu, citát nebo pointu.
 - „Řekni to jednou“ a nový `opakovani.py`: najde opakované obraty a příliš časté vzdálenosti, roky, věk a příbuzenství.
-- Scéna, která pro rodinu nic nezměnila, do filmu obvykle nepatří. Nový oddíl scénáře „Kdo a kde“.
+- Scéna má patřit k hlavnímu příběhu nebo tématu dílu; vysvětlující a náladové scény jsou vítané, i když v nich rodina není. Nový oddíl scénáře „Kdo a kde“.
 
 ## 0.3.1 – 18. 12. 2026
 - Vypravěč dětem neříká „nevíme“: pravděpodobný výklad opřený o sumář řekne rovnou, ostatní vynechá, zjednodušení se zapíše do scénáře.
