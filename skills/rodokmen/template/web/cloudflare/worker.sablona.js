@@ -19,7 +19,28 @@ async function soubor(request, env, extra = {}) {
   const out = new Response(res.body, res);
   out.headers.set('X-Robots-Tag', ROBOTS);
   for (const [k, v] of Object.entries(extra)) out.headers.set(k, v);
-  return out;
+  return cast(request, out);
+}
+
+// ASSETS vrací vždy celý soubor; bez odpovědi 206 nejde ve videu ani zvuku přeskakovat.
+async function cast(request, res) {
+  if (res.status !== 200 || res.headers.has('content-encoding')) return res;
+  res.headers.set('Accept-Ranges', 'bytes');
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('range') || '');
+  const ifRange = request.headers.get('if-range');
+  if (request.method !== 'GET' || !m || (!m[1] && !m[2]) || (ifRange && ifRange !== res.headers.get('etag'))) return res;
+  const data = await res.arrayBuffer();
+  const n = data.byteLength;
+  const od = m[1] ? Number(m[1]) : Math.max(0, n - Number(m[2]));
+  const po = m[1] && m[2] ? Math.min(Number(m[2]), n - 1) : n - 1;
+  const headers = new Headers(res.headers);
+  headers.delete('content-length');
+  if (od > po) {
+    headers.set('Content-Range', `bytes */${n}`);
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set('Content-Range', `bytes ${od}-${po}/${n}`);
+  return new Response(new Uint8Array(data, od, po - od + 1), { status: 206, headers });
 }
 
 export default {

@@ -17,6 +17,22 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
 - **Dobu ukazuje obraz:** u dílů z historie je pořád vlevo dole letopočet (neznámý jako „cca 1800“); ve storyboardu u každého záběru rok.
 - **Kdo komu:** u koupě a předání napiš do storyboardu, co jde kterým směrem, aby to bylo vidět i bez slov.
 
+## Aby se děti neztratily
+- **Zkouška scény:** co se tím změnilo pro rodinu? Když nic, scéna nebude. Velké dějiny (nařízení, válka) jen tam, kde se
+  rodiny přímo dotkly. Co bylo zajímavé v podcastu, do krátkého filmu patřit nemusí.
+- **Nejvýš dvě generace** jako hrdinové. Starší předek má nejvýš jednu větu a žádnou vlastní zápletku.
+- **Jedna věc se vysvětlí jednou** a u jednoho člověka (robota, vrchnost, stará měna).
+- **Klidný začátek, 15–25 s bez děje:** kde jsme (mapa, známé místo v okolí, velikost vsi), kdy to je a o kom to bude.
+- **Cesta časem je vidět:** když film začne u nejstaršího předka, obraz se od něj po časové ose rovnou přenese na místo a do roku,
+  kde se vypráví. Každá věta o předkovi musí mít svůj obraz.
+- **Každá nová ves:** jak je daleko, nejlépe pěšky („tři čtvrtě hodiny pěšky“), a mapka. Vzdálenost jen ze sumáře.
+- **Každý příchod postavy:** jméno a vztah k někomu, koho děti už znají, jednou větou. U příbuzných klidně z obou stran:
+  „Tomáš je bratr tatínka Josefa, takže strýc obou dětí.“ Po skoku v čase znovu: „Pamatujete na malou Aničku? Je jí dvacet.“
+  Opakování nevadí, rodokmen v textu ano.
+- **Narození:** čí je to dítě a po kom má jméno. Kdo se později vrátí dospělý, musí být představený už jako dítě.
+- **Obraz pomáhá:** stálá barva oblečení po celý film, jmenovka při příchodu a malý rodokmen v rohu jen na tu chvíli.
+- **Přirovnání k dnešku** 3–5 na díl.
+
 ## Nejistota
 V textu ani v obraze není „nevíme“, „není zapsané“, „možná“ ani otazník. Místo toho:
 - Je-li nejpravděpodobnější výklad opřený o sumář (koupil místo „pro vystavení chalupy“ a později chalupu prodával), řekni ho rovnou:
@@ -35,6 +51,8 @@ V textu ani v obraze není „nevíme“, „není zapsané“, „možná“ an
 5. **Výslovnost a čísla** – slova, která hlas může zkomolit, a náhrada pro každé.
 6. **Studované zdroje** – krátké řádky do závěrečných titulků (pramen, roky, archiv).
 7. **Značky AI Studia** – které použil a proč.
+8. **Kdo a kde** – po scénách: kdo je v záběru, jak divák ví, kdo to je, kde jsme a co se tím změnilo pro rodinu.
+   Prázdné políčko = scénu opravit nebo vyhodit, dřív než se namlouvá.
 
 `vypravec.txt` (čistý text) a `vypravec_ai_studio.txt` (stejný text se značkami výrazu). Vždy obě verze.
 
