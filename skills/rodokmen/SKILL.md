@@ -94,7 +94,8 @@ Základní smyčka pro každou osobu:
 3. **Najdi svazek**: podle obce → farnost → archiv. ARON: `python3 -I tools/aron_search.py "Obec"`, SOA Plzeň:
    `python3 -I tools/portafontium.py obec "Obec"`, Praha (AHMP), SOA Praha, MZA Brno a SOA Třeboň
    jen v prohlížeči, ostatní v `reference/portaly.md`. Sňatek hledej nejdřív ve farnosti nevěsty. Je-li ke svazku
-   rejstřík, začni jím.
+   rejstřík, začni jím. Než začneš číst, zkus sdílené indexy: matriky-index (zápis už někdo přečetl) a mapa-matrik
+   (který snímek je který rok a ves) – `reference/portaly.md` → Sdílené indexy matrik.
 4. **Stáhni snímek** do `pracovni/<svazek>/` a nech ho tam – před dalším stažením se podívej, jestli ho už nemáš.
    Najdi zápis, **přečti ho sám ze snímku** (přiblíž si výřez v plném rozlišení).
 5. **Zapiš nález** (vždy všech 6 kroků, i když to zdržuje):

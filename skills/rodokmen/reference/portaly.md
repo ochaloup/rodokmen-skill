@@ -25,6 +25,20 @@ tak skill pracuje. Nástroje a skripty jen tam, kde je archiv pouští (hlídá 
 listování po stránkách. Než začneš číst velkou část svazku, podívej se na detailu knihy, jestli taková volba je; když
 ano, stáhni knihu jednou a čti ji z disku (`pracovni/<svazek>/`).
 
+## Sdílené indexy matrik – zkus je vždy před čtením knihy
+Dva otevřené projekty sbírají, co už někdo z matrik vytěžil. Šetří čas i archivy, proto je používej:
+- **matriky-index** (https://github.com/pe-pan/matriky-index, web https://pe-pan.github.io/matriky-index/) – zápisy
+  přečtené člověkem s doslovným přepisem a odkazem na snímek, plus strojový text celých knih. Před hledáním jména v knize
+  se podívej, jestli ji někdo nepřečetl. Přečtené zápisy z projektu do něj jde vrátit pluginem `do-indexu`
+  (`/plugin marketplace add pe-pan/matriky-index`, `/plugin install matriky-index@matriky-index`) – umí `data/zaznamy.json`
+  a `prepisy.json` tohoto skillu a posílá jen to, co stojí v zápisu, nikdy závěry z `osoby.py`.
+- **mapa-matrik** (https://github.com/ondrnovy/mapa-matrik, data https://ondrnovy.github.io/mapa-matrik/v1/) – struktura
+  knih bez jmen: snímek → rok, měsíc, ves, rejstřík. Otevřeš rovnou správný snímek místo půlení knihy. Čti přes MCP server
+  (`claude mcp add --transport http mapa-matrik https://mapa-matrik-mcp.schranka.workers.dev/mcp`, přidání nastavení
+  schvaluje uživatel) nebo JSON. Orientační body z deníku („sn. 378 = 11/1754“) do ní jde poslat (`pridej_bod`).
+Přispění je veřejné (pull request pod účtem uživatele na GitHubu, CC BY 4.0 / CC0), proto jen s jeho výslovným souhlasem;
+jak ho uvést, určí on. Platí zákonné lhůty (narození 100 let, sňatky a úmrtí 75) a nic o žijících lidech.
+
 **Claude in Chrome – výstup JavaScriptu** (platí pro všechny portály):
 - Výstup, který obsahuje adresu s parametry (`?`, `&`, `=`) nebo dlouhý hex, rozšíření zahodí jako
   „[BLOCKED: Cookie/query string data]“. Vracej jen cestu (`location.pathname`, `new URL(a.href).pathname`) a hodnoty

@@ -6,6 +6,11 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-z – 20. 12. 2026
+### Návody
+- Sdílené indexy matrik: před čtením knihy zkusit matriky-index (přečtené zápisy) a mapa-matrik (snímek → rok a ves),
+  a se souhlasem uživatele do nich vrátit, co projekt přečetl (`portaly.md` → Sdílené indexy matrik).
+
 ## 0.12.3-y – 20. 12. 2026
 ### Návody
 - rodokmen-animace 0.4.1: žádné bleskové záběry, každý obraz je vidět aspoň 2,5 vteřiny.
