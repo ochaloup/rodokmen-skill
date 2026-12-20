@@ -2,9 +2,9 @@
 
 ## 0.4.0 – 20. 12. 2026
 Podle toho, kde se děti při prvním promítání ztrácely.
-- Scénář: nejvýš dvě generace, klidný začátek (kde, kdy, kdo), u každé postavy vztah k někomu známému, u každé vsi vzdálenost.
-- Scéna, která pro rodinu nic nezměnila, do filmu nepatří. Každá věc se vysvětluje jen jednou.
-- Nový oddíl scénáře „Kdo a kde“: kontrola srozumitelnosti před namluvením.
+- Scénář: doporučení, jak dítěti ukázat, kde jsme a kdo je kdo. Přednost má přirozené a vtipné vyprávění, hodně zařídí obraz.
+- „Řekni to jednou“ a nový `opakovani.py`: najde opakované obraty a příliš časté vzdálenosti, roky, věk a příbuzenství.
+- Scéna, která pro rodinu nic nezměnila, do filmu obvykle nepatří. Nový oddíl scénáře „Kdo a kde“.
 
 ## 0.3.1 – 18. 12. 2026
 - Vypravěč dětem neříká „nevíme“: pravděpodobný výklad opřený o sumář řekne rovnou, ostatní vynechá, zjednodušení se zapíše do scénáře.

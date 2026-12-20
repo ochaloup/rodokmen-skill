@@ -11,7 +11,7 @@ Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to 
 - Web na Cloudflare: ve videu i zvuku jde přeskakovat. Přihlašovací brána posílala vždy celý soubor, takže šlo jen spustit
   a zastavit. Oprava se projeví po aktualizaci projektu a novém nasazení.
 ### Návody
-- rodokmen-animace 0.4.0: pravidla, aby se děti ve filmu neztratily (dvě generace, kdo je kdo, kde jsme).
+- rodokmen-animace 0.4.0: doporučení, aby se děti ve filmu neztratily, a kontrola opakování v textu.
 
 ## 0.12.3-w – 18. 12. 2026
 - rodokmen-animace 0.3.1: ve vyprávění pro děti není „nevíme“ ani otazníky; každé video dostane obrázek s názvem dílu.

@@ -5,6 +5,7 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
 ## Podoba
 - Jeden vypravěč mimo obraz, plochá kreslená animace. Hrdinou je rod, ne jeden člověk.
 - Délka 3–5 minut, asi 2 slova za vteřinu (480 slov ≈ 4 minuty). Storyboard 6–10 záběrů na minutu.
+- **Má to být zábava:** vtipné, živé a přirozené vyprávění, ne výklad. To má přednost před úplností.
 - **Humor se nevymýšlí od nuly**, stojí na osvědčených postupech a na prameni: running gag (třeba ceny v kravách a „krávy mlčí“),
   kontrast velkých dějin a malého člověka, obraz doslova ilustruje citát z pramene, suchý vypravěč, trojí opakování
   s překvapivou třetí položkou, úřednická pedanterie.
@@ -17,21 +18,27 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
 - **Dobu ukazuje obraz:** u dílů z historie je pořád vlevo dole letopočet (neznámý jako „cca 1800“); ve storyboardu u každého záběru rok.
 - **Kdo komu:** u koupě a předání napiš do storyboardu, co jde kterým směrem, aby to bylo vidět i bez slov.
 
-## Aby se děti neztratily
-- **Zkouška scény:** co se tím změnilo pro rodinu? Když nic, scéna nebude. Velké dějiny (nařízení, válka) jen tam, kde se
-  rodiny přímo dotkly. Co bylo zajímavé v podcastu, do krátkého filmu patřit nemusí.
-- **Nejvýš dvě generace** jako hrdinové. Starší předek má nejvýš jednu větu a žádnou vlastní zápletku.
-- **Jedna věc se vysvětlí jednou** a u jednoho člověka (robota, vrchnost, stará měna).
-- **Klidný začátek, 15–25 s bez děje:** kde jsme (mapa, známé místo v okolí, velikost vsi), kdy to je a o kom to bude.
-- **Cesta časem je vidět:** když film začne u nejstaršího předka, obraz se od něj po časové ose rovnou přenese na místo a do roku,
-  kde se vypráví. Každá věta o předkovi musí mít svůj obraz.
-- **Každá nová ves:** jak je daleko, nejlépe pěšky („tři čtvrtě hodiny pěšky“), a mapka. Vzdálenost jen ze sumáře.
-- **Každý příchod postavy:** jméno a vztah k někomu, koho děti už znají, jednou větou. U příbuzných klidně z obou stran:
-  „Tomáš je bratr tatínka Josefa, takže strýc obou dětí.“ Po skoku v čase znovu: „Pamatujete na malou Aničku? Je jí dvacet.“
-  Opakování nevadí, rodokmen v textu ano.
-- **Narození:** čí je to dítě a po kom má jméno. Kdo se později vrátí dospělý, musí být představený už jako dítě.
-- **Obraz pomáhá:** stálá barva oblečení po celý film, jmenovka při příchodu a malý rodokmen v rohu jen na tu chvíli.
-- **Přirovnání k dnešku** 3–5 na díl.
+## Aby se děti neztratily (doporučení, ne seznam k odškrtání)
+Cíl je jediný: dítě ví, kde jsme a o kom je řeč. Jak to zařídit, vyber podle scény. Často stačí obraz, jmenovka nebo mapka
+a vypravěč nemusí říct nic. **Když vysvětlení zdržuje nebo zní jako učebnice, vyhrává příběh.**
+- Scéna má něco změnit pro rodinu. Velké dějiny jen tam, kde se rodiny dotkly.
+- Osvědčily se nejvýš dvě generace hrdinů. Starší předek jednou větou a obrazem, třeba cestou po časové ose rovnou na místo děje.
+- Začni klidně: kde jsme, kdy a o kom to bude. I to může být vtipné.
+- Vzdálenost řekni jednou, u místa, na kterém záleží („tři čtvrtě hodiny pěšky“). Jinde ji ukáže mapka.
+- Vztah řekni, když postava přijde a dítě by ji neznalo. Znovu jen po velkém skoku v čase nebo když se plete s jinou,
+  a pokaždé jinak: jednou věta, podruhé narážka („ten tříletý kluk“), potřetí jen barva vesty.
+- Kdo se vrátí dospělý, ať je vidět už jako dítě.
+- Přirovnání k dnešku jen tam, kde pomůže nebo pobaví.
+
+## Řekni to jednou
+Film má pár minut, dítě si pamatuje, co slyšelo před chvílí. Každý fakt má jedno místo, tam, kde nejvíc působí. Podruhé smí
+zaznít, jen když přidá něco nového nebo je to pointa (vracející se vtip). Totéž platí pro formu: neuváděj každou ves, rok
+a postavu stejnou větou.
+Před odevzdáním:
+1. `python3 -I ANIMACE_DIR/tools/opakovani.py <rod>/<díl>/vypravec.txt` vypíše opakované obraty, začátky vět a kolikrát zazní
+   vzdálenost, rok, věk a příbuzenství. Jsou to místa k přečtení, ne zákazy.
+2. Přečti text nahlas vcelku. Co zní jako výčet nebo odškrtávání bodů, přepiš nebo přesuň do obrazu.
+3. U každého odstavce: je tu něco, kvůli čemu se dítě usměje nebo zbystří? Když dva za sebou nemají nic, přepiš je.
 
 ## Nejistota
 V textu ani v obraze není „nevíme“, „není zapsané“, „možná“ ani otazník. Místo toho:
@@ -52,7 +59,7 @@ V textu ani v obraze není „nevíme“, „není zapsané“, „možná“ an
 6. **Studované zdroje** – krátké řádky do závěrečných titulků (pramen, roky, archiv).
 7. **Značky AI Studia** – které použil a proč.
 8. **Kdo a kde** – po scénách: kdo je v záběru, jak divák ví, kdo to je, kde jsme a co se tím změnilo pro rodinu.
-   Prázdné políčko = scénu opravit nebo vyhodit, dřív než se namlouvá.
+   Jen pracovní kontrola srozumitelnosti: stačí, že to dítě vidí v obraze. Do textu se kvůli tabulce nic nepřidává.
 
 `vypravec.txt` (čistý text) a `vypravec_ai_studio.txt` (stejný text se značkami výrazu). Vždy obě verze.
 

@@ -19,7 +19,7 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
 ## Kroky
 1. **Scénář píše Fable** (agent `model: "fable"`), nikdy hlavní model. Zadání podle `reference/scenar.md`. Odevzdá
    `<rod>/<díl>/scenar.md`, `vypravec.txt` a `vypravec_ai_studio.txt`.
-2. **Uživatel schválí osnovu a storyboard** dřív, než se kreslí. Předtím projdi tabulku „Kdo a kde“ (`reference/scenar.md`, oddíl 8) očima dítěte, které rodinu nezná. U prvního dílu rodu ať nejdřív namluví asi minutu (pilot) a potvrdí hlas a tón.
+2. **Uživatel schválí osnovu a storyboard** dřív, než se kreslí. Předtím projdi tabulku „Kdo a kde“ (`reference/scenar.md`, oddíl 8) očima dítěte, které rodinu nezná. Spusť `tools/opakovani.py` na text a přečti ho vcelku, jestli baví a neopakuje se. U prvního dílu rodu ať nejdřív namluví asi minutu (pilot) a potvrdí hlas a tón.
 3. **Namluvení:** uživatel vloží text do Google AI Studia (https://aistudio.google.com/generate-speech) a stáhne WAV
    jako `<rod>/<díl>/vypravec.wav`. Nebo namluv sám přes prohlížeč: `reference/namluveni.md` skillu rodokmen-podcast
    (`namluveni.py skript … --mluvci <hlas> --styl <styl>`). Letopočty vždy ověř (`namluveni.py cisla`), hlas je občas řekne špatně. Hlas a styl, které si vybral, zapiš do `animace/POSTUP.md` projektu; další díly stejně.
@@ -55,8 +55,8 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
    Cloudflare starší než skill 0.12.3-x – aktualizuj projekt a nasaď znovu.
 
 ## Zásady
-- **Děti musí vědět, kdo je kdo a kde jsme:** nejvýš dvě generace, klidný začátek, u každé postavy vztah, u každé vsi vzdálenost,
-  žádné scény mimo rodinu (`reference/scenar.md` → Aby se děti neztratily).
+- **Zábava na prvním místě:** vtipné, živé a přirozené vyprávění. Děti mají vědět, kdo je kdo a kde jsme, ale bez odříkávání:
+  co jde, ukáže obraz, a žádný fakt nezazní dvakrát bez důvodu (`reference/scenar.md` → Aby se děti neztratily, Řekni to jednou).
 - **Fakta jen ze sumáře** dílu podcastu. Co v něm není, ve scénáři ani v obraze nebude (ani „pro vtip“).
 - **Žádné „nevíme“:** vypravěč dětem říká, jak to bylo. Věty „kdo to postavil, nevíme“ nebo „zapsané to není“ do textu nepatří,
   do obrazu ani otazníky. Postup je v `reference/scenar.md` → Nejistota.
