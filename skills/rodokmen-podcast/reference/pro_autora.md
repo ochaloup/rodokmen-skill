@@ -64,6 +64,7 @@ jeden syntetický hlas. Sumář níže je tvoje jediná látka. Vyber z něj, ne
 - **Citát uveď slovesem, nebo vůbec.** „Napsal:“, „vzpomínal:“, nebo ho připoj rovnou k ději („Proč mlčeli? ‚…‘“). Nehodnoť předem
   jeho délku, tón ani styl („shrnul jednou větou“, „napsal tři věty“, „suše“, „po svém“, „s uznáním“, „slovy doby“): je to vata
   a často nesedí (dlouhé souvětí „jednou větou“, povzdech „suše“). Stejné uvození („píše:“) neopakuj v jedné části.
+- **Citát z pamětí a dopisů doslova**, i s chybou nebo zvláštností pisatele; neopravuj ho ani „pro srozumitelnost“.
 - Osvědčený začátek: kdo je první a poslední předek dílu a kolik let mezi nimi uplynulo. „A to je tenhle díl.“
 
 ## Řekni to jednou

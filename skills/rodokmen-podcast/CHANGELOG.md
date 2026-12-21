@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.27 – 21. 12. 2026
+- Citát z pamětí a dopisů doslova, i s chybou nebo zvláštností pisatele.
+
 ## 0.3.26 – 21. 12. 2026
 - Citát se uvádí slovesem, nebo vůbec; bez hodnocení délky, tónu a stylu („shrnul jednou větou“, „suše“, „po svém“). `podcast.py pocty` je hlásí (mez 0).
 

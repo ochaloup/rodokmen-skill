@@ -1,5 +1,8 @@
 # Co je nového (rodokmen-animace)
 
+## 0.4.3 – 21. 12. 2026
+- Citát z pamětí a dopisů doslova, i s chybou nebo zvláštností pisatele.
+
 ## 0.4.2 – 21. 12. 2026
 - Doporučený hlas animací: jiný než u podcastu, osvědčil se Fenrir se stylem Promote.
 

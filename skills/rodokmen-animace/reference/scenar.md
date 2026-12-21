@@ -16,6 +16,8 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
   s překvapivou třetí položkou, úřednická pedanterie.
 - **Srovnání** velikosti, ceny nebo vzdálenosti s něčím, co si dnešní dítě představí (fotbalové hřiště, autobus), ale jen tam, kde pomáhá.
 - Nesměje se smrti, nemoci, chudobě ani trestům.
+- **Citát z pamětí a dopisů doslova**, i s chybou nebo zvláštností pisatele („MY MÁMA MASO“ neopravovat na „my máme maso“).
+  U vzpomínek je původní znění to podstatné; text kolem citátu ho nepřepisuje.
 - **Drobnosti pro pozorné (easter eggs):** 5–7 na díl, nikdy v každém záběru. Malá němá gesta vedle hlavního děje:
   někdo šlápne na hrábě, jeden zlaťák pro faráře upadne a odkutálí se, písař se šťourá brkem v nose, z vah odpadne prkno,
   za oknem projde kazatel, který „ještě nedorazil“, kráva vykoukne, když se počítá do pěti, kráva se zděšeně dívá,
