@@ -206,8 +206,8 @@ Zeptej se, kdo ho napíše, a doporuč podle toho, co je k dispozici:
    působí nejvíc. Druhý smí zůstat, jen když přidá něco nového. Nejvíc se opakuje na začátcích a koncích částí a tam,
    kde děj stojí několik částí na jednom místě.
    `podcast.py svy podcast/<rod>/<díl>` porovná konec každé části se začátkem další a hlásí společná jména, čísla a slova.
-   `podcast.py pocty podcast/<rod>/<díl>` spočítá věk, „kdo je doma“, „nevíme“ a předbíhání („budou jednou“) za celý díl
-   a mezi částmi vypíše jména, která mají výklad ve víc částech. Co přes mez, přečti a nech jen výskyt, který nese děj.
+   `podcast.py pocty podcast/<rod>/<díl>` spočítá věk, „kdo je doma“, „nevíme“, předbíhání („budou jednou“) a hodnotící
+   uvození citátů („shrnul jednou větou“, „suše“, „po svém“; mez 0) za celý díl a mezi částmi vypíše jména, která mají výklad ve víc částech. Co přes mez, přečti a nech jen výskyt, který nese děj.
 4. `python3 -I PODCAST_DIR/tools/podcast.py kontrola podcast/<rod>/<díl>` ukáže délku částí a hustotu jmen a letopočtů.
    Jsou to ukazatele, ne zákazy.
    **Závěr:** odpověď na otázku dílu má dvě tři věty a jednu myšlenku. Výčet „zaprvé, zadruhé“, znovu vyjmenované osoby,
