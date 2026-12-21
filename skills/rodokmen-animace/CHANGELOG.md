@@ -1,5 +1,8 @@
 # Co je nového (rodokmen-animace)
 
+## 0.4.2 – 21. 12. 2026
+- Doporučený hlas animací: jiný než u podcastu, osvědčil se Fenrir se stylem Promote.
+
 ## 0.4.1 – 20. 12. 2026
 - Žádné bleskové záběry: každý obraz je vidět aspoň 2,5 vteřiny. Krátkou větu řekne vypravěč k předchozímu záběru, výčet se ukáže
   v jednom obraze. Délka záběrů se kontroluje před renderem.

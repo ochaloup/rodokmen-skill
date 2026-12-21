@@ -22,7 +22,7 @@ Scénář (podoba, tabulka faktů, výslovnost, značky AI Studia): `reference/s
 2. **Uživatel schválí osnovu a storyboard** dřív, než se kreslí. Předtím projdi tabulku „Kdo a kde“ (`reference/scenar.md`, oddíl 8) očima dítěte, které rodinu nezná. Spusť `tools/opakovani.py` na text a přečti ho vcelku, jestli baví a neopakuje se. U prvního dílu rodu ať nejdřív namluví asi minutu (pilot) a potvrdí hlas a tón.
 3. **Namluvení:** uživatel vloží text do Google AI Studia (https://aistudio.google.com/generate-speech) a stáhne WAV
    jako `<rod>/<díl>/vypravec.wav`. Nebo namluv sám přes prohlížeč: `reference/namluveni.md` skillu rodokmen-podcast
-   (`namluveni.py skript … --mluvci <hlas> --styl <styl>`). Letopočty vždy ověř (`namluveni.py cisla`), hlas je občas řekne špatně. Hlas a styl, které si vybral, zapiš do `animace/POSTUP.md` projektu; další díly stejně.
+   (`namluveni.py skript … --mluvci <hlas> --styl <styl>`). Letopočty vždy ověř (`namluveni.py cisla`), hlas je občas řekne špatně. Hlas a styl, které si vybral, zapiš do `animace/POSTUP.md` projektu; další díly stejně. Doporučení: animace jiným hlasem než podcast, aby se od něj odlišila; osvědčil se mluvčí Fenrir se stylem Promote (živý vypravěč pro děti).
    Zvuk k animaci patří do gitu i jako WAV, video se často překresluje (na rozdíl od nahrávek podcastu; výjimka `!animace/**/*.wav` v `.gitignore`).
 4. **Kreslení:** zkopíruj `ANIMACE_DIR/tools/sablona/*` do `animace/<rod>/<díl>/` a scény piš podle `reference/kresba.md`.
 5. **Časování:** `<python s faster-whisper> casy.py <díl>/vypravec.wav <model>` vypíše začátky vět. Dvojice

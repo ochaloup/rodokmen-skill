@@ -8,6 +8,7 @@ Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to 
 
 ## 0.12.3-za – 21. 12. 2026
 ### Návody
+- rodokmen-animace 0.4.2: doporučený hlas animací Fenrir, styl Promote (jiný než podcast).
 - rodokmen-podcast 0.3.26: citát uvést slovesem, nebo vůbec; ne „shrnul jednou větou“, „suše“, „po svém“. `podcast.py pocty` je hlásí.
 
 ## 0.12.3-z – 20. 12. 2026
