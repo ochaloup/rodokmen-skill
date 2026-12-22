@@ -6,6 +6,11 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-d – 22. 12. 2026
+- Odkazy na obce (příběhy osob, zajímavosti): u víceslovné obce, jejíž vzor v `mista.json` chytá jen poslední slovo,
+  vede odkaz přes celý název („Starém Plzenci“, ne jen „Plzenci“). Obec s jiným přívlastkem před názvem
+  („Horní Sloupnice“ u obce Dolní Sloupnice) se neodkazuje.
+
 ## 0.13.1-c – 22. 12. 2026
 - Příběhy osob: první zmínka každé obce z `mista.json` je odkaz na její stránku (`/stranka/…`, jinak `/misto/…`),
   stejně jako v zajímavostech. Odkaz už nebere znak za slovem (vzory typu `Petrovic[^k]`).

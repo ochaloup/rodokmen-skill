@@ -101,7 +101,7 @@ def _decline(word, sex, surname):
 
 
 def autolink(md, people, places):
-    """Doplní odkazy na osoby a obce (places: [(vzor, adresa)]) – první zmínka v každém oddíle, nejednoznačné jméno jen s rokem."""
+    """Doplní odkazy na osoby a obce (places: [(vzor, adresa, název)]) – první zmínka v každém oddíle, nejednoznačné jméno jen s rokem."""
     forms = {}
     for p in people.values():
         if "Žijící" in (p.get("note") or ""):
@@ -116,7 +116,7 @@ def autolink(md, people, places):
             ln = last[i] if i < len(last) else last[0]
             forms.setdefault(" ".join(fs + [ln]), set()).add(p["slug"])
     rx_people = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, forms), key=len, reverse=True)) + r")(?![\w-])") if forms else None
-    rx_places = [(re.compile(r"(?<![\w-])(?:" + pre + r")\w*"), url) for pre, url in places]
+    rx_places = [(re.compile(r"(?<![\w-])(?:" + pre + r")\w*"), url, name.split()) for pre, url, name in places]
 
     def year(slug):
         m = re.search(r"-(\d{4})$", slug)
@@ -143,10 +143,19 @@ def _autolink_line(line, linked, forms, rx_people, rx_places, year):
             slugs = {s for s in slugs if y and year(s) == y.group(1)}
         if len(slugs) == 1 and free(*m.span()):
             hits.append((m.start(), m.end(), f"/osoba/{slugs.pop()}/"))
-    for rx, url in rx_places:
+    for rx, url, words in rx_places:
         for m in rx.finditer(line):
             a = m.start() + (2 if re.match(r"[vzVZ] ", m.group(0)) else 0)
             b = a + len(m.group(0)[a - m.start():].rstrip(" .,;:)–-"))   # vzor typu „Petrovic[^k]“ bere i znak za slovem
+            i = next((j for j, w in enumerate(words) if line[a:a + 3].lower() == w[:3].lower()), 0)
+            for w in reversed(words[:i]):   # vzor jen na poslední slovo („Plzenec“): přiber „Starém“ před ním
+                p = re.search(r"(\w+)\s+$", line[:a])
+                if not (p and p.group(1)[:1].isupper() and p.group(1)[:3].lower() == w[:3].lower()):
+                    break
+                a = p.start(1)
+            p = re.search(r"(\w+)\s+$", line[:a])
+            if p and re.match(r"(Horn|Doln|Nov|Star|Mal|Velk|Česk|Němec|Hrub)", p.group(1)):
+                continue   # „Horní Sloupnice“ je jiná ves než Dolní Sloupnice
             if free(a, b) and not any(a < e and b > s for s, e, _ in hits):
                 hits.append((a, b, url))
                 break
@@ -603,7 +612,8 @@ def main():
 
     mista = jload("mista.json", {})
     place_links = [(mista[pl["name"]].get("re") or re.escape(pl["name"]),
-                    f"/stranka/{pl['page']}/" if os.path.exists(os.path.join(DATA, "stranky", pl["page"] + ".md")) else f"/misto/{pl['slug']}/")
+                    f"/stranka/{pl['page']}/" if os.path.exists(os.path.join(DATA, "stranky", pl["page"] + ".md")) else f"/misto/{pl['slug']}/",
+                    pl["name"])
                    for pl in places]
     for p in people.values():   # obec v příběhu osoby se dá prokliknout (první zmínka)
         if p["k"] in stories:
@@ -637,7 +647,7 @@ def main():
         text = open(path, encoding="utf-8-sig").read() if os.path.exists(path) else ""
         text = strip_comments(re.sub(r"^# .*\n", "", text, count=1))
         if src == "zajimavosti.md":
-            text = autolink(text, people, [(e.get("re") or re.escape(n), f"/stranka/{e.get('stranka', slugify(n))}/")
+            text = autolink(text, people, [(e.get("re") or re.escape(n), f"/stranka/{e.get('stranka', slugify(n))}/", n)
                                            for n, e in jload("mista.json", {}).items()
                                            if os.path.exists(os.path.join(DATA, "stranky", e.get("stranka", slugify(n)) + ".md"))])
         write(os.path.join(gen_dir, dst), text)
