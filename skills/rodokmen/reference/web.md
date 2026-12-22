@@ -2,7 +2,7 @@
 
 Web je statický (Astro + vyhledávání Pagefind), data bere z `data/` přes `tools/export_web.py`.
 Stránky: úvod (lákadlo, statistiky, zajímavosti, mapa, rody, vějíř), příběh, zajímavosti, rody, stránka rodu,
-mapa (OpenStreetMap), vějíř přes celou obrazovku s hledáním, seznam předků, zápisy (s výřezem, rámečkem, přepisem
+mapa (OpenStreetMap; název obce v bublině vede na stránku místa s časovou osou lidí a událostí v obci), vějíř přes celou obrazovku s hledáním, seznam předků, kalendář (kdo se v který den narodil, oženil nebo zemřel; bez žijících), zápisy (s výřezem, rámečkem, přepisem
 a překladem), stránka osoby, rodiny, „Co hledáme“, výzkumný deník, hledání.
 
 ## Příkazy (ve složce `web/`)
@@ -45,12 +45,30 @@ Náhled spouštěj na pozadí a uživateli pošli odkaz. Vzhled si ověř sám (
 - `pribeh`: `menu` a `tlacitko` pojmenuj podle hlavního rodu („Příběh Novákových“), `rod` = číslo rodu (8–15).
   Bez vyplněného `uvod` ukáže úvodní stránka aspoň název a `lead` příběhu. Viz `pribehy.md`.
 - Šablona `web.json` je prázdná – název nastav hned, jak znáš příjmení výchozí osoby (`kontrola.py` hlásí zbytky ukázky).
+- `puvodni_jmena`: `true` = jména osob na webu a ve vějíři v původních tvarech ze zápisů (pole `zap` v `osoby.py`,
+  „Catharina Nowakin / Kateřina Nováková“). Výchozí je dnešní spisovná podoba; původní tvar je pak jen řádkem na stránce osoby.
+- `vychozi_osoby`: rodokmen pro několik sourozenců, např. `{"jmena": ["Jana", "Petr", "Eva"], "kratce": "Jana a sourozenci"}` –
+  střed vějíře ukáže všechna jména na dva řádky, Statistiky u nulté generace `kratce`. Bez něj jen výchozí osoba.
 - `citlive_schvaleno`: seznam úryvků textu, které uživatel na webu schválil (např. `["oběsil se ve stodole"]`) –
   `kontrola.py` je pak nehlásí jako `CITLIVÉ`. Úryvek musí obsahovat hlášené slovo; když se text změní, hlásí se znovu.
 - `mapa_bez_obce_schvaleno`: čísla doložených předků, u kterých obec v zápisu nejde určit (nečitelná, zaniklá) –
   `kontrola.py` je pak nehlásí mezi předky bez obce na mapě, např. `[370, 586]`.
 - `mapa_fary`: mapa ukazuje jen obce, kde osoba sama žila. S `true` přidá i obce uvedené jako „fara …“ (kde byl křest nebo
   sňatek).
+
+## Stránky Statistiky a Domy
+- `zapisy_bez_osoby_schvaleno`: klíče zápisů, které záměrně necituje žádná osoba (místní událost, jmenovec pro srovnání) –
+  `kontrola.py` je pak nehlásí jako „necituje ho žádná osoba“.
+- **Statistiky** (`/statistiky/`, `tools/statistiky.py`): povolání, věk dožití a při sňatku, měsíce svateb, generační
+  odstup, místa narození, křestní jména, víra, zápisy podle druhu a archivu. Počítá se jen z faktů přímých předků –
+  čím jednotnější zápis faktů (`* 12. 3. 1873 Obec čp. 5`, `× …`, `† …`, řemeslo samostatně), tím lepší čísla.
+  Obec v přehledu míst odkazuje na stránku o obci (`data/stranky/`), jinak na její časovou osu; bez záznamu
+  v `mista.json` nebo při nejednoznačném jménu zůstane bez odkazu.
+- **Domy** (`/domy/`, `tools/domy_export.py`): mapa domů předků z výstupu skillu stare-adresy (viz `data.md` → `domy/`).
+  Podklad ČÚZK (mapa / letecký snímek), domy shluknuté podle obcí, barva podle rodu, v okénku lidé, kteří v domě
+  žili (přímí předci první, boční příbuzní s odkazem na kartičku u předka), výřez skici a jedna věta o jistotě polohy.
+  Na stránkách osob a zápisů jsou odkazy na domy. Výřezy skic na veřejném webu jen s citací archivu (podmínky
+  v návodu stare-adresy).
 
 ## Zveřejnění na Cloudflare (výchozí, zdarma)
 Nasazování i přenos jsou zdarma bez limitu; brána běží před každým souborem a to se počítá do 100 000 požadavků denně
@@ -117,7 +135,8 @@ Pro uživatele, kteří už web na Netlify mají. Bezplatný účet vystačí je
    (vypíše, jak ji vypnout) i web bez brány. Skončí-li chybou, oprav to a spusť `npm run overit` znovu.
 5. Ověř i sám: otevři adresu **v anonymním okně** → rodinná otázka, po správné odpovědi web.
    Přihlášení zajišťuje Netlify Edge Function `web/netlify/edge-functions/brana.js` (generuje ji export).
-Další aktualizace = jen `npm run nasadit`. Vlastní doménu lze nastavit v administraci Netlify.
+Další aktualizace = jen `npm run nasadit`. Tarif zdarma má měsíční kredity a každé nasazení je spotřebovává –
+nenasazuj po každé drobné změně, ale až na požádání uživatele (třeba po skončení kola hledání). Vlastní doménu lze nastavit v administraci Netlify.
 
 **Kredity Netlify (bezplatný účet):** 300 kreditů měsíčně, nepřevádějí se. Každé nasazení stojí 15 (nepovedené nic),
 1 GB přenosu 20 → asi 20 nasazení měsíčně, nebo méně, když rodina stahuje velké výřezy ze `zdroje/`. Po vyčerpání
@@ -156,10 +175,48 @@ zkus v `launch.json` `"runtimeExecutable": "node"` a `"runtimeArgs": ["web/node_
   v prohlížeči a ten to přes obyčejné http (mimo localhost) nedovolí – přihlášení by nefungovalo.
 - CapRover: `npm run deploy-caprover` (vyžaduje nainstalovaný a přihlášený `caprover` CLI).
 
+## Další stránky (volitelné)
+- **Samostatné stránky:** `data/stranky/<adresa>.md` → `/stranka/<adresa>/` (vzpomínky, přepis rodinné knihy, historie
+  obce). Hlavička: `title`, `lead`, `zpet` (seznam `[url, popis]` pro drobečkovou navigaci) a `trasy` (mapa cest:
+  `[{jmeno, barva, body: [{lat, lon, nazev, popis}]}]`). Obrázky do `dokumenty/stranky/<adresa>/` → na web se zkopírují samy.
+  Odkazy na ně z osob a rodů: `web.json` → `stranky_k_osobam` (`{"<číslo>": [[url, popis]]}`), `stranky_k_rodum`
+  (`{"<slug rodu>": [[url, popis]]}`); v Dokumentech `stranky_v_dokumentech` (`[[url, popis]]`) a u sady
+  `stranky_k_sadam` (`{"<sada>": "<adresa>"}`).
+- **Dokumenty:** položky `data/dokumenty.json` s polem `"sada"` (např. „Rodokmen od strýce“) se na stránce `/dokumenty/`
+  seskupí; menu „Dokumenty“ se ukáže, jakmile je nějaký dokument.
+- **Malované stromy:** karty v `data/strom_*.json` (přímá linie: `generace` s `muz`/`zena` a `dite`; vývod:
+  `"typ": "vyvod"` a `osoby` podle čísel), `pozadi` = obrázek stromu v `dokumenty/stromy/`, znaky obcí
+  v `dokumenty/stromy/erby/erby.json`. Kreslí `tools/stromy.sh` (potřebuje Inkscape, písmo Linux Libertine a ImageMagick)
+  do `web/public/stromy/`. Na web: `web.json` → `"stromy": [{"soubor": "strom_linie_novaku", "nazev": "…", "popis": "…"}]`
+  (a případně `"stromy_poznamka"` s licencemi znaků). Karty se píšou ručně – po změně dat zkontroluj, že sedí jména a roky.
+- **Obce:** každá obec z mapy má stránku `/misto/<obec>/` s časovou osou lidí a událostí (bez položky v menu); přehled
+  `/mista/` je odkazovaný z úvodu a mapy, obce rodu jsou na stránce rodu, obce osoby na stránce osoby.
+- **Obrázky a mapy v dobrém rozlišení:** cílem je kolem **4000 × 4000 bodů na celý obrázek** – to stačí; kde to nejde,
+  vezmi nejvyšší dostupné. Větší je zbytečně těžké pro soubor i web (z většího slepení zmenši). Fotky a skeny stahuj
+  jako soubor, ne náhled (z Commons soubor). **Zdroj u obrázku i faktu dej jako odkaz** přímo na stránku zdroje
+  (soubor na Commons, snímek v archivu, článek), ne jen název – čtenář ho ověří jedním klikem. Kde jde jen snímek obrazovky (např. archivní mapy ČÚZK), nesnímej zdálky:
+  přibliž tak, aby byla čísla domů čitelná, nasnímej překrývající se díly (okno např. 3000×2000, posun o známý počet
+  bodů, ovládací prvky skryj, překryv aspoň ~400 bodů) a slep je `python3 -I tools/slep_mapu.py dily.json mapa.png` – díly
+  zarovná podle obsahu (tažení myší v prohlížeči map posun nedodrží přesně); švy zkontroluj. Na stránce ji dej do
+  `<div class="mapa-cela"><figure>…</figure></div>` (přes celou šířku textu). Na stránku dej jednu celou mapu obce, ne výřezy vedle sebe. Čistou
+  slepenou mapu ulož do `dokumenty/` a kroužky a popisky domů kresli až do kopie – styl značek se pak dá změnit.
+  Klik na obrázek ho na webu ukáže velký v okně nad stránkou (druhý klik = skutečná velikost).
+- **Strom předků** `/strom/` (výchozí osoba vlevo, generace se rozbalují; šipky ← → posouvají strom do strany, posuvník je vždy vidět) – bez položky v menu, odkaz z vějíře a z Malovaných stromů.
+- **Vějíř** na webu kreslí až 13 generací (11.–13. v tenkých prstencích, čitelné po přiblížení).
+
 ## Úpravy vzhledu
 Styly `web/src/styles/global.css` (barvy v `:root`), rozložení `web/src/layouts/Base.astro`, stránky `web/src/pages/`.
 Barvy rodů jsou v `tools/export_web.py` (`LINE_COLORS`) a `tools/fan_chart.py` (`BASE`). Upravuj jen na přání uživatele
 a po úpravě zkontroluj web na mobilu i počítači.
+
+## Vějíř na webu – plynulý posun a přibližování
+Stránka `/vejir/` je jedno SVG; u velkého vějíře (stovky jmen) by se při posunu a přibližování sekalo. Proto má
+hardwarovou akceleraci jako mapové aplikace (`web/src/lib/fanview.ts`, výpočty a testy v `fanmath.ts`): během pohybu
+grafická karta posouvá připravený obraz, po zastavení se dokreslí ostrý výřez v rozlišení obrazovky.
+- Výchozí `auto`: zapne se jen u velkých vějířů (od `AUTO_MIN_TEXTS` textů), malý vějíř (5–7 generací) jede bez ní.
+- Vynutit: `data/web.json` → `"vejir": { "akcelerace": true }` nebo `false`, pak `npm run data && npm run build`.
+- Vyzkoušet bez přestavění webu: adresa `/vejir/?akcelerace=1`, `=0` nebo `=auto`.
+- Testy výpočtů: ve `web/` `npm test`.
 
 ## Vějíř jako plakát
 `python3 -I tools/fan_chart.py vystupy/` → SVG a HTML (a PNG, je-li nainstalovaný Google Chrome, na Windows i Microsoft Edge) k tisku.
@@ -185,7 +242,8 @@ o každém souboru a vypíše seznam:
 - **Přepsáno, původní verze v záloze**: projekt ze starší verze bez `.skill_sablona/`. Upravené soubory nahradila nová
   verze a původní jsou v `pracovni/zaloha_<datum>/puvodni/`; vlastní úpravy z nich převezmi (porovnej soubory).
 
-Odkaz (symlink, junction) ve `web/`, `tools/`, `.skill_sablona/` nebo `pracovni/`, který vede mimo projekt, a odkaz
+Složka `pracovni/` smí být odkaz na jiný disk (kvůli místu), zálohy se zapíšou tam.
+Odkaz (symlink, junction) ve `web/`, `tools/`, `.skill_sablona/` nebo uvnitř `pracovni/`, který vede mimo projekt, a odkaz
 nebo složku na místě zálohy skript odmítne s hláškou POZOR a soubory za nimi přeskočí (bez zálohy nic nepřepíše).
 
 `web/package-lock.json` (mění ho `npm install`) se neslučuje: změnila-li ho šablona, vezme se nový a starý jde do zálohy.

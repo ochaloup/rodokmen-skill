@@ -28,12 +28,19 @@ P = {
 ```
 - `n` jméno (ženy rodným příjmením), `y` roky pro přehledy (`"* 1895"`, `"1890–1944"`, `"asi 1720–1785"`, `"1680 – před 1740"`,
   `"† 1940"` když známe jen úmrtí; jen odhad narození `"* asi 1700"`; nic nevíme → `""`). Odhad („asi“) se na webu ukáže jako ≈.
+- `zap` (volitelné) – tvary jména, jak stojí v zápisech: `zap=["Catharina Nowakin", "Kateřina Nováková"]`.
+  Na stránce osoby se ukážou jako „V zápisech zapsána jako …“; s `"puvodni_jmena": true` ve `web.json` se jimi osoba
+  i jmenuje (web, vějíř, mapa domů, statistiky). Adresa stránky zůstává podle `n`.
 - `f` fakta: začínají `*` (narození), `×` (sňatek), `†` (úmrtí) nebo jsou volný text (řemeslo, bydliště).
   Názvy obcí ve faktech používá mapa (`mista.json` → `re`).
   Tvar: **`značka datum místo [čp. N], doplněk (poznámka)`** – doplněk vždy **za čárkou**: u sňatku partner
   (`× 1919 Ústí nad Orlicí, Josefa Pokorná`, bez místa `× 1919 Josefa Pokorná`, další údaj za další čárkou
-  `…, Josefa Pokorná, vdova`), u úmrtí příčina **vždy s „příčina:“** (`† 1850 Holice, příčina: cholera` – jen tak ji export GEDCOM dá do příčiny úmrtí, jiný doplněk jako věk je poznámka), u narození třeba `* 1890 Holice, nemanželský`.
+  `…, Josefa Pokorná, vdova`), u úmrtí příčina **vždy s „příčina:“** (`† 1850 Holice, příčina: cholera` – jen tak ji export GEDCOM dá do příčiny úmrtí, jiný doplněk jako věk je poznámka), u narození třeba `* 1890 Holice, nemanželský`. Nesezdaní rodiče: fakt bez „×“ se slovem „nesezdán“ a jménem
+  partnera (`nesezdán, Anna Nováková`) – fakt s „×“ by web i export GEDCOM vzaly jako sňatek.
   Poznámka ke zdroji do závorky. Bez čárky export GEDCOM u obce mimo `mista.json` nepozná, kde obec končí.
+  Piš jednotně, ať z faktů jde strojově skládat životní osa, domy a povolání: **dům vždy „Obec čp. N“**
+  („1930 rolník, majitel domu Holice čp. 57“; samotné „čp. N“ se vztáhne k poslední zmíněné obci), **rok nebo datum
+  na začátek** („1869 hospodář v čp. 16“) a **povolání vlastní, v 1. pádu** („sedlák“, „služebná“ – ne „dcera sedláka“).
   Starší zápisy bez čárky `kontrola.py` vypíše s opravou. Sňatek jmenuje partnera; `kontrola.py` hlásí, když žádný sňatek nejmenuje osobu
   na sousedním čísle (manžel 2k, manželka 2k+1, i přes `SAME`). U `doc` hlásí `čp.`, které není v žádném citovaném
   zápisu (`shrnuti`, přepis) jako číslo domu (`čp. 23`, `No 23`, `N. 23`, `[Dům] 23`, `z Ostřetína 23`; datum, věk ani
@@ -43,11 +50,19 @@ P = {
   povolání): **rok nebo datum na začátek** („1869 hospodář v čp. 16“), **dům „Obec čp. N“** („1930 rolník, majitel
   domu Holice čp. 57“; samotné „čp. N“ patří k obci, kterou fakt zmiňuje jako poslední) a **povolání vlastní,
   v 1. pádu** („sedlák“, „služebná“ – ne „dcera sedláka“).
+  Datum piš hned za značku (`"* 14. 2. 1890 Holice"`, `"× 3/1867"`, `"† asi 1785"`, `"† před 1740"`): podle jeho
+  přesnosti hlídá `kontrola.py` časovou návaznost (otec zemřel dřív, než se dítě mohlo narodit, matce by bylo 12 let…).
+  Celé datum pozná víc než jen rok, „asi“ počítá s tolerancí ±5 let a hlásí se jen rozpor, který platí pro všechna možná data.
 - `ged`, `uid` – ID osoby v původním stromu (GEDCOM z MyHeritage…) a jeho `_UID`; doplňuje `ged_import.py`
   (`--osoby`, `--ged-id`) nebo `zapis.py ged`, ručně je neměň.
 - `r` klíče zápisů ze `zaznamy.json`; přidávej je `python3 -I tools/zapis.py odkaz <číslo> <klíč> [<klíč> …]` (u `SIDE`
   místo čísla část jména) – nástroj zachová zbytek souboru a ověří, že zápis existuje. `st` viz `matriky.md`: `doc` přečteno v matrice, `prob` pravděpodobné,
   `fam` od rodiny (i strom, který si rodina vede sama, např. GEDCOM z jejího MyHeritage), `mh` cizí strom z internetu, `unk`.
+- `overeno` (nepovinné) – neobvyklý údaj, který jsi ověřil(a), a varování časové návaznosti u téže osoby
+  (u pravidel o rodičích a dítěti u dítěte) pak zmizí z `kontrola.py` i z webu:
+  `overeno={"vek-matky": "věk 51 let potvrzuje křest i úmrtí matky"}`. Klíče: `umrti-pred-narozenim`, `snatek-mlady`,
+  `snatek-po-umrti`, `otec-zemrel`, `matka-zemrela`, `vek-matky`, `vek-otce` – `kontrola.py` u každého upozornění
+  vypíše, co přesně doplnit. Důvod piš vždy, ať je za rok jasné, proč to platí.
 - `LINES = {8: ("Novákové", "Kováři z Holic…"), …}` – jen čísla 8–15; název rodu = příjmení v množném čísle. Vyplň hned, jak znáš pradědečka nebo prababičku – bez LINES web neukáže rody a nepřijde rada k příběhu.
 - `SIDE` – sourozenci a další příbuzní: `dict(k=<číslo předka>, n="Josef Novák (1865–1920)", t="text", r=[klíče])`.
   Nedoloženou samostatnou rodinu nepřipojuj do hlavního stromu; jako `SIDE` ji veď jen jako výslovně označenou stopu
@@ -56,6 +71,9 @@ P = {
   Jde na web – nepiš sem citlivé věci (příčiny úmrtí, rodinné spory) bez souhlasu.
 - `HYPOTEZY` – `dict(rod=8, nadpis="…", text="…", polozky=[("jméno", "text")], zaznamy=[klíče])` → stránka rodu.
 - `SAME = {350: 140}` – předek, který je v rodokmenu dvakrát (alias → hlavní číslo; alias v `P` může mít `f=["TÁŽ OSOBA jako 140"]`).
+- **Úprava skriptem:** `str.replace` na celém `osoby.py` zasáhne i jinou osobu se stejným textem (jmenovec, stejný fakt)
+  a potichu nic nezmění, když hledaný text v souboru není. Nahrazuj jen uvnitř řádku osoby (začíná `    <číslo>: dict(`)
+  a každou změnu ověř (počet nahrazení = 1); `kontrola.py` takovou chybu nepozná.
 
 ## `zaznamy.json` – zápisy
 ```json
@@ -113,7 +131,14 @@ Zapisuje `ramecek.py`. Rámeček má obepnout celý čtený zápis (ne jen jmén
 `{"Holice": {"re": "Holic", "dotaz": "Holice, Česko", "lat": 50.066, "lon": 15.986}}` – `re` je regulární výraz hledaný
 ve faktech osob (kmen slova, aby sedělo skloňování: „Holic“ najde Holice i v Holicích). Spravuje `mista.py`.
 Pozor na kolize (Hradec Králové × Nový Hradec Králové – použij `(?<!Nový )Hradec`; krátká jména jako `\bBuku?\b`).
-Hypotéza: `"hypoteza": true, "rod": 8`. Když OpenStreetMap obec nenajde („Žár“, malé osady), zkus třetí parametr – dotaz: `mista.py pridej "Žár" "Žár" "Žár, Zdíkov, okres Prachatice"`
+Do časové osy obce se počítají jen vlastní události osoby: zmínka v úseku faktu s kmotrem, svědkem nebo porodní
+bábou (od posledního „;“ nebo „(“) se nepočítá – původ kmotra piš proto do závorky nebo za středník.
+Stránka obce (`data/stranky/<adresa>.md`) se ukáže na stránce místa, když se adresa shoduje s názvem obce bez
+diakritiky; jinak ji zadej polem `"stranka": "<adresa>"`.
+Hypotéza: `"hypoteza": true, "rod": 8`. Zkratky obce, které se objevují ve faktech nebo souhrnech zápisů
+(„HL čp. 12“), přidej jako `"zkratky": ["HL"]` – použije je stránka Domy. Stránka Domy bere vzory `re` z `mista.json`
+přednostně, i k rozhodnutí, co je táž obec (vzor „Řetov“ spojí Řetovou i Velkou Řetovou) – u stejnojmenných
+obcí (Lhota × Dolní Lhota) proto vzor zúži, jinak se domy obou obcí slijí. Když OpenStreetMap obec nenajde („Žár“, malé osady), zkus třetí parametr – dotaz: `mista.py pridej "Žár" "Žár" "Žár, Zdíkov, okres Prachatice"`
 nebo dotaz s větší obcí či okresem. U **víceznačných názvů** (Podolí, Dub, Lhota) vezme OpenStreetMap kteroukoli ves
 („Podolí, Česko“ = Podolí u Brna) – v posledním sloupci výpisu zkontroluj okres a dej dotaz se sousední obcí
 (`mista.py pridej "Podolí" "Podol" "Podolí, Odlochovice"`). Místopis nejlíp zná rodina – když si nejsi jistý, zeptej se.
@@ -121,6 +146,12 @@ nebo dotaz s větší obcí či okresem. U **víceznačných názvů** (Podolí,
 víc než 50 km od všech ostatních míst projektu (nejspíš jiná obec stejného jména). Kontrola mapy (`kontrola.py`) u
 předků bez obce vypíše v hranatých závorkách slova z faktů, která vypadají jako obec. Když je obec v `mista.json`,
 jen ji výraz `re` nechytí ve skloňovaném tvaru („v Přesece“ × `Přesek`) – uprav výraz (`Přese?[kc]`).
+
+## `domy/` – domy předků na mapě (volitelné)
+`data/domy/domy.geojson` a `data/domy/vyrezy/` jsou výstup skillu **stare-adresy** (https://github.com/barasoukup/stare-adresy, `mapa.py`, polohy domů „obec čp.“
+podle stabilního katastru). Export z nich udělá stránku `/domy/` a propojí domy s osobami a zápisy podle zmínek
+„Obec čp. N“ ve faktech, poznámkách, `SIDE` a souhrnech zápisů. Adresy, které na mapě chybí, zapíše do
+`data/domy/chybi.txt` – podklad pro další kolo geokódování. Bez `domy.geojson` se stránka v menu neukáže.
 
 ## `dokumenty.json` – rodinné fotky a dokumenty na webu
 `[{"img": "foto_svatba_1919", "popis": "Svatba Jana a Josefy, Holice 1919.", "osoby": [8, 9]}]` – `popis` je na webu
@@ -141,8 +172,10 @@ Viz `web.md`.
 - `archivni_dotazy.md`, `udaje_od_rodiny.md` – volný text.
 
 ## Odkazy na osoby (slug)
-Slug = jméno bez diakritiky + rok, např. `jan-novak-1890`; při kolizi přidá číslo osoby. Přesné slugy po `npm run data`
-v `web/src/data/site.json` (`people`). Při přejmenování osoby se slug změní – oprav odkazy v textech.
+Slug = jméno bez diakritiky + rok, např. `jan-novak-1890`; při kolizi přidá číslo osoby. Jednou přidělený slug drží
+`data/adresy.json` (číslo osoby → slug, vznikne při prvním `npm run data`), takže ho nezmění jmenovec ani doplněný rok
+a adresa smazané osoby se nikomu jinému nepřidělí. Po přejmenování osoby zůstává starý slug (export na to upozorní);
+nový dostane po smazání jejího řádku v `adresy.json` – pak oprav odkazy v textech.
 Při přečíslování předků promítni změny do `SIDE.k`, klíčů `LINES`, číselných odkazů v `web.json` i odkazů na osoby
 v příbězích; potom spusť kontrolu a znovu vytvoř web.
 

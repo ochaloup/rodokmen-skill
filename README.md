@@ -11,7 +11,7 @@ Vznikl při skutečném hledání předků jedné rodiny.
 
 **Autor a správce:** Jindřich Šaršon ([sarsonj@gmail.com](mailto:sarsonj@gmail.com), [GitHub](https://github.com/sarsonj))
 
-**Aktuální verze: 0.13.1 (vydána 22. 12. 2026).** Skill se průběžně vyvíjí – opravuji chyby a doplňuji postupy pro další archivy
+**Aktuální verze: 0.13.1-a (vydána 22. 12. 2026; úprava forku nad 0.13.1).** Skill se průběžně vyvíjí – opravuji chyby a doplňuji postupy pro další archivy
 podle toho, na co narazíte vy. Jak aktualizovat, najdete v části [Aktualizace](#aktualizace), přehled změn
 po verzích v [CHANGELOG.md](CHANGELOG.md).
 
@@ -71,7 +71,7 @@ s přepisem a překladem, „Co hledáme“ a deník hledání. **[Podívejte se
 AI se vyvíjí rychle a za pár měsíců může skill dávat lepší, nebo jen jiné výsledky. Proto je tu uvedeno, s čím byl
 vyzkoušený.
 
-- **Stav k 22. 12. 2026 (verze 0.13.1):** v Claude Code používejte jako hlavní model **Claude Opus 5.6**, staré písmo
+- **Stav k 22. 12. 2026 (verze 0.13.1-a):** v Claude Code používejte jako hlavní model **Claude Opus 5.6**, staré písmo
   čte výrazně lépe než předchozí Opus 5.5. Pomocníci, kteří hledají a čtou matriky jako první, běží na
   **Claude Sonnet 5.6**. Každý jejich nález pak hlavní model ověřuje na snímku.
 - **V Codexu** (zkušebně) doporučuji na čtení matrik model **GPT-6.3-Astra**.
@@ -139,6 +139,14 @@ skills/rodokmen/
                      (spojování záznamů, mrtvé body, prameny mimo ČR), formát dat, web, soukromí
   tools/             nástroje v Pythonu (ARON, výřezy, rámečky, mapa, kontrola dat, export do webu, vějíř)
   template/          šablona projektu: prázdná data, ukázková rodina, web (Astro)
+skills/rodokmen-badatelna/
+                     živá podpora v knihovně a archivu: fotky z mobilu hned přečte a poradí, co fotit dál
+skills/rodokmen-podcast/
+                     rodinný podcast (zkušební 0.2): rešerše, návrh řady dílů a podrobný sumář, ze kterého jiný model napíše scénář;
+                     na zkoušku umí rychlou ukázku, jeden krátký díl
+skills/rodokmen-animace/
+                     krátký kreslený film k dílu podcastu (zkušební 0.1): scénář s vtipem od Fable, kresba SVG,
+                     časování podle namluveného hlasu, titulky, úvodní pohlednice a závěr se zdroji, MP4
 .claude-plugin/      instalace jako plugin
 ```
 
@@ -205,7 +213,7 @@ tady v repozitáři.
   v `.claude/settings.json` zakázané přímé `curl` a `wget`, stahuje se jen přes brzdu.
 - **Kam skripty sahají:** zapisují do složky projektu rodokmenu (stažené snímky, mezivýsledky, web).
   Výjimkou jsou dočasné soubory systému, stav brzdy (pár malých souborů v `~/.cache/rodokmen_slusne`, na Windows
-  v `%LOCALAPPDATA%`), mezipaměť stažených snímků (`~/.cache/rodokmen_snimky`, nejvýš 5 GB, lze kdykoli smazat),
+  v `%LOCALAPPDATA%`), mezipaměť stažených snímků (`~/.cache/rodokmen_snimky`, nejvýš 5 GB – jinak `RODOKMEN_SNIMKY_GB`, `0` = nikdy nemazat; lze kdykoli smazat),
   složka `~/.rodokmen_sdilene` (co Claude zjistil o farách a knihách a vaše souhlasy s podmínkami portálů; tu nemažte),
   npm při instalaci webu a přihlášení nástroje pro nasazení (Cloudflare, Netlify, CapRover), pokud web zveřejňujete. Mimo
   projekt nic nemažou ani nepřepisují – kromě nejdéle nepoužitých snímků ve vlastní mezipaměti nad limitem.

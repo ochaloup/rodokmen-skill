@@ -89,5 +89,19 @@ check("zkrácený uložený dřív: smazán a stažen znovu (pak už z disku)", 
       and cache.cely_soubor(stary))
 s.shutdown()
 
+puvodni_limit = cache.LIMIT
+try:
+    cache.LIMIT = 0
+    cache.uklid()
+    check("RODOKMEN_SNIMKY_GB=0: úklid nic nesmaže", cache.cely_soubor(stary))
+    cache.LIMIT = 1
+    cache.uklid()
+    check("limit 1 bajt: úklid smaže", not os.path.exists(stary))
+finally:
+    cache.LIMIT = puvodni_limit
+r = subprocess.run([sys.executable, "-I", os.path.join(TOOLS, "cache.py"), "stav"],
+                   env={**env, "RODOKMEN_SNIMKY_GB": "0"}, capture_output=True, text=True, timeout=60)
+check("stav: cesta a „bez limitu“", env["RODOKMEN_SNIMKY"] in r.stdout and "bez limitu" in r.stdout, r.stdout + r.stderr)
+
 print(f"\n{sum(vysledky)} z {len(vysledky)} správně")
 sys.exit(0 if all(vysledky) else 1)

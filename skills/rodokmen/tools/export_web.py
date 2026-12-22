@@ -67,6 +67,118 @@ def strip_comments(md):
     return re.sub(r"<!--.*?-->\n?", "", md, flags=re.S)
 
 
+def _decline(word, sex, surname):
+    """Tvary slova v 1.–5. pádu (nom, gen, dat, akuz, instr); jednoduchá pravidla pro česká jména."""
+    w = word
+    if sex == "F":
+        if surname and w.endswith("á"):
+            return [w, w[:-1] + "é", w[:-1] + "é", w[:-1] + "ou", w[:-1] + "ou"]
+        if w.endswith("ie"):
+            return [w, w, w[:-1] + "i", w[:-1] + "i", w[:-1] + "í"]
+        if w.endswith("a"):
+            st = w[:-1]
+            dat = {"k": st[:-1] + "ce", "h": st[:-1] + "ze", "r": st[:-1] + "ře", "g": st[:-1] + "ze", "ch": st[:-2] + "še"}
+            d = next((v for k, v in dat.items() if st.endswith(k)), None) or (st + "ě" if st[-1:] in "dtnbpfvm" else st + "e")
+            gen = st + ("i" if st[-1:] in "jščřžcď" else "y")
+            return [w, gen, d, st + "u", st + "ou"]
+        return [w]
+    if surname and w.endswith(("ý", "í")):
+        st = w[:-1]
+        return [w, st + "ého", st + "ému", st + "ého", st + "ým"] if w.endswith("ý") else [w, w + "ho", w + "mu", w + "ho", w + "m"]
+    if w == "Jiří":
+        return [w, "Jiřího", "Jiřímu", "Jiřího", "Jiřím"]
+    if w.endswith("a"):
+        st = w[:-1]
+        return [w, st + "y", st + "ovi", st + "u", st + "ou"]
+    if w.endswith(("ek", "el", "ec")) and len(w) > 3:
+        st = w[:-2] + w[-1]
+        if w.endswith("ec"):
+            st = w[:-2] + "c"
+        return [w, st + ("e" if w.endswith("ec") else "a"), st + "ovi", st + ("e" if w.endswith("ec") else "a"), st + "em"]
+    soft = w[-1:] in "jščřžcťňď" or w.endswith("ě")
+    end = "e" if soft else "a"
+    return [w, w + end, w + "ovi", w + end, w + "em"]
+
+
+def autolink(md, people, places):
+    """Doplní odkazy na osoby a obce do textu zajímavostí (první zmínka v každém oddíle, nejednoznačné jméno jen s rokem)."""
+    forms = {}
+    for p in people.values():
+        if "Žijící" in (p.get("note") or ""):
+            continue
+        parts = re.sub(r"\s*\(.*?\)", "", p["name"]).split()
+        if len(parts) < 2 or not p.get("sex"):
+            continue
+        firsts = [_decline(f, p["sex"], False) for f in parts[:-1]]
+        last = _decline(parts[-1], p["sex"], True)
+        for i in range(5):
+            fs = [f[i] if i < len(f) else f[0] for f in firsts]
+            ln = last[i] if i < len(last) else last[0]
+            forms.setdefault(" ".join(fs + [ln]), set()).add(p["slug"])
+    rx_people = re.compile(r"(?<![\w-])(" + "|".join(sorted(map(re.escape, forms), key=len, reverse=True)) + r")(?![\w-])")
+    rx_places = [(re.compile(r"(?<![\w-])(?:" + pre + r")\w*"), page) for pre, page in places]
+
+    def year(slug):
+        m = re.search(r"-(\d{4})$", slug)
+        return m.group(1) if m else None
+
+    out = []
+    for sec in re.split(r"(?m)^(?=## )", md):
+        linked = set(re.findall(r"\]\((/(?:osoba|stranka)/[^)]+?)/?\)", sec))
+        linked = {u.rstrip("/") + "/" for u in linked}
+        out.append("\n".join(_autolink_line(l, linked, forms, rx_people, rx_places, year) for l in sec.split("\n")))
+    return "".join(out)
+
+
+def _autolink_line(line, linked, forms, rx_people, rx_places, year):
+    if line.startswith("#"):
+        return line
+    protected = [m.span() for m in re.finditer(r"\[[^\]]*\]\([^)]*\)|`[^`]*`|<[^>]+>", line)]
+    free = lambda a, b: all(b <= s or a >= e for s, e in protected)
+    hits = []
+    for m in rx_people.finditer(line):
+        slugs = forms[m.group(1)]
+        if len(slugs) > 1:
+            y = re.match(r"\s*\((?:\*\s*)?(\d{4})", line[m.end():])
+            slugs = {s for s in slugs if y and year(s) == y.group(1)}
+        if len(slugs) == 1 and free(*m.span()):
+            hits.append((m.start(), m.end(), f"/osoba/{slugs.pop()}/"))
+    for rx, page in rx_places:
+        for m in rx.finditer(line):
+            a = m.start() + (2 if re.match(r"[vzVZ] ", m.group(0)) else 0)
+            if free(a, m.end()) and not any(a < e and m.end() > s for s, e, _ in hits):
+                hits.append((a, m.end(), f"/stranka/{page}/"))
+                break
+    keep = []
+    for s, e, url in sorted(hits):
+        if url not in linked:
+            linked.add(url)
+            keep.append((s, e, url))
+    for s, e, url in reversed(keep):
+        line = line[:s] + f"[{line[s:e]}]({url})" + line[e:]
+    return line
+
+
+def person_stories():
+    """data/pribehy_osob.md: oddíly „## <Kekulé číslo> Jméno“ → {číslo: (markdown, html)}."""
+    path = os.path.join(DATA, "pribehy_osob.md")
+    if not os.path.exists(path):
+        return {}
+    parts = re.split(r"^## +(\d+)\b[^\n]*\n", re.sub(r"<!--.*?-->", "", open(path, encoding="utf-8").read(), flags=re.S), flags=re.M)
+    out = {}
+    for k, body in zip(parts[1::2], parts[2::2]):
+        paras = [p.strip() for p in re.split(r"\n\s*\n", body.strip()) if p.strip()]
+        if not paras:
+            continue
+        def inline(t):
+            t = html.escape(t, quote=False)
+            t = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', t)
+            t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+            return re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<em>\1</em>", t)
+        out[int(k)] = (body, "".join(f"<p>{inline(' '.join(p.split()))}</p>" for p in paras))
+    return out
+
+
 def slugify(text):
     t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
@@ -77,6 +189,35 @@ def norm_answer(text):
     t = unicodedata.normalize("NFD", text)
     t = "".join(c for c in t if not unicodedata.combining(c)).lower()
     return re.sub(r"[^a-z0-9]", "", t)
+
+
+def life(y):
+    """Roky narození a úmrtí pro časovou osu („1820–1886“ → (1820, 1886), „* 1955“ → (1955, None))."""
+    y = (y or "").strip()
+    ys = [int(v) for v in re.findall(r"\d{4}", y)]
+    if not ys:
+        return None, None
+    if y.startswith("*"):
+        return ys[0], None
+    if y.startswith("†"):
+        return None, ys[0]
+    return ys[0], ys[1] if len(ys) > 1 else None
+
+
+def vlastni_zminka(rx, fact):
+    """Najde místo ve faktu osoby, ne jen v původu kmotra, svědka nebo porodní báby."""
+    for m in rx.finditer(fact):
+        usek = fact[:m.start()]
+        usek = usek[max(usek.rfind(";"), usek.rfind("(")) + 1:]
+        if not re.search(r"kmot|svěd|porodní bá", usek, re.I):
+            return True
+    return False
+
+
+def place_event(fact):
+    """Událost z údaje osoby: značka (* × † nebo ·), rok a text."""
+    yr = re.search(r"\b1[4-9]\d\d\b|\b20[0-2]\d\b", fact)
+    return dict(sign=fact[0] if fact[:1] in "*×†" else "·", year=int(yr.group()) if yr else None, text=fact)
 
 
 def years(y):
@@ -188,6 +329,35 @@ def draw_boxes(src, dst, boxes, small):
     return True
 
 
+def stable_slugs(P, SAME):
+    """Adresy osob {číslo: slug}; jednou přidělenou adresu drží data/adresy.json, ať staré odkazy nevedou jinam."""
+    path = os.path.join(DATA, "adresy.json")
+    stored = {int(k): v for k, v in jload("adresy.json", {}).items()}
+    people = [k for k in sorted(P) if not placeholder(P[k]) and k not in SAME]
+    slugs, used = {}, set(stored.values())
+    for k in people:
+        if k in stored:
+            slugs[k] = stored[k]
+            base = slugify(P[k]["n"])
+            if base and not stored[k].startswith(base):
+                print(f"Pozn.: osoba {k} ({P[k]['n']}) má dál adresu /osoba/{stored[k]}/ – novou dostane po smazání "
+                      f"řádku \"{k}\" v data/adresy.json (staré odkazy pak oprav)")
+    for k in people:
+        if k in slugs:
+            continue
+        p = P[k]
+        yv = (p.get("y") or "").strip()
+        ys = [] if yv.startswith(("?", "†")) else re.findall(r"\d{4}", yv)   # rok úmrtí do adresy nedávat
+        s = slugify(p["n"] + (" " + ys[0] if ys else ""))
+        if s in used or not s:
+            s = f"{s}-{k}"
+        used.add(s)
+        slugs[k] = stored[k] = s
+    if stored != {int(k): v for k, v in jload("adresy.json", {}).items()}:
+        write(path, json.dumps({str(k): v for k, v in sorted(stored.items())}, ensure_ascii=False, indent=1) + "\n")
+    return slugs
+
+
 def write(path, text):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
@@ -277,6 +447,9 @@ def main():
         sys.exit("V data/osoby.py chybí výchozí osoba (číslo 1).")
     SAME = ns["SAME"]                       # alias Kekulé → kanonické Kekulé (předek v rodokmenu vícekrát)
     cfg = jload("web.json", {})
+    # web.json "puvodni_jmena": true → jméno osoby v původních tvarech ze zápisů (pole zap v osoby.py, „Nowakin / Nováková“);
+    # jinak dnešní podoba n. Adresa stránky (slug) je vždy podle n.
+    puvodni = lambda p: " / ".join(p["zap"]) if cfg.get("puvodni_jmena") and p.get("zap") else p["n"]
     login = cfg.get("prihlaseni") or {}
     if "--nasazeni" in sys.argv and not norm_answer(str(login.get("odpoved", ""))) and not login.get("otevreny"):
         if str(login.get("odpoved", "")).strip():
@@ -286,19 +459,9 @@ def main():
                  "Nastavte prihlaseni.odpoved, nebo (jen když to opravdu chcete) prihlaseni.otevreny: true.")
     docs_cfg = jload("dokumenty.json", [])
     recs = {r["key"]: r for r in record_rows()}
+    stories = person_stories()
 
-    slugs, used = {}, set()
-    for k in sorted(P):
-        p = P[k]
-        if placeholder(p) or k in SAME:
-            continue
-        yv = (p.get("y") or "").strip()
-        ys = [] if yv.startswith(("?", "†")) else re.findall(r"\d{4}", yv)   # rok úmrtí do adresy nedávat
-        s = slugify(p["n"] + (" " + ys[0] if ys else ""))
-        if s in used or not s:
-            s = f"{s}-{k}"
-        used.add(s)
-        slugs[k] = s
+    slugs = stable_slugs(P, SAME)
     for a, c in list(SAME.items()):
         if c not in slugs:   # hlavní osoba je zástupná (bez jména) nebo chybí – alias nemá kam ukazovat
             print(f"POZOR: SAME {a} -> {c} – osoba {c} je zástupná nebo chybí, alias vynechávám (oprav data/osoby.py)")
@@ -322,15 +485,16 @@ def main():
             path.append(slugs.get(c))
             c //= 2
         people[slugs[k]] = dict(
-            k=k, slug=slugs[k], name=p["n"], y=p.get("y", ""), years=years(p.get("y")), st=p.get("st", "unk"),
+            k=k, slug=slugs[k], name=puvodni(p), modern=p["n"], zap=p.get("zap", []), y=p.get("y", ""), years=years(p.get("y")), st=p.get("st", "unk"),
             status=STATUS.get(p.get("st"), ""), gen=gen(k), sex="M" if k == 1 and p.get("sex", "M") == "M" or k > 1 and k % 2 == 0 else "F",
-            rel=relation(k), line=line_of(k), facts=p.get("f", []), note=p.get("note", ""), records=[r for r in p.get("r", []) if r in recs],
+            rel=relation(k), line=line_of(k), facts=p.get("f", []), note=p.get("note", ""),
+            story=stories.get(k, ("", ""))[1], records=[r for r in p.get("r", []) if r in recs],
             father=slugs.get(2 * k), mother=slugs.get(2 * k + 1),
             fatherUnknown=(2 * k in P and placeholder(P[2 * k])), motherUnknown=(2 * k + 1 in P and placeholder(P[2 * k + 1])),
             child=slugs.get(k // 2) if k > 1 else None, spouse=slugs.get(k ^ 1) if k > 1 else None,
             family=None, ownFamily=None, path=path,
             side=[dict(name=s["n"], text=s.get("t", ""), records=[r for r in s.get("r", []) if r in recs]) for s in SIDE if s["k"] == k],
-            docs=[dict(img=d["img"], caption=d.get("popis", "")) for d in docs_cfg if k in d.get("osoby", [])],
+            docs=[dict(img=d["img"], caption=d.get("popis", ""), set=d.get("sada", "")) for d in docs_cfg if k in d.get("osoby", [])],
             children=[slugs[c] for c in [k // 2] + [a // 2 for a in aliases_of.get(k, [])] if k > 1 and c in slugs],
             also=[dict(k=a, rel=relation(a), line=line_of(a), child=slugs.get(a // 2)) for a in aliases_of.get(k, [])],
         )
@@ -348,7 +512,13 @@ def main():
         fid = "-a-".join(x for x in (fs, ms) if x) if fs and ms else (fs or ms) + "-rodina"
         surname = ((P[m]["n"].split() or [""])[-1] if m in P else "").strip("()?")   # i zástupná matka bez jména
         mfacts = [x for x in P.get(f, {}).get("f", []) + P.get(m, {}).get("f", []) if x.startswith("×")]
-        marriage = [x for x in mfacts if surname and surname[:5] in x] or mfacts
+        nesezdani = [x for x in P.get(f, {}).get("f", []) + P.get(m, {}).get("f", []) if "nesezdán" in x and not x.startswith("×")]
+        fsur = ((P[f]["n"].split() or [""])[-1] if f in P else "").strip("()?")
+        mfirst = (P[m]["n"].split() or [""])[0] if m in P else ""
+        jmenuje = [x for x in mfacts if (x in P.get(m, {}).get("f", []) and fsur and fsur[:5] in x)
+                   or (x in P.get(f, {}).get("f", []) and mfirst and mfirst[:4] in x)]
+        marriage = nesezdani or [x for x in mfacts if surname and surname[:5] in x] or jmenuje \
+            or [x for x in mfacts if not re.match(r"×\s*\d\)", x)]
         frec = P.get(f, {}).get("r", []) + P.get(m, {}).get("r", [])
         child_rec = [r for r in P[k].get("r", []) if r in recs and recs[r]["kind"] == "N"]
         rlist = [r for r in dict.fromkeys(frec) if r in recs and recs[r]["kind"] == "O"] + child_rec
@@ -405,7 +575,7 @@ def main():
         if "lat" not in e:
             continue
         rx = re.compile(e.get("re") or re.escape(name))
-        hits = [p for p in people.values() if zil_v(vlastni_text(p["facts"], p["sex"] == "M"), rx, cfg.get("mapa_fary") is True)]
+        hits = [p for p in people.values() if zil_v(vlastni_text(p["facts"], p["sex"] == "M"), rx, cfg.get("mapa_fary") is True) and any(vlastni_zminka(rx, f) for f in p["facts"])]
         byline = {}
         for p in sorted(hits, key=lambda p: p["k"]):
             byline.setdefault(p["line"] or 0, []).append(p["slug"])
@@ -414,8 +584,15 @@ def main():
         if not byline:
             continue
         yrs = [int(y) for p in hits for y in re.findall(r"\b1[4-9]\d\d\b", p["y"] or "")]
-        places.append(dict(name=name, lat=e["lat"], lon=e["lon"], lines=[dict(k=k, people=v) for k, v in sorted(byline.items())],
-                           years=[min(yrs), max(yrs)] if yrs else None, hypothesis=bool(e.get("hypoteza"))))
+        slug = slugify(name)
+        timeline = [] if e.get("hypoteza") else [
+            dict(slug=p["slug"], line=p["line"] or 0, life=life(p["y"]), events=[place_event(f) for f in p["facts"] if vlastni_zminka(rx, f)])
+            for p in hits]
+        for p in hits:
+            p.setdefault("places", []).append(dict(slug=slug, name=name))
+        places.append(dict(name=name, slug=slug, lat=e["lat"], lon=e["lon"], lines=[dict(k=k, people=v) for k, v in sorted(byline.items())],
+                           years=[min(yrs), max(yrs)] if yrs else None, hypothesis=bool(e.get("hypoteza")), timeline=timeline,
+                           page=e.get("stranka", slug)))
 
     known = [p for p in people.values() if p["k"] > 1]
     stats = dict(ancestors=len(known), documented=sum(p["st"] == "doc" for p in known), records=len(records),
@@ -434,17 +611,39 @@ def main():
                 issues=[dict(title=i, text="") if isinstance(i, str) else dict(title=i[0], text=i[1]) for i in ISSUES
                         if isinstance(i, str) or (isinstance(i, (tuple, list)) and len(i) == 2)],   # jiné hlásí kontrola.py
                 stats=stats, hypotheses=hypotheses,
-                docs=[dict(img=d["img"], caption=d.get("popis", ""), people=[slugs[k] for k in d.get("osoby", []) if k in slugs])
+                docs=[dict(img=d["img"], caption=d.get("popis", ""), set=d.get("sada", ""), people=[slugs[k] for k in d.get("osoby", []) if k in slugs])
                       for d in docs_cfg if os.path.exists(os.path.join(VYREZY, d["img"] + ".jpg"))])
 
     write(os.path.join(WEB, "src", "data", "site.json"), json.dumps(site, ensure_ascii=False, indent=1))
     gen_dir = os.path.join(WEB, "src", "generated")
-    for src, dst in (("archivni_dotazy.md", "dotazy.md"), ("research_log.md", "denik.md"), ("zajimavosti.md", "zajimavosti.md")):
+    for src, dst in (("archivni_dotazy.md", "dotazy.md"), ("research_log.md", "denik.md"), ("zajimavosti.md", "zajimavosti.md"),
+                     ("rodina_a_archiv.md", "rodina_a_archiv.md")):
         path = os.path.join(DATA, src)
         text = open(path, encoding="utf-8-sig").read() if os.path.exists(path) else ""
-        write(os.path.join(gen_dir, dst), strip_comments(re.sub(r"^# .*\n", "", text, count=1)))
+        text = strip_comments(re.sub(r"^# .*\n", "", text, count=1))
+        if src == "zajimavosti.md":
+            text = autolink(text, people, [(e.get("re") or re.escape(n), e.get("stranka", slugify(n)))
+                                           for n, e in jload("mista.json", {}).items()
+                                           if os.path.exists(os.path.join(DATA, "stranky", e.get("stranka", slugify(n)) + ".md"))])
+        write(os.path.join(gen_dir, dst), text)
     story = os.path.join(DATA, "pribeh.md")
     write(os.path.join(gen_dir, "pribeh.md"), strip_comments(open(story, encoding="utf-8-sig").read()) if has_story else "---\ntitle: Příběh\nlead: ''\n---\n")
+    pages_dir, pages_gen = os.path.join(DATA, "stranky"), os.path.join(gen_dir, "stranky")
+    os.makedirs(pages_gen, exist_ok=True)
+    page_files = sorted(f for f in os.listdir(pages_dir) if f.endswith(".md")) if os.path.isdir(pages_dir) else []
+    for f in os.listdir(pages_gen):
+        if f not in page_files:
+            os.remove(os.path.join(pages_gen, f))
+    for f in page_files:
+        write(os.path.join(pages_gen, f), strip_comments(open(os.path.join(pages_dir, f), encoding="utf-8-sig").read()))
+        img_src = os.path.join(ROOT, "dokumenty", "stranky", f[:-3])
+        if os.path.isdir(img_src):
+            img_dst = os.path.join(WEB, "public", "stranky", f[:-3])
+            os.makedirs(img_dst, exist_ok=True)
+            for im in os.listdir(img_src):
+                s, d = os.path.join(img_src, im), os.path.join(img_dst, im)
+                if not os.path.exists(d) or os.path.getmtime(s) > os.path.getmtime(d):
+                    shutil.copy2(s, d)
 
     hrefs = os.path.join(gen_dir, "fan_hrefs.json")
     json.dump({k: f"/osoba/{s}/" for k, s in slugs.items()}, open(hrefs, "w", encoding="utf-8", newline="\n"))
@@ -498,13 +697,29 @@ def main():
 
     # odkazy v textech, které nikam nevedou (adresa osoby se změní třeba doplněním roku narození: jan-novak → jan-novak-1798)
     targets = dict(osoba=people, zdroj=recs, rod=lines, rodina=families)
-    texts = {f: open(os.path.join(gen_dir, f), encoding="utf-8").read() for f in ("pribeh.md", "zajimavosti.md")}
+    texts = {f: open(os.path.join(gen_dir, f), encoding="utf-8").read() for f in ("pribeh.md", "zajimavosti.md", "rodina_a_archiv.md")}
+    texts.update({f"stranky/{f}": open(os.path.join(pages_gen, f), encoding="utf-8").read() for f in page_files})
     texts["web.json"] = json.dumps(cfg, ensure_ascii=False)
     texts["osoby.py (hypotézy)"] = json.dumps(hypotheses, ensure_ascii=False)
+    texts["pribehy_osob.md"] = "\n".join(md for md, _ in stories.values())
+    pribehy_py = os.path.join(ROOT, "tools", "pribehy.py")
+    if os.path.exists(pribehy_py):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("pribehy", pribehy_py)
+        pribehy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pribehy)
+        for k, n in pribehy.stale(P, SIDE):
+            print(f"POZOR: příběh osoby {k} ({n}) neodpovídá datům – zkontroluj ho, pak tools/pribehy.py otisk {k}")
     broken = [(f, m.group(0)) for f, t in texts.items()
               for m in re.finditer(r"/(osoba|zdroj|rod|rodina)/([^/\s)\"'#?<>\]]+)", t) if m.group(2) not in targets[m.group(1)]]
     for f, link in dict.fromkeys(broken):
         print(f"POZOR: nefunkční odkaz {link}/ v {f} – oprav ho (adresy stránek jsou ve web/src/data/site.json)")
+
+    # stránky Statistiky a Domy se počítají z hotového site.json
+    sys.path.insert(0, TOOLS)
+    import statistiky, domy_export
+    statistiky.main()
+    domy_export.main()
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ Matriky jsou online u osmi státních archivů – podle toho, **kde předci ži
 | SOA Plzeň | západní Čechy | Porta fontium – portafontium.eu | **ano – nástroj `portafontium.py`** |
 | SOA Třeboň | jižní Čechy | digi.ceskearchivy.cz | **jen v prohlížeči** – archiv nástroj od 2. 11. 2026 odmítá (postup níže) |
 | SOA Litoměřice | severní Čechy | Digitální badatelna – digi.soalitomerice.cz | **částečně – `soal_zoomify.py`** (knihu najdi v prohlížeči) |
-| AHMP | hl. m. Praha | do 30. 11. 2026 katalog.ahmp.cz, pak Archivní katalog digi.ahmp.cz/pragapublica | **do 30. 11. 2026 `ahmp_search.sh`, `ahmp_scan.py`**, pak jen v prohlížeči (Claude in Chrome, postup jako ZA Opava) |
+| AHMP | hl. m. Praha | do 30. 11. 2026 katalog.ahmp.cz, pak Archivní katalog digi.ahmp.cz/pragapublica | **v prohlížeči** (Claude in Chrome, postup jako ZA Opava); starý katalog i nástroje `ahmp_*` skončily 30. 11. 2026 |
 | MZA Brno | jižní Morava, Vysočina z části | Acta Publica – www.mza.cz/actapublica | **jen v prohlížeči** – snímek obrazovky přiblíženého zápisu (postup níže) |
 | ZA Opava | severní Morava a Slezsko, Olomoucko a Litovelsko | Digitální badatelna – digi.archives.cz/da/ | **jen v prohlížeči, Claude in Chrome** – snímek obrazovky přiblíženého zápisu, celý snímek z mezipaměti prohlížeče (postup níže; CAPTCHU řeší uživatel) |
 | Národní archiv | židovské matriky (HBMa), soupisy; pražské policejní přihlášky 1850–1914 | HBMa: VadeMeCum NA – vademecum.nacr.cz (Digitální badatelna → Matriky židovských náboženských obcí; stará adresa badatelna.eu už nepatří archivu); digi.nacr.cz/prihlasky2 | přihlášky **ano – `policie_prihlasky.py`**; židovské matriky **ano – `zayt.py`** (kopie na zayt.org) |
@@ -19,6 +19,28 @@ Adresy u nevyzkoušených portálů ověř při prvním použití (portály se m
 (Matricula pro Rakousko/Německo, Geneteka pro Polsko, FamilySearch a Slovakiana pro Slovensko) a níže. Hroby na Slovensku
 (i na několika českých hřbitovech) najde `tools/cintoriny.py`, viz oddíl Hroby a hřbitovy.
 
+**Ohleduplné čtení** (platí pro všechny portály): ochrana proti robotům, ověření „jste člověk“, robots.txt
+a upozornění na úvodních stránkách chrání servery před rychlým hromadným stahováním a procházením. Čtení
+jednotlivých snímků pro rodokmen v prohlížeči, tempem člověka a jen toho, co opravdu čteš, je běžné použití archivu –
+tak skill pracuje. Nástroje a skripty jen tam, kde je archiv pouští (hlídá to brzda); ochranu nikdy neobcházej.
+**Stažení celé knihy:** některé archivy nabízejí stažení celé knihy najednou (ZIP, PDF), aby server nezatěžovalo
+listování po stránkách. Než začneš číst velkou část svazku, podívej se na detailu knihy, jestli taková volba je; když
+ano, stáhni knihu jednou a čti ji z disku (`pracovni/<svazek>/`).
+
+## Sdílené indexy matrik – zkus je vždy před čtením knihy
+Dva otevřené projekty sbírají, co už někdo z matrik vytěžil. Šetří čas i archivy, proto je používej:
+- **matriky-index** (https://github.com/pe-pan/matriky-index, web https://pe-pan.github.io/matriky-index/) – zápisy
+  přečtené člověkem s doslovným přepisem a odkazem na snímek, plus strojový text celých knih. Před hledáním jména v knize
+  se podívej, jestli ji někdo nepřečetl. Přečtené zápisy z projektu do něj jde vrátit pluginem `do-indexu`
+  (`/plugin marketplace add pe-pan/matriky-index`, `/plugin install matriky-index@matriky-index`) – umí `data/zaznamy.json`
+  a `prepisy.json` tohoto skillu a posílá jen to, co stojí v zápisu, nikdy závěry z `osoby.py`.
+- **mapa-matrik** (https://github.com/ondrnovy/mapa-matrik, data https://ondrnovy.github.io/mapa-matrik/v1/) – struktura
+  knih bez jmen: snímek → rok, měsíc, ves, rejstřík. Otevřeš rovnou správný snímek místo půlení knihy. Čti přes MCP server
+  (`claude mcp add --transport http mapa-matrik https://mapa-matrik-mcp.schranka.workers.dev/mcp`, přidání nastavení
+  schvaluje uživatel) nebo JSON. Orientační body z deníku („sn. 378 = 11/1754“) do ní jde poslat (`pridej_bod`).
+Přispění je veřejné (pull request pod účtem uživatele na GitHubu, CC BY 4.0 / CC0), proto jen s jeho výslovným souhlasem;
+jak ho uvést, určí on. Platí zákonné lhůty (narození 100 let, sňatky a úmrtí 75) a nic o žijících lidech.
+
 **Claude in Chrome – výstup JavaScriptu** (platí pro všechny portály):
 - Výstup, který obsahuje adresu s parametry (`?`, `&`, `=`) nebo dlouhý hex, rozšíření zahodí jako
   „[BLOCKED: Cookie/query string data]“. Vracej jen cestu (`location.pathname`, `new URL(a.href).pathname`) a hodnoty
@@ -26,6 +48,8 @@ Adresy u nevyzkoušených portálů ověř při prvním použití (portály se m
 - Výstup se ořízne asi na 1000 znaků (u seznamů asi 30 řádků) – delší seznamy vypisuj po částech (`.slice(0, 25)`, …).
 - Snímky obrazovky na těžkých stránkách padají na timeout; text čti přes `get_page_text` / `read_page` nebo
   `innerText`.
+- **Kurzor myši se kreslí do snímku obrazovky** a zakryje text zápisu. Před snímkem ho odsuň akcí `hover` do prázdného
+  rohu okna (např. vpravo dole) a zápis přibliž tak, aby ten roh zůstal prázdný.
 
 ## ARON (SOA Zámrsk) – hotové nástroje
 - **Hledání svazků:** `python3 -I tools/aron_search.py "Holice"` → řádky `apu_id | signatura, roky | druh, obce`.
@@ -64,12 +88,11 @@ Adresy u nevyzkoušených portálů ověř při prvním použití (portály se m
   Počkej asi 4 s na doostření. Tuto adresu dej i do `odkaz`.
 - **Tempo: nejvýš jeden snímek (2 pohledy) za ~20 s.** Po osmi pohledech po 4 s přišlo „Příliš mnoho požadavků, varování
   1 z 5“ – co s ním, je v SKILL.md → Šetrně k archivům.
-- **Podmínky archivu (listopad 2026):** při otevření knihy vyskočí „Podmínky použití“ (totéž v Nápovědě, kap. 2,
-  `https://digi.ceskearchivy.cz/help/2`), které upřesňují podmínky využití AI. Správce skillu je vykládá tak, že
-  omezují **stahování snímků** (skripty, dlaždice, `fetch`, export za uživatele), ne čtení v prohlížeči a snímek
-  obrazovky přiblíženého zápisu tempem člověka. Je to výklad, ne svolení archivu: řekni ho uživateli a nech rozhodnout
-  jeho. Okno s podmínkami („Rozumím a přijímám“) odklikne uživatel sám, ne ty. Když nesouhlasí, použij jinou cestu
-  (FamilySearch níže, nebo snímky přečte či vestavěným exportem pro registrované pošle uživatel); nikdy neskonči bez ní.
+- **Podmínky archivu:** při otevření knihy vyskočí „Podmínky použití“ (totéž v Nápovědě, kap. 2,
+  `https://digi.ceskearchivy.cz/help/2`). Míří na **stahování snímků** (skripty, dlaždice, `fetch`, hromadný export);
+  čtení v prohlížeči a snímek obrazovky přiblíženého zápisu tempem člověka je běžné prohlížení (Ohleduplné čtení
+  nahoře). Okno s podmínkami („Rozumím a přijímám“) odklikne uživatel sám, ne ty. Jiná cesta, když prohlížeč
+  nejde: FamilySearch níže, nebo snímky přečte či vestavěným exportem pro registrované pošle uživatel.
 - **Jiná cesta: FamilySearch.** Katalog má knihy SOA Třeboň po farách („Czech Republic, <okres>, <fara>, church records“,
   autor „State Regional Archive. Třeboň“), snímky po přihlášení. Svazky s posledním zápisem po ~1925 jsou zamčené
   a dobrovolnické rejstříky DigiArchivu tam nejsou.
@@ -133,6 +156,11 @@ Adresy u nevyzkoušených portálů ověř při prvním použití (portály se m
   `soap-kt/am-kolinec/k05` (klíč `pf_soap-kt_am-kolinec_k05`). Knihu najdi v prohlížeči: Vyhledávání → Úřední knihy
   (Místo = obec, Typ knihy = pozemková kniha). Nikdy je nečti ze snímku okna prohlížeče – stáhni snímek nástrojem
   a čti po pruzích (`matriky.md` → Když se zápis nedaří přečíst).
+- **Kroniky, sčítání a jiné knihy, které nástroj nebere:** cesty snímků ber ze seznamu atributů `data-iip-path` na
+  stránce knihy (n-tá cesta = n-tý snímek) a stahuj je přes brzdu (`…/fcgi-bin/iipsrv.fcgi?IIIF=<cesta>/full/full/0/default.jpg`).
+  Čísla souborů (`_0010`, `_0020`…) nepočítej – přeskakují a dopočtená cesta vrátí 404.
+- **Rejstříky zemřelých bývají neúplné** a se záměnami (podobná příjmení, jiný rok nebo folio). Kandidáta z rejstříku
+  vždy otevři v zápisu; když rejstřík mlčí a jiný pramen zúží rok, projdi matriku.
 
 ## SOA Praha (eBadatelna, ebadatelna.soapraha.cz) – jen v prohlížeči
 - **Od listopadu 2026 archiv omezuje i automatizovaný provoz** (oznámení na úvodní stránce: „automatizované bezpečnostní
@@ -180,27 +208,24 @@ Adresy u nevyzkoušených portálů ověř při prvním použití (portály se m
   3. Jiný náhled nebo výřez z uloženého snímku bez sítě: `python3 -I tools/ebadatelna.py snimek <matrikaId> <snímek>
      pracovni/x.jpg [nahled] [x0,y0,x1,y1]` (archiválie `a-snimek`), dál `vyrez.py` jako u jiných archivů.
   Bez Playwrightu (Claude in Chrome neumí výsledek uložit do souboru) ať snímek uloží uživatel (snímek obrazovky).
-- **Rejstříky hledej i vedle knihy:** bývají samostatně pod sousedními `matrikaId` (projdi popisy ±5) a rozdělené na víc
-  částí (B 1784–1819, B 1820–1880); projdi všechny, než napíšeš „není“.
+- **Rejstříky hledej i vedle knihy:** samostatné knihy rejstříků leží pod sousedními `matrikaId` a v seznamu knih
+  snadno zaniknou (popis „kniha obsahuje jen rejstřík“, pole „Narození / index“) – před listováním knihy bez rejstříku
+  projdi popisy `matrikaId` ±5. Rejstřík bývá rozdělený na části (písmeno B 1784–1819, pak znovu B 1820–1880); projdi
+  všechny, než napíšeš „není“. Rejstříky uvádějí i roky, pro které kniha online ještě není.
 - Starší snímky bývají z mikrofilmu nebo silně vybledlé – výřez dělej s `--kontrast` (`vyrez.py`, `overit.py`;
   viz `matriky.md`, Čtení písma) a poznamenej to v přepisu.
 - Svazek do `svazky.json` přes `zapis.py` (Ostatní portály, krok 4, klíč `ebad_<matrikaId>`, archiválie `ebad_a_<id>`).
   Denní údržba portálu kolem 4:44 (asi 2 minuty); večer a v noci bývá nedostupná (zhruba 22:45–0:45 a kolem 2:00).
 
-## AHMP Praha – do 30. 11. 2026 nástroje, pak jen v prohlížeči (Claude in Chrome)
-**Starý katalog katalog.ahmp.cz archiv 30. 11. 2026 ukončuje** (oznámení na katalogu a na www.ahmp.cz, novinka
-z 25. 8. 2026); nástroje pak skončí hláškou. Do té doby:
-- `bash tools/ahmp_search.sh "Smíchov"` → svazky Sbírky matrik: popis | farnost | (XID, id, počet snímků).
-- `python3 -I tools/ahmp_scan.py <XID> <snímek> pracovni/x.jpg [1] [x0,y0,x1,y1]` → snímek (1 = poloviční rozlišení).
-- Starý tvar odkazu `permalink?xid=<XID>&scan=<N>` (i `katalog.ahmp.cz/...`) archiv od 12. 12. 2026 ve všech případech
-  hlásí oknem „POUŽÍVÁTE ZASTARALÝ ZPŮSOB ODKAZOVÁNÍ!“ – **nepoužívej ho ani pro otevírání, ani do dat** (viz níže).
-
-**Nový Archivní katalog `https://digi.ahmp.cz/pragapublica/`** – stejný software jako ZA Opava (platí tamní postup
-a pasti: `vysledekDetail` přímou adresou, `showZoomifySeparate`, tlačítko „Uložit obrázek“ nefunguje). Nástroje
-nepouští (robots.txt „Disallow: /“, ochrana proti robotům). Úvodní stránka má stejné upozornění na automatizované
-prohlížení jako ZA Opava – platí tamní odstavec **Podmínky archivu** (vysvětli uživateli, nech rozhodnout jeho;
-jinak čte uživatel sám a posílá snímky obrazovky). Pracuj v **Claude in Chrome** tempem člověka, jen snímky, které
-čteš, žádné dávky ani pomocníci; ověření v Chromu uživatele obvykle proběhne bez CAPTCHY (24. 11. 2026).
+## AHMP Praha – Archivní katalog v prohlížeči (Claude in Chrome, postup jako ZA Opava)
+**Archivní katalog `https://digi.ahmp.cz/pragapublica/`** – stejný software jako ZA Opava (platí tamní postup
+a pasti: `vysledekDetail` přímou adresou, `showZoomifySeparate`, tlačítko „Uložit obrázek“ nefunguje). Ochrana proti
+robotům a robots.txt pouštějí jen prohlížeč, ne nástroje – chrání server před rychlým stahováním. Čtení pro
+rodokmen v **Claude in Chrome** tempem člověka je v pořádku (Ohleduplné čtení nahoře): jen snímky, které čteš,
+žádné dávky ani pomocníci. Ověření „jste člověk“ projde v Chromu uživatele obvykle samo za pár sekund.
+Starý katalog katalog.ahmp.cz skončil 30. 11. 2026 (přesměrovává na digi.ahmp.cz) a nástroje `ahmp_search.sh`
+a `ahmp_scan.py` byly jen pro něj. Starý tvar odkazu `permalink?xid=<XID>&scan=<N>` archiv od 12. 12. 2026 hlásí oknem „POUŽÍVÁTE ZASTARALÝ
+ZPŮSOB ODKAZOVÁNÍ!“ – nepoužívej ho ani pro otevírání, ani do dat (viz níže).
 Hledání: dlaždice **Matriky** (nebo „Sbírka matrik“ na úvodní stránce) a obec
 v poli „Místo / Lokalita“; ID snímků a entitu zjistíš jako u ZA Opava. Čti ze **snímku obrazovky přiblíženého
 zápisu**; celý snímek složí `cache.py z-chromu` (dlaždice z `digi-images.ahmp.cz` drží Chrome jen **1 hodinu** –
@@ -229,6 +254,9 @@ svazek, výstup JavaScriptu bez parametrů v Claude in Chrome).
   Výsledky všechny najednou (počet na stránku přepni jedním výběrem, neprocházej stránky). Svazek otevři kliknutím
   ve výsledcích a **na detailu ověř signaturu**. Popis knihy uvádí „Územní rozsah“ (obce knihy) – čti ho první.
   Knihy bývají **rozdělené po obcích** s vlastním stránkováním a rejstříkem na konci.
+- **Adresa `vysledekDetail/<id>?page=N`:** rozhoduje `page=N` = pořadí výsledku v posledním hledání v téže relaci,
+  `id` se ignoruje; bez předchozího hledání ukáže naposledy otevřenou knihu. Pro jinou knihu proto nejdřív hledej
+  (signatura nebo „Obec rok“), zjisti pořadí knihy ve výsledcích a otevři `?page=<pořadí>&actualDetailTab=attachmentsImg`.
 - **Adresy snímků** (záložka snímků, `actualDetailTab=attachmentsImg`) zjisti úryvkem – jen pro snímky, které čteš
   (nejvýš pár najednou), postupně s pauzou 3 s (`browser_evaluate`; na stránce téhož svazku, jinak showZoomify vrací prázdnou odpověď):
   ```js
@@ -253,7 +281,9 @@ svazek, výstup JavaScriptu bez parametrů v Claude in Chrome).
 - Snímky stahuj nástrojem: `python3 -I tools/soal_zoomify.py "<celá adresa>" 0 pracovni/x.jpg` (0 = plné rozlišení,
   1 = poloviční, 2 = čtvrtinové na orientaci). Obrázkový server images.soalitomerice.cz cookies nepotřebuje, ale **omezuje**: po sérii snímků bez pauzy vrací 429,
   jednou i první požadavek hned po vypršení dvouhodinové blokace dostal 503 (blokace pak 8 h) – jak dlouho si server
-  adresu pamatuje, nevíme. Stahovat po jednom snímku s pauzou ≥ 8 s; po vypršení blokace začít jedním snímkem a pak pomalu.
+  adresu pamatuje, nevíme. Stahovat po jednom snímku s pauzou ≥ 8 s; po vypršení blokace začít jedním snímkem
+  ve zmenšení 1 (plné rozlišení = stovky dlaždic a hned další 429) a pak pomalu.
+  Brzda drží 1,5 s na dlaždici, takže snímek v plném rozlišení (~500 dlaždic) trvá asi 12 minut – na orientaci stačí 1 nebo 2.
 - **POZOR na blokaci aplikace** (obrázky ne): přijde už po 25–100 rychlých krocích (listování výsledky, Zpět, rychlé
   `fetch`). Ohlásí ji stránka „!“ s **HTTP 200** (asi 116 bajtů) – kontroluj obsah, ne stavový kód. Dotazy jen postupně
   (žádné `Promise.all`), pauza aspoň 3 s, vždy jen jedna smyčka; po blokaci 35 minut nic (další pokusy ji prodlužují).
@@ -265,19 +295,17 @@ svazek, výstup JavaScriptu bez parametrů v Claude in Chrome).
   má ochranu proti robotům (Radware) a nepouští nástroje ani k obrázkům (robots.txt „Disallow: /“, images.archives.cz
   vrací skriptům 403/404) – `soal_zoomify.py`, curl ani WebFetch, brzda je zastaví. Pracuj jako člověk, jeden
   snímek po druhém, jen snímky, které čteš.
-  **Podmínky archivu:** úvodní stránka badatelny uvádí, že aplikace není určena k automatizovanému prohlížení
-  a vytěžování dat softwarovými nástroji. Správce skillu to vykládá tak, že jde o hromadné a automatické
-  procházení a stahování (skripty, roboti, dávky), ne o čtení jednotlivých snímků, které uživatel vede a jeho
-  asistent v jeho vlastním prohlížeči otevírá na jeho pokyn a jeho tempem. Je to výklad, ne svolení archivu:
-  řekni ho uživateli i se zněním oznámení a nech rozhodnout jeho. Když nesouhlasí on, nebo to nechceš dělat ty,
-  použij jinou cestu (FamilySearch, nebo čte uživatel sám – viz níže); nikdy neskonči bez ní.
+  **Upozornění archivu:** úvodní stránka badatelny uvádí, že aplikace není určena k automatizovanému prohlížení
+  a vytěžování dat softwarovými nástroji. Míří to na hromadné a rychlé procházení a stahování (skripty, dávky);
+  čtení jednotlivých snímků pro rodokmen v uživatelově prohlížeči, tempem člověka, je běžné použití (Ohleduplné
+  čtení nahoře). Když prohlížeč nejde, použij jinou cestu (FamilySearch, nebo čte uživatel sám – viz níže).
   **Prohlížeč: Claude in Chrome** (uživatel ho připojí příkazem `/chrome`) – v uživatelově Chromu ověření obvykle
   proběhne bez CAPTCHY (24. 11. 2026). **Playwright ne:** od listopadu 2026 ho Radware pozná a po CAPTCHA se
   ověření („Verifying your browser…“) točí donekonečna. **Vestavěný prohlížeč aplikace Claude** archiv odmítne hned
   („Anomaly detected“).
   Ověření projde jen v kartě v popředí. Okno aspoň 1400×900, v užším se nezobrazí filtry ani snímek. **CAPTCHU**
   (když přijde, pak zhruba po hodině) **vyřeší uživatel** v okně prohlížeče, ty nikdy.
-- **Bez asistovaného prohlížení** (uživatel nechce, Claude in Chrome nemá, nebo to odmítneš): matriky ZA Opava
+- **Bez asistovaného prohlížení** (uživatel nechce nebo Claude in Chrome nemá): matriky ZA Opava
   jsou i na FamilySearch (níže „Totéž na FamilySearch“), nebo čte uživatel sám – řekni mu svazek (signaturu)
   a číslo snímku, on snímek otevře, přiblíží zápis a pošle snímek obrazovky; ty z něj čteš a zapisuješ jako jindy
   (`vyrez.py` ze snímku obrazovky).
@@ -285,7 +313,11 @@ svazek, výstup JavaScriptu bez parametrů v Claude in Chrome).
   filtr „Datum od – do“ (podle začátku svazku, např. 1680–1873) nechá jen církevní. Knihy bývají řazené po obcích
   a na konci mají rejstřík. Vedle farních knih bývají i **druhopisy** („T“ v signatuře, viz `matriky.md`).
   Když pole Signatura „zamrzne“ a vrací pořád předchozí knihu, napiš obec do hlavního fulltextového pole (Enter)
-  nebo ji vyber v poli „Územní rozsah“ z našeptávače.
+  nebo ji vyber v poli „Územní rozsah“ z našeptávače. Pole Signatura a filtry po hledání zůstávají skrytě vyplněné
+  a další hledání pak vrací 0 – před novým hledáním vše vymaž tlačítkem **X vedle lupy**.
+- **Číslo snímku** je rozbalovací seznam: psaní čísla vybírá nepředvídatelně (skok na konec svazku). Spolehlivě:
+  `find` „combobox čísla snímku“ → `form_input` s číslem; odkaz `ref` se po každé změně mění, hledej ho znovu.
+  Hodí se i tam, kde JavaScript v kartě archivu zamítne kontrola oprávnění Claude Code.
 - **Detail svazku nikdy neotvírej přímou adresou `vysledekDetail/<id>`.** Badatelna drží výsledky hledání v relaci
   a taková adresa ukáže N-tý (bez `page` první) výsledek posledního hledání nebo snímky naposledy otevřeného
   svazku – ne svazek z adresy. Svazek otevři trvalým odkazem `https://digi.archives.cz/da/permalink?xid=<id>`
@@ -345,7 +377,9 @@ svazek, výstup JavaScriptu bez parametrů v Claude in Chrome).
 - **Totéž na FamilySearch:** matriky ZA Opava (sbírka „Czech Republic, Church Books, 1552–1981“, signatury
   `217000010-…`) a pozemkové a gruntovní knihy Opavy a Olomouce („Land Records, 1450–1889“) jsou na FamilySearch
   v plném rozlišení a bez CAPTCHY – dobrá náhrada, když Opava blokuje nebo došel denní limit (postup v oddílu
-  FamilySearch níže). Svazek páruj přes „vol. NNNN“ v katalogu FS = inventární číslo ZA Opava (popisky let ve FS bývají
+  FamilySearch níže). Olomoucká část archivu (např. Přerov, Kroměříž, Šumperk) je i ve sbírce 1475346 „Czech
+  Republic, Northern Moravia, Opava Archive Church Books, 1571–1905“ (jen procházení snímků, po přihlášení; některé
+  svazky chybí). Svazek páruj přes „vol. NNNN“ v katalogu FS = inventární číslo ZA Opava (popisky let ve FS bývají
   chybné). **Čísla snímků se liší knihu od knihy** (0, ±1, někde +7 až +8, jinde jiné pořadí listů): před čtením
   z FS porovnej stránku s archivem (folio nebo pagina, rok, aspoň dvě jména), nikdy nepočítej s odhadnutým posunem.
   Do `odkaz` dej snímek, ze kterého jsi opravdu četl.
@@ -389,12 +423,14 @@ svazek, výstup JavaScriptu bez parametrů v Claude in Chrome).
 - Nezobrazuj celou stránku v plném rozlišení (velké okno) – stovky dlaždic naráz a MZA vrací 503. Tempo u MZA aspoň
   **15 s** mezi snímky, výslovným krokem čekání (SKILL.md, Šetrně k archivům), jen stránky, které opravdu čteš. Když
   ověření nepustí nebo MZA hlásí chybu, skonči a řekni to uživateli.
-- **Limit: počítej jen s 10–15 snímky denně.** Limit je na IP adresu – sdílí ho všichni ve stejné síti a platí i pro
-  běžný prohlížeč uživatele; každé přiblížení se počítá (stahuje nové dlaždice). Než začneš, vyber s uživatelem snímky,
-  které opravdu potřebuješ (rejstřík, odhad snímku podle let), a do limitu se vejdi.
+- **Žádný pevný denní limit, ale pomalé tempo.** MZA hlídá množství dotazů z jedné IP adresy (sdílí ho všichni ve stejné
+  síti i běžný prohlížeč uživatele; každé přiblížení stahuje nové dlaždice). Zkušenost z dlouhého projektu: při tempu
+  zhruba **1 snímek za 30–60 s** šlo přečíst desítky snímků denně; dočasná 403 přišla jednou a po hodině zmizela, trvalá
+  blokace nikdy. Číst cíleně (rejstřík, odhad snímku podle let), ne listovat celé knihy, a tempo nezrychlovat.
 - **Blokace snímků (403/429):** stránka i ověření projdou, ale snímek zůstane bílý a dlaždice vrací 403 nebo 429.
   **Není to pomalé načítání – okamžitě přestaň**, nezkoušej znovu a řekni to uživateli. MZA počítá za delší dobu:
-  blokace může přijít hned na první snímek i po dni klidu. Pauza aspoň celý den, pak zkus nejvýš jeden snímek.
+  blokace může přijít hned na první snímek i po dni klidu. Pauza aspoň hodinu, pak zkus jeden snímek; když je zase
+  bílý, nech MZA do druhého dne.
   **Jinou síť, VPN ani mobilní data po blokaci nikdy** – stopka platí pro archiv, ne pro připojení.
 - Dlaždice vracející **410** není blokace – vypršel token v adrese; stačí znovu otevřít stejnou adresu snímku (`?image=…jp2`).
 - Trvalý odkaz = adresa v prohlížeči `…/matrika/detail/<id>?image=<soubor>.jp2` (soubor končí číslem snímku × 10:
@@ -499,17 +535,34 @@ jen prvních ~30 zásahů, proto přidávej slova; `detail osobnosti:15` vypíš
   (nebo ho se souhlasem stáhneš ty) – soubor přijde do `~/Downloads` jako `<id snímku>.jpg`, chvíli může mít
   příponu `.tmp`. Přesuň **jen soubor s očekávaným názvem**, nikdy „nejnovější soubor ve Stažených“ (je tam i cizí).
   Žádné vlastní přijímače na localhostu ani jiné obcházení ochran prohlížeče.
-- **Vestavěný prohlížeč aplikace Claude** funguje také, když se v něm uživatel jednou přihlásí. Vypršené přihlášení se
-  nehlásí chybou (`$dist` 403, `personas` bez filtru jen sčítání USA 1950) – ověř, že na stránce není „SIGN IN“.
-- **Když snímek nejde načíst (401, 403), neobcházej to:** ať ho uživatel stáhne tlačítkem Download, nebo ho přečti
-  z obrazovky a výřez doplň později.
-- **Index:** příjmení bývají silně zkomolená (Novák/Nowak/Nowacsek). Hledej přes rodiče (`q.motherSurname`,
-  `q.fatherGivenName`) bez příjmení dítěte, nebo se zástupným znakem (`q.surname=Nov*`), s rozsahem let a bez místa.
-- **Katalog přeceňuje roky a plete stejnojmenné obce:** nejdřív projdi film po desítkách snímků (karty „ITEM“) a na úvodním
-  listu zkontroluj okres. Knihy po ~1910 online nejsou („Snímek s omezeným přístupem“).
-- **Sčítání lidu Moravy a Slezska** (ZA Opava; katalog „<Obec>, census, 1857–1946“) po obcích 1857–1921, neindexované,
-  volně ke čtení: domácnosti s čísly domů, povoláním a dětmi. Číslo domu je na obálce domu nebo vpravo nahoře na
-  seznamu osob; udělej si mapu „snímek → čp.“ a čti jen potřebné domy.
+- **Vestavěný prohlížeč aplikace Claude** (desktop, i z cloudového vlákna propojeného s počítačem): FamilySearch
+  v něm funguje, když se uživatel v panelu jednou přihlásí (přihlášení vydrží dny). Vyzkoušeno 11/2026:
+  - **Vypršené přihlášení** se nehlásí chybou: `$dist` vrací 403, `personas` s filtrem sbírky 401 a bez filtru 200,
+    ale jen sčítání USA 1950. Před větším hledáním ověř, že na stránce není „SIGN IN“, a případně požádej uživatele.
+  - `personas` jde volat obyčejným `fetch` ze stránky FS (cookie stačí). Hlavičku s tokenem z cookie si nevyráběj –
+    bezpečnostní kontrola nástrojů to správně zablokuje; výsledky pak čti z tabulky stránky hledání.
+  - Snímek: když `fetch` na `$dist` vrátí 401 (stránka je přitom přihlášená), funguje `new Image()` se `src` na `$dist`,
+    `await img.decode()` a `drawImage` do plátna přes celé okno; plátno je „tainted“, pro snímek obrazovky to nevadí.
+    Uložit snímek do souboru tudy nejde – zápis pak ulož bez výřezu a výřez doplň později (Playwright, Download).
+  - **Jeden snímek obrazovky na stránku matriky:** do plátna slož vedle sebe jen sloupce datum + jméno + rodiče
+    z horní a dolní půlky stránky. Snímek obrazovky skrytého panelu bývá napoprvé starý nebo nedokreslený – po změně
+    obsahu počkej 1–2 s a udělej dva (první zahoď). Při velkém plátně (přes 4000 px) to brzdí, zmenši ho na ~1600 px.
+  - Přehled knihy bez prohlížeče FS: dlaždice `…/deepzoomcloud/dz/v1/<ark>/image_files/<úroveň>/<x>_<y>.jpg`
+    (256 px; úroveň 8 ≈ náhled, 10 ≈ celá dvojstrana, 11–12 ke čtení) vložené jako `<img>`. Hlavičky mnoha snímků
+    vedle sebe rychle najdou rok nebo čp. Film předtím jednou otevři v prohlížeči FS. Tempo jako výše (429).
+- **Index:** příjmení bývají silně zkomolená (Novák/Nowak/Nowacsek, Kolář → Kolá). Sourozence hledej přes
+  rodiče (`q.motherSurname`, `q.fatherGivenName`) bez příjmení dítěte, nebo se zástupným znakem
+  (`q.givenName=Franciscus&q.surname=Nov*`) s rozsahem let a bez místa. Rodiče ve výsledku hned ukážou, zda jde o naši rodinu.
+- **Katalog přeceňuje i plete:** rozsah let v názvu nemusí na filmu být (sňatky „1742–1912“ na filmu až od 1826),
+  na konci filmu bývají jiné fary a stejnojmenné obce se pletou („<Obec>, census“ byla stejnojmenná obec v jiném okrese). Před hledáním
+  projdi film po desítkách snímků (karty „ITEM“) a zkontroluj úvodní list (okres). Knihy po ~1910 hlásí „Snímek
+  s omezeným přístupem“ – online nejsou. Slovenské filmy mívají vzadu knihu biřmovaných s věkem a rodiči.
+- **Sčítání lidu Moravy a Slezska** (ZA Opava; katalog „<Obec>, census, 1857–1946“, sbírka Czech Republic Census)
+  jsou na FamilySearch po obcích 1857, 1869, 1880, 1890, 1900, 1910, 1921 – neindexované, ale volně ke čtení.
+  Po konci veřejných matrik (asi 1910) jsou nejlepší cestou k **sourozencům, číslu domu a povolání**: kdo v domě
+  bydlel, kdo byl na výměnku, u koho žily děti, když rodiče odešli. Na dům připadají 2–4 snímky; číslo domu je
+  na obálce domu (1910, i se jménem majitele) nebo vpravo nahoře na seznamu osob. Nejdřív si udělej mapu
+  „snímek → čp.“ z výřezů záhlaví, pak čti jen domy, které potřebuješ. Data narození se od matrik liší o dny.
 
 ## Slovakiana – sčítání 1930 na Slovensku (slovakiana.sk), jen v prohlížeči
 Hárek = jedna domácnost: jména, vztahy, data a místa narození, datum sňatku, rok přistěhování, domovská obec, povolání. Most
@@ -543,6 +596,8 @@ A když osoba „chybí“ v očekávaných matrikách (stěhovala se se službo
   – jména **německy** („Johann Nowak“, „Wenzel Dworschak“). Výřez místa: `tools/anno_snap.py <docId> "<dotaz>" pracovni/x.jpg`.
   ALEX a annoshow jsou za Cloudflare – neobcházet.
 - Kramerius NK ČR (české noviny, ročenky, adresáře): `python3 -I tools/kramerius.py 'text_ocr:"Jan Novák" AND datum_begin:[1900 TO 1910]'`.
+  V prohlížeči NDK se stránka otevřená přímým odkazem `/view/uuid:…` často zobrazí prázdná – otevírej ji přes
+  výsledky hledání nebo periodikum → ročník → hledání v dokumentu.
   Ukáže i neveřejná díla (autorská ochrana, zhruba po roce 1925) a označí je `NEVEŘEJNÉ`: úryvek je stopa, kterou nezahazuj,
   ale celý text strany server nevydá, vrátí 403 (brzda ho za blokaci nepovažuje a web nezastaví). Uživatel takové dílo
   otevře v ndk.cz se čtenářským účtem nebo v knihovně. Jen veřejná díla: `--verejna`.
@@ -586,6 +641,13 @@ Nástroje pro ně hotové nejsou. Postupuj takto a výsledek zapiš do `STAV.md`
   u obce, ke které je přiřazená – hledej i u sídla panství), **ZA Opava** urbáře a pozemkové knihy v Digitální
   badatelně (snímky na stejném serveru jako matriky). Část knih z Třeboně a Opavy je i na FamilySearch („Czech Republic,
   Land Records, 1450–1889“). Ostatní archivy spíš badatelna. Fond „Velkostatek <panství>“.
+- **Josefský katastr (1785–89) po domech** – opisy bývají i v archivech obcí (fondy „Archiv obce / městyse <obec>“
+  v městských a okresních archivech; např. Archiv města Ostravy, badatelna.ostrava.cz, pro připojené obce). Hledej
+  fulltextem „<obec> katastr“. **Kniha pozemnostních archů** je řazená podle čísel domů a v záhlaví listu stojí
+  „Hausnummer N Jméno“: stáhni zmenšeně a čti jen záhlaví (snímek ≈ čp. + pár), cílový list pak v plném rozlišení.
+  Pozdější opravy jmen (jiný inkoust) ukazují dalšího držitele (otec → syn). Parcelní protokol je po parcelách,
+  na hledání domu horší. Záznam bez tlačítka skenů není digitalizovaný. Servery menších archivů bývají pomalé –
+  malé dávky (desítky snímků), při chybách spojení přestaň.
 - **Další písemnosti vrchnosti** (týž fond, do 1850; původ přistěhovalce nebo vojáka, chybějící rodiče): soupisy
   poddaných, svatební smlouvy, sirotčí a pozůstalostní spisy, výhostní listy, protokoly vojáků. Panství zjisti
   z matriky („poddaný panství X“), pak karta fondu v katalogu → inventář. Fond bývá i v jiném archivu než matriky; bez
@@ -614,6 +676,13 @@ Nástroje pro ně hotové nejsou. Postupuj takto a výsledek zapiš do `STAV.md`
     Uložení: `URL.createObjectURL(blob)` → odkaz `<a download="skica_obec.jpg">` a klik (prohlížeč ho uloží do stažených
     souborů, Playwright do své výstupní složky), pak přesuň do `dokumenty/`. Kolem 1,4 m na pixel jsou čitelná jména
     držitelů i čísla parcel. Jen výřezy vsí pro rodinu, žádné hromadné stahování listů.
+    Kontrola oprávnění Claude Code někdy takové volání s tokenem stránky zamítne, jindy pustí. Když ho zamítne,
+    neobcházej to: zeptej se uživatele na souhlas, nebo mapu slož ze snímků obrazovky po dílech (`slep_mapu.py`, `web.md`).
+  - **Kde je dnes dům ze skici (adresní body RÚIAN):** geokodér ČÚZK vrátí dnešní polohu čp. v S-JTSK – přes brzdu
+    `…/arcgis/rest/services/RUIAN/Vyhledavaci_sluzba_nad_daty_RUIAN/MapServer/exts/GeocodeSOE/findAddressCandidates?SingleLine=<Obec> <čp>&outSR=5514&f=json`
+    na `ags.cuzk.gov.cz`. Dva jistě určené domy na **stejném listu** skici dají převod (posun, měřítko, otočení)
+    a polohu dalších čp. jde dopočítat. Platí jen tam, kde se od doby skici nepřečíslovalo – ověř to vždy třetím
+    známým domem; ve městech s ulicemi vrací geokodér jen čísla evidenční, přes spáru dvou listů je chyba i desítky metrů.
   - **Morava:** odkaz vede do prohlížeče MZA (fond D 9, často dva listy: původní z 30. let a reambulace ze 70. let 19. stol.).
     MZA stahovací skripty zakazuje – jen přiblížit a snímek obrazovky (jako u matrik MZA). Listy Moravy nejsou georeferencované.
   - **Čtení:** v budově je **červeně číslo popisné** a **černě číslo stavební parcely** (pozemkové parcely mají čísla

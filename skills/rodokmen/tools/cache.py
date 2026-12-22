@@ -10,8 +10,8 @@ uložený snímek se smaže a stáhne znovu). Porta fontium a eBadatelna dělaj�
 snímku bez sítě.
 
 Mezipaměť je společná pro všechny projekty na počítači: ~/.cache/rodokmen_snimky/ (Windows
-%LOCALAPPDATA%\\rodokmen_snimky), jinou složku nastaví proměnná RODOKMEN_SNIMKY. Nejvýš 5 GB (RODOKMEN_SNIMKY_GB),
-nejdéle nepoužité soubory se mažou samy. Celou složku lze kdykoli smazat, nástroje si obrázky stáhnou znovu.
+%LOCALAPPDATA%\\rodokmen_snimky), jinou složku nastaví proměnná RODOKMEN_SNIMKY. Nejvýš 5 GB (RODOKMEN_SNIMKY_GB,
+0 = nikdy nemazat), nejdéle nepoužité soubory se mažou samy. Celou složku lze kdykoli smazat, nástroje si obrázky stáhnou znovu.
 
 Použití (z kořene projektu):
   cache.py stav                       -> kolik místa zabírá a kolik stažení z archivu ušetřila (podrobně slusne.py stav)
@@ -153,7 +153,7 @@ def uklid():
                 except OSError:
                     pass
     celkem = sum(s for _, s, _ in soubory)
-    if celkem <= LIMIT:
+    if not LIMIT or celkem <= LIMIT:
         return
     for _, s, p in sorted(soubory):
         try:
@@ -452,8 +452,9 @@ def main(a):
             for f in fs:
                 n += 1
                 s += os.path.getsize(os.path.join(d, f))
-        print(f"{KOREN}: {n} souborů, {s / 1024 ** 2:.0f} MB z {LIMIT / 1024 ** 3:g} GB "
-              "(nejdéle nepoužité se nad limitem mažou samy)")
+        print(f"{KOREN}: {n} souborů, {s / 1024 ** 2:.0f} MB "
+              + (f"z {LIMIT / 1024 ** 3:g} GB (nejdéle nepoužité se nad limitem mažou samy)" if LIMIT
+                 else "(bez limitu, RODOKMEN_SNIMKY_GB=0 – nic se nemaže)"))
         try:
             slusne = _slusne()
             slusne._stav_mezipameti(slusne._slozka())

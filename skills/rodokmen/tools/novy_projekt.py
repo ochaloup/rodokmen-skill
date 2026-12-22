@@ -23,7 +23,7 @@ i šablonou a u souboru smazaného v projektu, který šablona změnila, soubor 
 pracovni/zaloha_<datum>/nova_sablona/ (u konfliktu sloučení s gitem i návrh se značkami) a zapíše ji do
 .skill_sablona/cekajici.json; hlásí ho, dokud ho nevyřešíte (--vyreseno uloží jako základ právě tento návrh).
 Soubor, který šablona už nemá, nemaže: hlásí ho, dokud ho nesmažete ručně a nespustíte --vyreseno. Odkazy (symlink,
-junction) mimo projekt a na místě záloh, složku místo souboru a cesty lišící se jen velikostí písmen ohlásí a přeskočí.
+junction) mimo projekt (kromě samotné pracovni/) a na místě záloh, složku místo souboru a cesty lišící se jen velikostí písmen ohlásí a přeskočí.
 Projekt bez .skill_sablona/ (ze starší verze) přepíše a původní verze změněných souborů uloží do
 pracovni/zaloha_<datum>/puvodni/.
 """
@@ -109,11 +109,17 @@ def sloucit(nase, zaklad, nova):
 
 def mimo(dst, *cesty):
     """Vede některá cesta přes odkaz (symlink, junction) mimo projekt? Poslední článek se nepočítá – symlink na místě
-    souboru zapis() jen nahradí. Takovou cestu ohlásí a volající ji přeskočí."""
+    souboru zapis() jen nahradí. Takovou cestu ohlásí a volající ji přeskočí. Výjimka: sama složka pracovni/ smí být
+    odkaz (uživatel ji má na jiném disku kvůli místu)."""
     koren = os.path.normcase(os.path.realpath(dst)) + os.sep
+    prac = os.path.join(dst, "pracovni")
+    cil = os.path.normcase(os.path.realpath(prac)) + os.sep
+    v_pracovni = (os.path.normcase(prac) + os.sep, cil)
     for p in cesty:
-        real = os.path.join(os.path.realpath(os.path.dirname(p)), os.path.basename(p))
-        if not os.path.normcase(real).startswith(koren):
+        real = os.path.normcase(os.path.join(os.path.realpath(os.path.dirname(p)), os.path.basename(p)))
+        if os.path.normcase(p).startswith(v_pracovni) and real.startswith(cil):
+            continue
+        if not real.startswith(koren):
             print(f"POZOR: {p} vede mimo projekt (odkaz) – přeskakuji.")
             return True
     return False
@@ -397,8 +403,8 @@ def nastaveni_codex(dst):
 
 
 def _verze(text):
-    m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", (text or "").strip())
-    return tuple(int(x) for x in m.groups()) if m else None
+    m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)(?:-([0-9a-z]+))?", (text or "").strip())
+    return (*(int(x) for x in m.groups()[:3]), 1 if m[4] else 0, m[4] or "") if m else None
 
 
 def zkontroluj_verzi(dst):

@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-a – 22. 12. 2026
+Fork nad 0.13.1: všechny změny forku 0.12.3-b až 0.12.3-zc (níže) přenesené na verzi 0.13.1. Kde upstream převzal
+a upravil totéž (odkazy ARON, vějíř, kontrola rodičů, obce na mapě, písemnosti vrchnosti), platí jeho verze.
+
 ## 0.13.1 – 22. 12. 2026
 
 Skill jde nově používat i v Codexu, zatím zkušebně. V Claude Code se nic nemění.
@@ -106,6 +110,194 @@ projektu (Claude ji nabídne sám).
 **Návody**
 - Těžké písmo může Claude dát přečíst i pomocníkovi na nejsilnějším modelu; jména a čísla ověřuje zvlášť (částečně #119).
 
+
+# Změny forku nad 0.12.3 (0.12.3-b až 0.12.3-zc)
+
+## 0.12.3-zc – 22. 12. 2026
+### Nástroje
+- rodokmen-podcast 0.3.28: při dělení celé nahrávky (`cely_dil.py rozdel`) končí část za posledním slovem; nádech před další částí už nezazní před znělkou.
+
+## 0.12.3-zb – 21. 12. 2026
+### Návody
+- rodokmen-animace 0.4.3 a rodokmen-podcast 0.3.27: citát z pamětí a dopisů doslova, i s chybou nebo zvláštností pisatele.
+
+## 0.12.3-za – 21. 12. 2026
+### Návody
+- rodokmen-animace 0.4.2: doporučený hlas animací Fenrir, styl Promote (jiný než podcast).
+- rodokmen-podcast 0.3.26: citát uvést slovesem, nebo vůbec; ne „shrnul jednou větou“, „suše“, „po svém“. `podcast.py pocty` je hlásí.
+
+## 0.12.3-z – 20. 12. 2026
+### Návody
+- Sdílené indexy matrik: před čtením knihy zkusit matriky-index (přečtené zápisy) a mapa-matrik (snímek → rok a ves),
+  a se souhlasem uživatele do nich vrátit, co projekt přečetl (`portaly.md` → Sdílené indexy matrik).
+
+## 0.12.3-y – 20. 12. 2026
+### Návody
+- rodokmen-animace 0.4.1: žádné bleskové záběry, každý obraz je vidět aspoň 2,5 vteřiny.
+
+## 0.12.3-x – 20. 12. 2026
+### Opravy
+- Web na Cloudflare: ve videu i zvuku jde přeskakovat. Přihlašovací brána posílala vždy celý soubor, takže šlo jen spustit
+  a zastavit. Oprava se projeví po aktualizaci projektu a novém nasazení.
+### Návody
+- rodokmen-animace 0.4.0: doporučení, aby se děti ve filmu neztratily, a kontrola opakování v textu.
+
+## 0.12.3-w – 18. 12. 2026
+- rodokmen-animace 0.3.1: ve vyprávění pro děti není „nevíme“ ani otazníky; každé video dostane obrázek s názvem dílu.
+
+## 0.12.3-v – 18. 12. 2026
+- rodokmen-animace 0.3.0: povinná kontrola animace před renderem (`kontrola.mjs`) a pomocníci pro předávání věcí.
+- rodokmen-podcast 0.3.25: `namluveni.py` přijme i krátký text.
+
+## 0.12.3-u – 18. 12. 2026
+- rodokmen-podcast 0.3.24: uchovává se jen výsledné MP3, nahrávky WAV nepatří do gitu.
+- Šablona `.gitignore` vynechává `*.wav` kromě zvuku k animacím a vlastní znělky. Aktualizace projektu `.gitignore` nemění, ve starším projektu řádek doplní Claude před namlouváním.
+- rodokmen-animace 0.2.1: zvuk k animacím se ukládá do gitu i jako WAV.
+
+## 0.12.3-t – 18. 12. 2026
+### Nové
+- rodokmen-podcast 0.3.23: Claude namluví celou řadu podcastu v AI Studiu sám přes Playwright, bez API klíče. Najde špatně řečené
+  letopočty a počty a přemluví jen chybné části.
+- rodokmen-podcast 0.3.22: přepis úseku a vystřižení zopakovaného odstavce (`cely_dil.py usek`, `vystrih`).
+### Návody
+- `rodokmen-podcast/reference/namluveni.md`: postup namlouvání, kontroly a oprav se zkušenostmi ze 14 dílů.
+
+## 0.12.3-s – 18. 12. 2026
+- rodokmen-podcast 0.3.21: přímá adresa AI Studia, mluvčí Algieba, styl Podcast.
+
+## 0.12.3-r – 18. 12. 2026
+- `novy_projekt.py`: složka `pracovni/` smí být odkaz na jiný disk (kvůli místu). Dřív aktualizace takového projektu
+  přeskočila všechny soubory `web/` a `tools/`, ale číslo verze zvedla.
+- Šablona `.gitignore` ignoruje `pracovni` i jako odkaz.
+
+## 0.12.3-q – 18. 12. 2026
+- rodokmen-podcast 0.3.20: kontrola „nevíme“ pozná i „neznáme“, „není jisté“, „nedochovalo se“ a „nikdo nezapsal“.
+
+## 0.12.3-p – 18. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- **rodokmen-animace 0.2.0:** díl bez titulků (zůstávají jako volba), letopočet vlevo dole na pergamenu u dílů z historie, 5–7 drobností pro pozorné na díl. Pauzy 1 s bez lupnutí: posunou se do ticha mezi větami a vyplní šumem z nahrávky; náhled hlásí pauzu uprostřed přechodu scén.
+- **rodokmen-podcast 0.3.19:** neznámá osobní rozhodnutí se v dílu nekomentují, `tempo` dílu a věk, šev mezi částmi, nový druh dílu „o místě“, kontroly `podcast.py svy` a `pocty`.
+
+## 0.12.3-o – 16. 12. 2026
+- rodokmen-podcast 0.3.18: neopakovat v dílu totéž („Řekni to jednou“), jména Tomáš Garrigue Masaryk a atentát na Heydricha.
+
+## 0.12.3-n – 16. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Opravené
+- **rodokmen-podcast 0.3.17:** dělení nahrávky celého dílu na části je spolehlivé a asi dvakrát rychlejší. Čísla se při porovnání vynechávají (hlas je říká slovy, přepis číslicemi), celá nahrávka se zarovná s textem, víc nahrávek se samo přiřadí k textům, ohlásí se text namluvený dvakrát nebo bez nahrávky. Nový příkaz `cely_dil.py over` jen kontroluje, `text --deleni` připraví texty po částech.
+
+## 0.12.3-m – 16. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Nový skill rodokmen-animace 0.1.0: krátký kreslený film k dílu podcastu pro děti (scénář Fable, kresba SVG + GSAP, časování podle nahrávky, titulky, pauzy, úvodní pohlednice se znělkou, závěr se zdroji, render do MP4). Podrobně v `skills/rodokmen-animace/CHANGELOG.md`.
+- Skill rodokmen-podcast 0.3.16: vzpomínkový díl podle pamětí (souhlas, hlas pamětníka, rozpory s doklady).
+
+## 0.12.3-l – 15. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Skill rodokmen-podcast 0.3.15: obecné věci doby bez dokladů a počtů, převody srozumitelné na první poslech, Toulky českou minulostí jako výchozí bod rešerše dějin.
+
+## 0.12.3-k – 15. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Skill rodokmen-podcast 0.3.14: celý díl jedním namluvením a dělení nahrávky podle pauz; pravidla stylu z poslechu (o hledání se nemluví, převod na chůzi střídmě, jedno jméno na jednu věc, krátký závěr dílu); kupní síla jen cenou z téže doby a kraje (tabulka `podcast/CENY.md` a kontrola); sjednocená pravidla o odkazech; u prvního dílu volba krátký úvod / celý díl. Podrobně v `skills/rodokmen-podcast/CHANGELOG.md`.
+
+## 0.12.3-j – 13. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Web: obce na stránce Statistiky odkazují na stránku o obci; když napsaná není, na časovou osu obce.
+
+## 0.12.3-i – 13. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Návody
+- `rodokmen`: každý údaj má zdroj, který jde dohledat – u osob, v příbězích, na stránkách obcí i v zajímavostech.
+  Výpis, který cituje starší knihu, není původní pramen; u důležitých událostí se dohledává originál.
+- `rodokmen-podcast`: co se najde při rešerši podcastu, porovná se s rodokmenem a doplní se i tam, vždy se zdrojem.
+
+## 0.12.3-h – 13. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Skill `rodokmen-podcast`: příprava rodinného podcastu – projde data, udělá rešerši s více agenty, navrhne řadu dílů
+  a napíše podrobný sumář dílu, ze kterého scénář píše jiný model; kontrola scénáře a seznam částí, které je po změně
+  potřeba znovu namluvit.
+
+## 0.12.3-g – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- `kontrola.py`: zápisy, které záměrně necituje žádná osoba (místní událost, jmenovec), jde vypsat ve `web.json`
+  → `"zapisy_bez_osoby_schvaleno"`; kontrola je pak nehlásí.
+
+## 0.12.3-f – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3.
+
+Nové
+- Web: rodokmen pro sourozence – `"vychozi_osoby"` ve `web.json` (jména a krátký tvar); střed vějíře ukáže všechna
+  jména na dva řádky, Statistiky u nulté generace krátký tvar („Jana a sourozenci“).
+
+## 0.12.3-e – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3 – nové stránky webu z pull requestů původního skillu.
+
+Nové
+- Web: stránka **Statistiky** (`/statistiky/`) – povolání, věk dožití a při sňatku, měsíce svateb, místa narození,
+  jména, víra, zápisy podle archivu a období; počítá se jen z faktů přímých předků (PR #19, Bára Soukupová).
+- Web: stránka **Domy** – mapa domů předků podle `data/domy/domy.geojson`; bez něj se v menu neukáže (PR #19).
+- Volitelné původní tvary jmen: pole `zap` v `osoby.py` („V zápisech zapsána jako …“), `"puvodni_jmena": true`
+  ve `web.json` (PR #19).
+- Web: stránka **Kalendář** (`/kalendar/`) – kdo z předků se v který den narodil, byl pokřtěn, oženil se nebo zemřel,
+  bez žijících; další sňatek „× 2)“ se nespojí s partnerem z prvního sňatku (z PR #238, bez stránky Jména).
+
+## 0.12.3-d – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3 – postupy a opravy z projektu.
+
+Nové
+- Skill `rodokmen-badatelna`: živá podpora v knihovně nebo archivu – hlídá složku s fotkami z mobilu, každou
+  fotku hned zařadí, přečte a poradí, co fotit dál (volitelně přenos z Androidu kabelem, `adb-sync.sh`).
+- Stálé adresy osob na webu: `data/adresy.json` drží jednou přidělenou adresu, takže ji nezmění jmenovec ani
+  doplněný rok a staré odkazy v příbězích nevedou na jinou osobu.
+- `cache.py`: `RODOKMEN_SNIMKY_GB=0` = mezipaměť se nikdy nemaže; `stav` to vypíše.
+- Návody: ohleduplné čtení archivů (ochrana proti robotům míří na hromadné stahování, čtení pro rodokmen tempem
+  člověka je v pořádku) a stažení celé knihy, kde ho archiv nabízí; AHMP jen v novém katalogu (postup jako
+  ZA Opava); ZA Opava – výběr snímku přes `form_input`, skryté pole Signatura, FamilySearch 1475346; SOA
+  Litoměřice – `page=` v adrese detailu, po 429 nejdřív zmenšený snímek; Porta fontium – kroniky přes
+  `data-iip-path`, neúplné rejstříky; josefský katastr po domech v archivech obcí; dům ze skici přes adresní
+  body RÚIAN; počeštěná jména; „Script injection timed out“ v Claude in Chrome; NDK přímé odkazy; zdroje jako
+  odkazy; doslovné přepisy knih jen lokálně; úpravy `osoby.py` skriptem.
+
+Opravy
+- `mista.py` odmítne neznámý přepínač (dřív se např. `--dotaz` uložil jako výraz).
+
+## 0.12.3-c – 11. 12. 2026
+Úprava forku ochaloup nad 0.12.3 – úpravy vyzkoušené v delším projektu.
+
+Nové
+- Zajímavosti: export sám doplní odkaz na osobu při první zmínce v oddílu (celé jméno v 1.–5. pádě) a na obec,
+  která má vlastní stránku. Jmenovce propojí jen s rokem v závorce za jménem, žijící osoby ne.
+- Stránka místa odkazuje na stránku obce (`data/stranky/`); jiný název stránky zadá pole `stranka` v `mista.json`.
+- Nesezdaní rodiče: fakt „nesezdán, Jméno Partnera“ (bez „×“). Rodina na webu ho ukáže místo cizího sňatku
+  a kontrola partnera ho uzná.
+- `web.json` → `mapa_bez_obce_schvaleno`: předci s nečitelnou obcí, které kontrola mapy už nehlásí.
+- `aron_img.py`: `ARON_INSECURE=1` pro prošlý certifikát ARONu – jen s výslovným souhlasem uživatele, jen čtení.
+
+Opravy
+- Časová osa obce: kmotr, svědek nebo porodní bába z obce už neudělá z osoby obyvatele obce.
+- Rodina na webu: když žádný sňatek nejmenuje partnera, nevezme sňatek s pořadím na začátku („× 2) 1920 …“ =
+  další manželství s někým jiným).
+- `kontrola.py`: čp. s citací knihy („…, s. 85“, „v knize“) už nehlásí jako nedoložené.
+- Brzda: SOA Litoměřice 5 s mezi dotazy a 1,5 s mezi dlaždicemi (dřív 0,1 s, server vracel 429).
+
+## 0.12.3-b – 11. 12. 2026
+Úprava forku ochaloup nad **0.12.3** (fork převeden na novou oficiální verzi; obsahuje vše z 0.12.3 i z 0.12.1-d).
+
 ## 0.12.3 – 9. 12. 2026
 
 **Nové**
@@ -125,6 +317,34 @@ projektu (Claude ji nabídne sám).
   snímku, kontrast, písmo, chybějící kontext – a zkusí ji odstranit: čte po výřezech, snímek okna prohlížeče
   dělá až po přiblížení, vybledlé písmo s kontrastem. Když to ani tak nejde, napíše, co přečetl, proč zbytek ne
   a co pomůže (plné rozlišení, obec, hledané jméno) – platí i pro jediný obrázek poslaný k přečtení (částečně #119).
+
+## 0.12.1-d – 3. 12. 2026
+Úprava forku ochaloup nad 0.12.1.
+
+Opravy
+- Web, náhled obrázků: po kliku na další obrázek se v okně na chvíli ukázal ten předchozí a pak se přehodil. Okno teď
+  zůstane schované nad ztmavenou stránkou, dokud se nový obrázek nenačte (i při chybě načtení se ukáže); test v `nahled.test.ts`.
+
+## 0.12.1-c – 3. 12. 2026
+Úprava forku ochaloup nad 0.12.1.
+
+Nové
+- `tools/slep_mapu.py`: slepí mapu ze snímků obrazovky a díly zarovná podle obsahu (fázová korelace) – tažení myší
+  v prohlížečích map posun přesně nedodrží; návod v `reference/web.md`.
+- Web: třída `mapa-cela` pro jeden velký obrázek přes celou šířku textu (mapa obce s domy předků).
+
+Návody
+- MZA: žádný pevný denní limit snímků – tempo zhruba 1 snímek za 30–60 s, číst cíleně; po 403/429 stop, pauza aspoň
+  hodinu, pak jeden snímek, při další blokaci do druhého dne (dřív „10–15 snímků denně“ a den pauzy – v praxi zbytečně
+  přísné).
+
+## 0.12.1-b – 3. 12. 2026
+Úprava forku ochaloup nad **0.12.1** (fork převeden na novou oficiální verzi; obsahuje vše z 0.12.1 i z 0.12.0-c).
+
+Nové
+- Návod `reference/web.md`: obrázky, skeny a mapy v co nejlepším rozlišení; mapu obce ze snímků obrazovky skládat
+  z přiblížených dílů do jedné mapy (cíl kolem 4000 × 4000 bodů na celý obrázek stačí, jinak nejvyšší dostupné; víc je zbytečně velké),
+  čistou mapu uložit a kroužky domů kreslit až do kopie.
 
 ## 0.12.1 – 2. 12. 2026
 
@@ -161,6 +381,45 @@ zkontroluje **místa sňatků, příčiny úmrtí a nejbližší příbuzné bez
 **Návody**
 - `data.md` a šablona `osoby.py`: tvar faktů s čárkou a „příčina:“. Před exportem do GEDCOM spustit kontrolu, opravit
   tvar faktů a projít výpisy exportu (sňatky bez místa, úmrtí bez „příčina:“).
+
+## 0.12.0-c – 3. 12. 2026
+Úprava forku ochaloup nad 0.12.0.
+
+Nové
+- Web: klik na obrázek (výřez zápisu, mapa, fotka, dokument) ho ukáže ve velkém okně přímo nad stránkou, čtenář zůstane na stránce. Druhý klik přepne na skutečnou velikost (u map a skic jde posouvat), zavírá se klávesou Esc, křížkem nebo klikem vedle. Ctrl/Cmd+klik nebo prostřední tlačítko dál otevře obrázek v nové kartě. Bez knihovny – vestavěný `<dialog>` (`src/lib/nahled.ts`), platí pro všechny stránky i dosavadní odkazy na obrázky; u jednotlivého odkazu jde vypnout atributem `data-nahled="ne"`.
+- Testy: `tests/web/test_nahled.py` a `npm test` (`src/lib/nahled.test.ts`).
+
+## 0.12.0-b – 1. 12. 2026
+Úprava forku ochaloup nad 0.12.0 (číslo s příponou, aby nekolidovalo s oficiálními verzemi; `verze.py` ho řadí mezi 0.12.0 a 0.12.1).
+
+Opravy forku
+- `novy_projekt.py` rozumí verzi s příponou (0.12.0-b): starší skill nepřepíše projekt založený novějším skillem forku.
+- Testy: `test_mista.py` kopíruje i `chronologie.py`; `test_aktualizace.py` „bez gitu“ funguje i tam, kde je git vedle Pythonu (Linux `/usr/bin`).
+- Strom předků `/strom/`: šipky ← → posouvají strom do strany a strom má výšku okna, takže vodorovný posuvník je vždy vidět (dřív byl až pod celým stromem).
+
+### Úpravy z PR původního skillu
+- #22 ARON: odkaz na snímek otevře správný snímek (id TILE), `aron_img.py odkazy [--opravit]` opraví staré odkazy.
+- #76 `kontrola.py` hlídá časovou návaznost narození, sňatků a úmrtí (`tools/chronologie.py`, pole `overeno`).
+- #55 Vějíř: hardwarově zrychlený posun a přibližování u velkých vějířů (sloučeno s ovládáním z #165 a přiblížením 1:400).
+- #73 Stránka obce s časovou osou `/misto/<obec>/`, odkaz z mapy a osoby; navíc přehled `/mista/` z úvodu, mapy a rodů (bez menu).
+- #20 Strom předků `/strom/` (rozbalovací, i pro předky uvedené dvakrát) – odkaz z vějíře a Malovaných stromů, bez menu.
+- #62 a #249 návody: písemnosti vrchnosti, zemské desky, vodnimlyny.cz; FamilySearch ve vestavěném prohlížeči, sčítání lidu, metodika.
+
+### Úpravy z projektu
+Nové
+- Příběhy osob: `data/pribehy_osob.md` → „Co o něm/ní víme“ na stránce osoby; `tools/pribehy.py` hlídá otiskem,
+  když se data osoby změní (hlásí `kontrola.py` i `npm run data`).
+- Samostatné stránky `data/stranky/*.md` → `/stranka/<adresa>/` (s mapou tras), odkazy na ně z osob, rodů a dokumentů.
+- Stránka Dokumenty (sady z `dokumenty.json`), volitelná sekce „Rodina a archiv“ (`data/rodina_a_archiv.md`) na Zajímavostech.
+- Malované stromy: `tools/strom_graficky.py` a `tools/stromy.sh`, stránka `/stromy/` podle `web.json` → `stromy`.
+- Vějíř na webu do 13. generace; datum aktualizace v patičce úvodní stránky.
+Opravy
+- Strom a mobilní strom u předka, který je v rodokmenu dvakrát (SAME), pokračují jeho rodiči.
+- `kontrola.py`: osoba zapsaná v `osoby.py` dvakrát (druhý zápis tiše přepíše první); rodič s číslem opačného pohlaví
+  (prohození otce a matky); čísla domů z pozemkových knih, kronik a literatury nehlásí jako bez zdroje.
+Návody
+- SOA Litoměřice: obrázkový server omezuje (429/503) – po jednom snímku s pauzou.
+- `docs/poznamky_z_projektu.md`: poznámky z dlouhého projektu (náměty pro další verze).
 
 ## 0.12.0 – 30. 11. 2026
 

@@ -53,6 +53,12 @@ def spust_mista(cache, argv, odpovedi):
     return vystup.getvalue(), json.load(open(out, encoding="utf-8")), dotazy
 
 
+try:
+    spust_mista({}, ["pridej", "Andělka", "--dotaz", "Andělka, Frýdlant"], {})
+    ok("main: neznámý přepínač --dotaz odmítne", False, "neskončil chybou")
+except SystemExit as e:
+    ok("main: neznámý přepínač --dotaz odmítne", "--dotaz" in str(e.code), e.code)
+
 # vyber(): první sídlo, jinak první výsledek s příznakem
 ok("vyber: bar přeskočí, vezme ves", mista.vyber([BAR, VES]) == (VES, True), mista.vyber([BAR, VES]))
 ok("vyber: boundary je obec", mista.vyber([OBEC]) == (OBEC, True))
@@ -164,6 +170,7 @@ d = tempfile.mkdtemp(prefix="kontrola_")
 os.makedirs(os.path.join(d, "tools"))
 os.makedirs(os.path.join(d, "data"))
 shutil.copy(os.path.join(TOOLS, "kontrola.py"), os.path.join(d, "tools"))
+shutil.copy(os.path.join(TOOLS, "chronologie.py"), os.path.join(d, "tools"))
 with open(os.path.join(d, "data", "osoby.py"), "w", encoding="utf-8", newline="\n") as f:
     f.write("P = {1: {'n': 'Jan Novák', 'st': 'doc', 'r': ['k'], 'f': ['* 3. 5. 1850 Přesece čp. 4', 'sedlák v Nové Vsi u Klikova',"
             " '† 1900 z Ostrovce']},\n     2: {'n': 'Josef Novák', 'st': 'doc', 'r': ['k'], 'f': ['* 1820 Holice']}}\n")

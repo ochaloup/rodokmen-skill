@@ -145,13 +145,23 @@ for k in slots:
     p = P.get(k)
     if not p:
         continue
-    name, yrs, st = p["n"], years(p.get("y")), p.get("st")
+    name = " / ".join(p["zap"]) if WEBCFG.get("puvodni_jmena") and p.get("zap") else p["n"]
+    yrs, st = years(p.get("y")), p.get("st")
     if k in HREFS:
         shape = (f'<circle cx="{CX}" cy="{CY}" r="{r1}"/>' if g == 0 else f'<path d="{sector(r0, r1, a0, a1)}"/>')
         links.append(f'<a href="{HREFS[k]}"><title>{html.escape(name)} {html.escape(yrs)}</title>{shape}</a>')
     unknown = st == "unk"
     style = 'font-style="italic" fill="#8A8278"' if unknown else ('font-style="italic" fill="#2B2620"' if st in ("prob", "mh") else 'fill="#1F1A15"')
     if g == 0:
+        jm = (WEBCFG.get("vychozi_osoby") or {}).get("jmena") or []
+        if len(jm) > 1:
+            h = (len(jm) + 1) // 2
+            rows = [", ".join(jm[:h]) + ("," if len(jm) - h > 1 else " a"),
+                    ", ".join(jm[h:-1]) + (" a " if len(jm) - h > 1 else "") + jm[-1]]
+            fs = min(44, 400 / (0.56 * max(len(r) for r in rows)))
+            for j, r in enumerate(rows):
+                texts.append(f'<text x="{CX}" y="{CY - 8 + j * fs * 1.2:.0f}" text-anchor="middle" font-size="{fs:.0f}" font-weight="700" fill="#FFF8EE">{html.escape(r)}</text>')
+            continue
         texts.append(f'<text x="{CX}" y="{CY - 8}" text-anchor="middle" font-size="44" font-weight="700" fill="#FFF8EE">{html.escape(name)}</text>')
         texts.append(f'<text x="{CX}" y="{CY + 46}" text-anchor="middle" font-size="34" fill="#F1E3CF">{html.escape(yrs)}</text>')
         continue
@@ -222,8 +232,6 @@ title = (f'<text x="{W / 2}" y="250" text-anchor="middle" font-family="Georgia, 
 lx, ly = 300, CY + 2240 + 170
 legend = []
 items = [(k, LINES[k][0]) for k in range(8, 16) if k in LINES]
-
-
 def popis_rodu(text, jmeno):
     """První věta popisu rodu, zkrácená na celé slovo, aby se vešla do sloupce legendy.
     Tečka končí větu jen před velkým písmenem nebo na konci a po slově s aspoň 4 znaky – „čp. 41“, „roz. Nová“,
@@ -239,6 +247,7 @@ def popis_rodu(text, jmeno):
     if len(t) > limit:
         t = t[:limit].rsplit(" ", 1)[0].rstrip(",;:–- ") + "…"
     return t
+
 
 
 desc = {k: popis_rodu(LINES[k][1], nm) for k, nm in items}

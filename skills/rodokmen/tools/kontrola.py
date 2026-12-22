@@ -3,6 +3,7 @@
 
 Použití: kontrola.py
 Vypíše CHYBY (rozbijí web nebo jsou věcně špatně) a UPOZORNĚNÍ (něco chybí, doplnit).
+Hlídá i časovou návaznost narození, sňatků a úmrtí (pravidla v tools/chronologie.py, stejná jako na webu).
 Návratový kód 1, pokud jsou chyby.
 """
 import ast, datetime, json, os, re, sys, unicodedata
@@ -11,6 +12,11 @@ if sys.argv[1:2] in (["-h"], ["--help"]):   # nápověda místo pádu
 for _s in (sys.stdout, sys.stderr):   # UTF-8 výstup i na Windows bez -X utf8 (cp1250 neumí třeba „→“)
     if hasattr(_s, "reconfigure"):
         _s.reconfigure(encoding="utf-8", errors="replace")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python -I nepřidává složku skriptu do cesty
+try:
+    import chronologie  # noqa: E402 – pravidla časové návaznosti (tools/chronologie.py)
+except ImportError:   # projekt bez tools/chronologie.py: časová návaznost se nehlídá
+    chronologie = None
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:   # stejná pravidla jako mapa na webu
@@ -211,7 +217,8 @@ def main():
             warn.append(f"prepisy.json „{k}“: chybí překlad („cs“)")
 
     cited = ({r for p in P.values() for r in p.get("r", [])} | {r for s in SIDE for r in s.get("r", [])}
-             | {r for h in ns.get("HYPOTEZY", []) if isinstance(h, dict) for r in h.get("zaznamy", [])})
+             | {r for h in ns.get("HYPOTEZY", []) if isinstance(h, dict) for r in h.get("zaznamy", [])}
+             | set(jload("web.json", {}).get("zapisy_bez_osoby_schvaleno") or []))   # záměrně bez osoby (místní událost)
     for z in zaz:
         k = z.get("klic", "?")
         for f in ("klic", "druh", "datum", "nazev", "shrnuti"):
@@ -230,13 +237,28 @@ def main():
         if k not in prep:
             warn.append(f"zápis {k}: chybí přepis a překlad v data/prepisy.json")
         if k not in cited:
-            warn.append(f"zápis {k}: necituje ho žádná osoba (doplnit do 'r' u osoby nebo bočního příbuzného)")
+            warn.append(f"zápis {k}: necituje ho žádná osoba (doplnit do 'r' u osoby nebo bočního příbuzného; záměr → web.json „zapisy_bez_osoby_schvaleno“)")
 
     znamy = [k for k in range(8, 16) if P.get(k, {}).get("st") in ("doc", "prob")]
     chybi = [f"{k} ({P[k].get('n', '?')})" for k in znamy if k not in LINES]
     if chybi:   # bez LINES web neukáže rody ani barvy ve vějíři
         warn.append(f"LINES: chybí rod pro {', '.join(chybi)}"
                     " – jakmile znáš pradědečky a prababičky (8–15), vyplň v data/osoby.py LINES (reference/data.md)")
+
+    # Časová návaznost: stejná pravidla ukazuje web na stránce Časová osa; ověřený údaj se odškrtne polem overeno.
+    for k in sorted(k for k in P if isinstance(k, int) and chronologie):
+        o = P[k].get("overeno")
+        if o is None:
+            continue
+        if not isinstance(o, dict):
+            warn.append(f"osoba {k}: overeno má být slovník {{\"pravidlo\": \"proč údaj platí\"}}")
+            continue
+        for x in o:
+            if x not in chronologie.PRAVIDLA:
+                warn.append(f"osoba {k}: overeno – neznámé pravidlo '{x}' (platná: {', '.join(chronologie.PRAVIDLA)})")
+    for v in chronologie.kontrola(P, SAME) if chronologie else []:
+        warn.append(f"časová návaznost u osoby {v.k}: {v.text} Pokud údaj platí, přidej k osobě {v.k} "
+                    f"do overeno: \"{v.pravidlo}\": \"proč údaj platí\"")
 
     mista = jload("mista.json", {})
     vzory = []
@@ -317,7 +339,8 @@ def main():
             continue
         kandidati = {k ^ 1} | {a ^ 1 for a, c in SAME.items() if c == k and isinstance(a, int)}
         partneri = {sp for sp in {SAME.get(sp, sp) for sp in kandidati} if sp in P and not neznamy(P[sp])}
-        if partneri and not any(kmeny(P[sp].get("n", "")) & s for sp in partneri for s in satky):
+        nesezdani = [kmeny(f) for f in p.get("f", []) if isinstance(f, str) and "nesezdán" in f]
+        if partneri and not any(kmeny(P[sp].get("n", "")) & s for sp in partneri for s in satky + nesezdani):
             sp = min(partneri)
             warn.append(f"osoba {k} ({p.get('n')}): žádný sňatek (×) nejmenuje partnera {sp} ({P[sp].get('n')})"
                         " – patří sňatek k této osobě, je číslo správně?")
@@ -411,7 +434,8 @@ def main():
         dolozena = set().union(*(cisla_zaz.get(r, set()) | cisla_domu(str(prep.get(r, {}).get("orig", "")))
                                  | cisla_domu(str(prep.get(r, {}).get("cs", ""))) for r in zapisy))
         fakta = [f for f in p.get("f", []) if isinstance(f, str)   # „(podle stromu)“, „(z vyprávění)“ = zdroj označený
-                 and not ZDROJ_CP.search(f) and not CITACE_MATRIKY.search(f)]
+                 and not ZDROJ_CP.search(f) and not CITACE_MATRIKY.search(f)
+                 and not re.search(r"\([^)]*\bknize\b|\([^)]*,\s*s\.\s*\d", f)]   # „v pamětní knize“, „Autor, Dílo, s. 85“
         for c in sorted(set(re.findall(r"čp\.\s*(\d+)", " ".join(fakta))) - dolozena, key=int):
             warn.append(f"osoba {k} ({p.get('n')}): čp. {c} není v žádném citovaném zápisu – ověřit, "
                         "nebo označit zdroj (strom, vyprávění)")
@@ -462,7 +486,7 @@ def main():
         roky = [int(y) for y in re.findall(r"\b1[5-9]\d\d|20\d\d\b", p.get("y", "") + " " + text)]
         texty.append((f"osoba {k}", text + (f" {hranice}" if roky and min(roky) >= 1870 or k < 8 else "")))
     texty += [(f"boční příbuzný {s.get('n')}", s.get("n", "") + " " + s.get("t", "")) for s in SIDE]
-    for f in ("zajimavosti.md", "pribeh.md"):
+    for f in ("zajimavosti.md", "pribeh.md", "pribehy_osob.md"):
         if os.path.exists(os.path.join(DATA, f)):
             obsah = open(os.path.join(DATA, f), encoding="utf-8-sig").read()
             texty += [(f, odst) for odst in re.split(r"\n\s*\n|\n(?=#)", obsah)]   # odstavce i oddíly „## …“
@@ -508,6 +532,16 @@ def main():
         if n >= 6:
             warn.append(f"rod {jmeno} má už {n} generací – je čas napsat příběh rodu "
                         f"(data/pribeh.md, reference/pribehy.md); koncept nejdřív ukaž uživateli v chatu")
+
+    pribehy_py = os.path.join(ROOT, "tools", "pribehy.py")
+    if os.path.exists(pribehy_py):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("pribehy", pribehy_py)
+        pribehy = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pribehy)
+        for k, n in pribehy.stale(P, SIDE):
+            warn.append(f"příběh osoby {k} ({n}) neodpovídá datům – zkontroluj a uprav data/pribehy_osob.md, "
+                        f"pak `python3 -I tools/pribehy.py otisk {k}`")
 
     rows, duplicity_deniku = research_log_stats(os.path.join(DATA, "research_log.md"))
     if duplicity_deniku:
