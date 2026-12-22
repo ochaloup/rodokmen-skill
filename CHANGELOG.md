@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.12.3-zc – 22. 12. 2026
+### Nástroje
+- rodokmen-podcast 0.3.28: při dělení celé nahrávky (`cely_dil.py rozdel`) končí část za posledním slovem; nádech před další částí už nezazní před znělkou.
+
 ## 0.12.3-zb – 21. 12. 2026
 ### Návody
 - rodokmen-animace 0.4.3 a rodokmen-podcast 0.3.27: citát z pamětí a dopisů doslova, i s chybou nebo zvláštností pisatele.

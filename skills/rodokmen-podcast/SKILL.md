@@ -268,6 +268,8 @@ neobnovuj, jen vyměň text. Po chybě (kvóta) zůstává ke stažení předcho
 Má to být rychlé, celý přepis nedělej. Zeptej se jen, kam uživatel nahrávky stáhl; na jménech souborů a pořadí nezáleží.
 0. **Je-li celý díl v jedné nahrávce:** `python PODCAST_DIR/tools/cely_dil.py rozdel podcast/<rod>/<díl> <model> <nahrávka.wav>…`
    přepíše celou nahrávku (asi desetinu její délky), zarovná ji s textem a řeže v pauze před první větou každé části.
+   Každá část končí v první pauze po svém posledním slově: nádech, kterým hlas začíná další větu, by jinak zazněl
+   před znělkou. Nádechy uvnitř části zůstávají, jsou přirozené.
    Části uloží do `zvuk/` v původní kvalitě a vypíše místa, kde hlas něco vynechal, přidal nebo řekl jinak (ta ať uživatel
    poslechne). Víc nahrávek (`cely_dil_cast1.txt` …) dej najednou: každou přiřadí podle začátku k jejímu textu a ohlásí text
    bez nahrávky nebo namluvený dvakrát. Čísla se při porovnání vynechávají: hlas je říká slovy, přepis číslicemi, a části
