@@ -76,6 +76,9 @@ ma("malé písmeno před názvem se nepřibere", "starém [Plzenci]" in out, out
 out = export_web.autolink("Byl z Horní Sloupnice, ženil se v Dolní Sloupnici.\n", {}, [("Sloupnic", "/misto/dolni-sloupnice/", "Dolní Sloupnice")])
 ma("jiná ves s jiným přívlastkem bez odkazu („Horní Sloupnice“)",
    "z Horní Sloupnice, ženil se v [Dolní Sloupnici](/misto/dolni-sloupnice/)." in out, out)
+out = export_web.autolink("<h2 id=\"r\">Rod z Holic</h2>\n\nŽili v Holicích.\n\n<h2 id=\"s\">Druhý rod</h2>\n\nTaké v Holicích.\n", {}, MISTA)
+ma("příběh rodu: nadpis <h2> bez odkazu, oddíl od <h2>",
+   "Rod z Holic</h2>" in out and out.count("[Holicích](/stranka/holice/)") == 2, out)
 
 
 # celý export: rodina nesezdaných rodičů a časová osa obce

@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-e – 22. 12. 2026
+- Příběh rodu (`data/pribeh.md`, stránka Příběhy): první zmínka obce v každém oddíle je odkaz na její stránku, jako
+  v příbězích osob. Oddíl začíná i nadpisem `<h2>`; řádky s HTML (nadpisy, tlačítka) zůstávají bez odkazů.
+
 ## 0.13.1-d – 22. 12. 2026
 - Odkazy na obce (příběhy osob, zajímavosti): u víceslovné obce, jejíž vzor v `mista.json` chytá jen poslední slovo,
   vede odkaz přes celý název („Starém Plzenci“, ne jen „Plzenci“). Obec s jiným přívlastkem před názvem

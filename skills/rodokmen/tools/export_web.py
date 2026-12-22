@@ -123,7 +123,7 @@ def autolink(md, people, places):
         return m.group(1) if m else None
 
     out = []
-    for sec in re.split(r"(?m)^(?=## )", md):
+    for sec in re.split(r"(?m)^(?=## |<h2)", md):
         linked = set(re.findall(r"\]\((/(?:osoba|stranka|misto)/[^)]+?)/?\)", sec))
         linked = {u.rstrip("/") + "/" for u in linked}
         out.append("\n".join(_autolink_line(l, linked, forms, rx_people, rx_places, year) for l in sec.split("\n")))
@@ -131,7 +131,7 @@ def autolink(md, people, places):
 
 
 def _autolink_line(line, linked, forms, rx_people, rx_places, year):
-    if line.startswith("#"):
+    if line.startswith(("#", "<")):   # nadpis nebo HTML blok: markdownový odkaz by se v něm ukázal jako text
         return line
     protected = [m.span() for m in re.finditer(r"\[[^\]]*\]\([^)]*\)|`[^`]*`|<[^>]+>", line)]
     free = lambda a, b: all(b <= s or a >= e for s, e in protected)
@@ -652,7 +652,13 @@ def main():
                                            if os.path.exists(os.path.join(DATA, "stranky", e.get("stranka", slugify(n)) + ".md"))])
         write(os.path.join(gen_dir, dst), text)
     story = os.path.join(DATA, "pribeh.md")
-    write(os.path.join(gen_dir, "pribeh.md"), strip_comments(open(story, encoding="utf-8-sig").read()) if has_story else "---\ntitle: Příběh\nlead: ''\n---\n")
+    if has_story:   # obce v příbězích rodů se dají prokliknout jako v příbězích osob; hlavička (---) beze změny
+        text = strip_comments(open(story, encoding="utf-8-sig").read())
+        head = re.match(r"---\n.*?\n---\n", text, re.S)
+        head = head.group(0) if head else ""
+        write(os.path.join(gen_dir, "pribeh.md"), head + autolink(text[len(head):], {}, place_links))
+    else:
+        write(os.path.join(gen_dir, "pribeh.md"), "---\ntitle: Příběh\nlead: ''\n---\n")
     pages_dir, pages_gen = os.path.join(DATA, "stranky"), os.path.join(gen_dir, "stranky")
     os.makedirs(pages_gen, exist_ok=True)
     page_files = sorted(f for f in os.listdir(pages_dir) if f.endswith(".md")) if os.path.isdir(pages_dir) else []
