@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-f – 22. 12. 2026
+- Malovaný vývod (`strom_graficky.py`): nové pole `"erb_koren": "Obec"` dá erb i na kartičku kořene (dětí);
+  kartička se pak rozšíří, aby erb nezakrýval jméno.
+
 ## 0.13.1-e – 22. 12. 2026
 - Příběh rodu (`data/pribeh.md`, stránka Příběhy): první zmínka obce v každém oddíle je odkaz na její stránku, jako
   v příbězích osob. Oddíl začíná i nadpisem `<h2>`; řádky s HTML (nadpisy, tlačítka) zůstávají bez odkazů.

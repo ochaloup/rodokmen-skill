@@ -2,6 +2,7 @@
 """Grafický „středověký“ strom (přímá linie nebo vývod, "typ": "vyvod"): data/strom_*.json -> SVG + PNG + PDF (Inkscape).
 
 Použití: python3 -I tools/strom_graficky.py data/strom_linie_rodu.json [výstupní_složka]
+Erb na kartičce: "erb" u osoby linie nebo u "dite", ve vývodu "erb_koren" (obec z dokumenty/stromy/erby/erby.json).
 """
 import json
 import os
@@ -117,9 +118,9 @@ def vyvod(data, koren):
     sest = "63" in os_
     if sest:   # 6. generace ve dvou řadách nad sebou (střídavě), jinak se 32 kartiček na šířku nevejde
         rady = {6: (32, 340, 300, 0.3), 5: (16, 320, 760, 0.4), 4: (8, 640, 1330, 0.62), 3: (4, 860, 2060, 0.78),
-                2: (2, 980, 2830, 0.86), 1: (1, 1080, 3600, 0.9)}
+                2: (2, 980, 2830, 0.86), 1: (1, 1080 + 260 * bool(data.get("erb_koren")), 3600, 0.9)}
     else:
-        rady = {5: (16, 350, 320, 0.4), 4: (8, 640, 1150, 0.62), 3: (4, 860, 1980, 0.78), 2: (2, 980, 2800, 0.86), 1: (1, 1080, 3600, 0.9)}
+        rady = {5: (16, 350, 320, 0.4), 4: (8, 640, 1150, 0.62), 3: (4, 860, 1980, 0.78), 2: (2, 980, 2800, 0.86), 1: (1, 1080 + 260 * bool(data.get("erb_koren")), 3600, 0.9)}
     poloha = {}
     for g, (n, w, y, m) in rady.items():
         prvni = 2 ** (g - 1)
@@ -144,7 +145,7 @@ def vyvod(data, koren):
             casti.append(f'<path d="M{cx},{y} C{cx},{(y + py + ph) / 2} {px},{(y + py + ph) / 2} {px},{py + ph}" '
                          f'stroke="{HNEDA}" stroke-width="6" stroke-opacity="0.75" fill="none"/>')
     for k, (cx, y, w, h, m) in poloha.items():
-        casti.append(karta(cx - w / 2, y, os_[str(k)], w=w, h=h, m=m))
+        casti.append(karta(cx - w / 2, y, os_[str(k)], w=w, h=h, m=m, znak=data.get("erb_koren") if k == 1 else None))
     panel = [e for e in data.get("erby_panel", []) if e["obec"] in ERBY]
     pul = (len(panel) + 1) // 2
     for strana, skupina in ((0, panel[:pul]), (1, panel[pul:])):
