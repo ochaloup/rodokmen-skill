@@ -6,7 +6,7 @@ Vypíše CHYBY (rozbijí web nebo jsou věcně špatně) a UPOZORNĚNÍ (něco c
 Hlídá i časovou návaznost narození, sňatků a úmrtí (pravidla v tools/chronologie.py, stejná jako na webu).
 Návratový kód 1, pokud jsou chyby.
 """
-import ast, datetime, json, os, re, sys, unicodedata
+import ast, datetime, json, math, os, re, sys, unicodedata
 if sys.argv[1:2] in (["-h"], ["--help"]):   # nápověda místo pádu
     sys.exit(__doc__.strip())
 for _s in (sys.stdout, sys.stderr):   # UTF-8 výstup i na Windows bez -X utf8 (cp1250 neumí třeba „→“)
@@ -20,10 +20,11 @@ except ImportError:   # projekt bez tools/chronologie.py: časová návaznost se
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:   # stejná pravidla jako mapa na webu
-    from export_web import vlastni_text, zil_v
+    from export_web import vlastni_text, vlastni_zminka, zil_v
 except Exception:   # noqa: BLE001 – starší nebo místně upravený export_web.py (i s chybou při načtení): obce ze všech údajů jako dřív
     def vlastni_text(fakty, muz): return " ".join(fakty)   # noqa: E704
     def zil_v(text, rx, fary=False): return bool(rx.search(text))   # noqa: E704
+    def vlastni_zminka(rx, fact): return bool(rx.search(fact))   # noqa: E704
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -122,6 +123,38 @@ def research_log_stats(path):
             else:
                 videno[klic] = m.group(1)
     return radku, sorted(duplicity, key=str.casefold)
+
+
+DALEKO_KM = 40
+
+
+def vzdalene_obce(P, mista, muz, fary):
+    """Obce předků (od 8), které jsou daleko od všech ostatních obcí osoby, jejích rodičů, partnera a dítěte."""
+    body = {}
+    for n, e in mista.items():
+        try:
+            if "lat" in e and not e.get("hypoteza"):
+                body[n] = (re.compile(e.get("re") or re.escape(n)), e["lat"], e["lon"])
+        except re.error:   # špatný výraz hlásí kontrola míst
+            pass
+
+    def km(a, b):
+        (_, y1, x1), (_, y2, x2) = body[a], body[b]
+        return math.hypot((y1 - y2) * 111.2, (x1 - x2) * 111.2 * math.cos(math.radians(y1)))
+
+    obce = {}
+    for k, p in P.items():
+        if isinstance(k, int) and p.get("f"):
+            text = vlastni_text(p["f"], muz(k, p))
+            obce[k] = {n for n, (rx, *_) in body.items() if zil_v(text, rx, fary) and any(vlastni_zminka(rx, f) for f in p["f"])}
+    for k in sorted(x for x in obce if x >= 8):
+        rodina = set().union(*(obce.get(x, set()) for x in (k // 2, k ^ 1, 2 * k, 2 * k + 1)))
+        for n in sorted(obce[k] - rodina):
+            jine = (obce[k] | rodina) - {n}
+            d = min((km(n, x) for x in jine), default=0)
+            if d > DALEKO_KM:
+                f, m = next((f, m) for f in P[k]["f"] for m in [body[n][0].search(f)] if m)
+                yield k, n, round(d), f[max(0, m.start() - 30):m.end() + 20]
 
 
 def main():
@@ -287,6 +320,15 @@ def main():
         warn.append(f"mapa: {len(bez_mista)} doložených předků nemá v údajích žádnou svou obec z data/mista.json ({seznam})"
                     " – přidej jejich obce: tools/mista.py pridej \"Obec\", pak tools/mista.py; když obec v zápisu"
                     " nejde určit, přidej číslo osoby do web.json → mapa_bez_obce_schvaleno")
+    daleko_ok = jload("web.json", {}).get("mapa_daleko_schvaleno") or []
+    if not isinstance(daleko_ok, list):
+        err.append("web.json: mapa_daleko_schvaleno má být seznam „číslo obec“, např. [\"72 Olomouc\"]")
+        daleko_ok = []
+    for k, obec, km, kde in vzdalene_obce(P, mista, muz, fary):
+        if f"{k} {obec}" not in daleko_ok:
+            warn.append(f"mapa: osoba {k} {P[k].get('n', '?')} je u obce {obec}, {km} km od ostatních obcí své i nejbližší"
+                        f" rodiny („…{kde}…“) – není to jiné místo stejného jména, kniha nebo příjmení? Oprav údaj nebo `re`"
+                        f" v mista.json; když tam opravdu žila, přidej \"{k} {obec}\" do web.json → mapa_daleko_schvaleno")
 
     def kmeny(s):   # první 4 písmena slov bez diakritiky; text v závorce se nepočítá
         s = "".join(c for c in unicodedata.normalize("NFD", re.sub(r"\(.*?\)", "", s).lower())

@@ -6,6 +6,12 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-g – 22. 12. 2026
+- `kontrola.py` nově hlásí obec, která je přes 40 km od ostatních obcí předka i jeho rodičů, partnera a dítěte – bývá to
+  jiná ves stejného jména nebo omyl. Ověřené výjimky patří do `web.json` → `mapa_daleko_schvaleno`.
+- Mapa a odkazy na obce: název knihy („v Červené knize“) už není obec. Na mapu se nepočítá ani jméno panství a kraje
+  a obec, odkud byl kaplan nebo farář.
+
 ## 0.13.1-f – 22. 12. 2026
 - Malovaný vývod (`strom_graficky.py`): nové pole `"erb_koren": "Obec"` dá erb i na kartičku kořene (dětí);
   kartička se pak rozšíří, aby erb nezakrýval jméno.

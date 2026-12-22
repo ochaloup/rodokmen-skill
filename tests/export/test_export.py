@@ -64,6 +64,8 @@ ma("nový oddíl propojí znovu (2. pád „Josefa Malého“)", "[Josefa Maléh
 ma("existující odkaz se nezdvojí", out.count("/stranka/holice/") == 2 and "[[" not in out, out)
 out = export_web.autolink("Narodil se v Petrovicích. Pak žil z Petrovic.\n", {}, [("Petrovic[^k]", "/misto/petrovice/", "Petrovice")])
 ma("příběh osoby: jen obce, bez osob", out == "Narodil se v [Petrovicích](/misto/petrovice/). Pak žil z Petrovic.\n", out)
+out = export_web.autolink("Zápis je v Červené knize. Žil v Červené.\n", {}, [("Červen(?:á|é)\\b", "/misto/cervena/", "Červená")])
+ma("kniha se jménem obce bez odkazu", out == "Zápis je v Červené knize. Žil v [Červené](/misto/cervena/).\n", out)
 out = export_web.autolink("Pocházel z Petrovic. Dál nic.\n", {}, [("Petrovic[^k]", "/misto/petrovice/", "Petrovice")])
 ma("odkaz nebere znak za slovem (vzor „Petrovic[^k]“)", "z [Petrovic](/misto/petrovice/). Dál" in out, out)
 PL = [(r"Plzen(ec|ce|ci)\b", "/misto/stary-plzenec/", "Starý Plzenec")]
