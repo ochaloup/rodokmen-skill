@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-c – 22. 12. 2026
+- Příběhy osob: první zmínka každé obce z `mista.json` je odkaz na její stránku (`/stranka/…`, jinak `/misto/…`),
+  stejně jako v zajímavostech. Odkaz už nebere znak za slovem (vzory typu `Petrovic[^k]`).
+
 ## 0.13.1-b – 22. 12. 2026
 - Návod ke čtení zápisu (z upstream PR #303): `orig` v `prepisy.json` pokračuje na novém řádku tam, kde text pole
   pokračuje na dalším řádku rukopisu (přepis jde spárovat s řádky snímku); nepovinné pole `cetl` v `zaznamy.json` říká,

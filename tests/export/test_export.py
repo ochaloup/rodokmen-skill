@@ -45,7 +45,7 @@ LIDE = {s: o for s, o in ((o["slug"], o) for o in (
     osoba("jan-novak-1801", "Jan Novák", "M"), osoba("jan-novak-1830", "Jan Novák", "M"),
     osoba("anna-novakova", "Anna Nováková", "F"), osoba("josef-maly", "Josef Malý", "M"),
     osoba("petr-novak", "Petr Novák", "M", "Žijící – údaje jen základní.")))}
-MISTA = [("Holic", "holice")]
+MISTA = [("Holic", "/stranka/holice/")]
 TEXT = ("## Svatba v Holicích\n"
         "Anně Novákové bylo dvacet. Anna Nováková se vdala v Holicích. Svědčil Josef Malý.\n"
         "Jan Novák (1801) byl otec, Jan Novák bez roku se nepropojí. Petr Novák žije.\n"
@@ -62,6 +62,10 @@ ma("jmenovec bez roku bez odkazu", "Jan Novák bez roku" in out, out)
 ma("žijící osoba bez odkazu", "Petr Novák žije" in out and "petr-novak" not in out, out)
 ma("nový oddíl propojí znovu (2. pád „Josefa Malého“)", "[Josefa Malého](/osoba/josef-maly/)" in out, out)
 ma("existující odkaz se nezdvojí", out.count("/stranka/holice/") == 2 and "[[" not in out, out)
+out = export_web.autolink("Narodil se v Petrovicích. Pak žil z Petrovic.\n", {}, [("Petrovic[^k]", "/misto/petrovice/")])
+ma("příběh osoby: jen obce, bez osob", out == "Narodil se v [Petrovicích](/misto/petrovice/). Pak žil z Petrovic.\n", out)
+out = export_web.autolink("Pocházel z Petrovic. Dál nic.\n", {}, [("Petrovic[^k]", "/misto/petrovice/")])
+ma("odkaz nebere znak za slovem (vzor „Petrovic[^k]“)", "z [Petrovic](/misto/petrovice/). Dál" in out, out)
 
 
 # celý export: rodina nesezdaných rodičů a časová osa obce

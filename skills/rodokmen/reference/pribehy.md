@@ -78,6 +78,7 @@ jde později doplnit. `kontrola.py` na to upozorní. Uživateli to nabídni, i k
 ## Příběhy osob
 Každá doložená osoba může mít na své stránce krátký příběh „Co o něm/ní víme“: `data/pribehy_osob.md`, oddíl na osobu
 `## <číslo> Jméno <!-- otisk:xxxxxxxx -->` a pod ním 1–3 odstavce (odkazy na osoby `[Jan](/osoba/jan-novak-1801/)`).
+  Obce odkazovat nemusíš: `export_web.py` udělá z první zmínky každé obce z `mista.json` odkaz na její stránku.
 Píše se z fakt, zápisů, rodičů, partnera a bočních příbuzných – nic nedomýšlet, nejistotu říct („nejspíš“, „(?)“).
 U velkých událostí (svatba, úmrtí, převzetí gruntu) stačí věk v závorce, např. „se oženil (32 let)“, 1–2× na příběh.
 - **Otisk:** shrnuje data osoby a nejbližší rodiny. Když se data změní, `kontrola.py` i `npm run data` hlásí příběh jako
