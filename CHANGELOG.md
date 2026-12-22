@@ -6,6 +6,11 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-b – 22. 12. 2026
+- Návod ke čtení zápisu (z upstream PR #303): `orig` v `prepisy.json` pokračuje na novém řádku tam, kde text pole
+  pokračuje na dalším řádku rukopisu (přepis jde spárovat s řádky snímku); nepovinné pole `cetl` v `zaznamy.json` říká,
+  kdo a kdy zápis přečetl (model/effort a datum).
+
 ## 0.13.1-a – 22. 12. 2026
 Fork nad 0.13.1: všechny změny forku 0.12.3-b až 0.12.3-zc (níže) přenesené na verzi 0.13.1. Kde upstream převzal
 a upravil totéž (odkazy ARON, vějíř, kontrola rodičů, obce na mapě, písemnosti vrchnosti), platí jeho verze.
