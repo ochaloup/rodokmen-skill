@@ -15,10 +15,12 @@ shodla. Pomáhá hlavně srovnání s **jinými knihami téhož místa**, samotn
 1. **Srovnávací knihy:** všechny z téže fary nebo panství, i cizí čtení z indexu a naše `zaznamy.json`. Žádná není? Vezmi okolí.
 2. **Kdy:** po rozhodnutí neshod a znovu před PR.
 3. **Každý řádek na snímek**, výřezy obou podob vedle sebe. Rozhoduje nejčitelnější zápis, písmena se srovnávají s touž rukou.
-4. **Verdikt:** stejné (jiný pravopis, sjednotit), oprava, jiné jméno, nejisté (`[?]` a druhá možnost).
-5. **Naše rodina:** všechny její zápisy ze všech knih a stran polož vedle sebe. Stejní rodiče, dům a léta mají dát jedno
+4. **Stejní rodiče** (křestní jména otce a matky, blízké roky, podobné příjmení): porovnej je v celé knize i mezi sousedními
+   vsemi, rodina se stěhuje nebo ji písař zapíše jinam.
+5. **Verdikt:** stejné (jiný pravopis, sjednotit), oprava, jiné jméno, nejisté (`[?]` a druhá možnost).
+6. **Naše rodina:** všechny její zápisy ze všech knih a stran polož vedle sebe. Stejní rodiče, dům a léta mají dát jedno
    příjmení. Liší-li se, znovu na všechny snímky.
-6. **Oprav všude:** v knize, v ostatních knihách, v rodokmenu a příbězích. Odeslaný index podle `odeslani.md`.
+7. **Oprav všude:** v knize, v ostatních knihách, v rodokmenu a příbězích. Odeslaný index podle `odeslani.md`.
 
 ## Slovník jmen místa
 `data/vytezovani/jmena/<fara nebo panství>.tsv`, sloupce `druh podoba varianty roky kde`. Druh je příjmení, ves nebo úřad (farář,
