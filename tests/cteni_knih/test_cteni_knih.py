@@ -1,12 +1,12 @@
-"""Test nástrojů skillu rodokmen-cteni-knih: evidence snímků, porovnání jmen a čtení, zkouška naslepo. Nic nestahuje.
+"""Test nástrojů skillu rodokmen-cteni-knih-opus: evidence snímků, porovnání jmen a čtení, zkouška naslepo. Nic nestahuje.
 
-Z kořene repozitáře: python3 -I tests/cteni_knih/test_cteni_knih.py skills/rodokmen-cteni-knih
+Z kořene repozitáře: python3 -I tests/cteni_knih/test_cteni_knih.py skills/rodokmen-cteni-knih-opus
 """
 import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
 
-T = Path(sys.argv[1] if len(sys.argv) > 1 else "skills/rodokmen-cteni-knih").resolve() / "tools"
+T = Path(sys.argv[1] if len(sys.argv) > 1 else "skills/rodokmen-cteni-knih-opus").resolve() / "tools"
 VYSLEDKY = []
 tmp = Path(tempfile.mkdtemp(prefix="cteni_"))
 SKENY = tmp / "ocr/vca/a1/skeny"

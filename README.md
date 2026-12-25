@@ -147,9 +147,9 @@ skills/rodokmen-podcast/
 skills/rodokmen-animace/
                      krátký kreslený film k dílu podcastu (zkušební 0.1): scénář s vtipem od Fable, kresba SVG,
                      časování podle namluveného hlasu, titulky, úvodní pohlednice a závěr se zdroji, MP4
-skills/rodokmen-cteni-knih/
-                     plné čtení celých knih, které už jsou na disku (zkušební 0.1): čtou místní modely, Claude je učí
-                     a kontroluje; evidence po snímcích, výsledek do rodokmenu, indexu matrik a mapy matrik
+skills/rodokmen-cteni-knih-opus/
+                     plné čtení celých knih, které už jsou na disku (zkušební 0.1): hlavní čtenář je Opus,
+                     místní modely pomáhají; evidence po snímcích, výsledek do rodokmenu, indexu matrik a mapy matrik
 .claude-plugin/      instalace jako plugin
 ```
 

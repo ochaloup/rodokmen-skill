@@ -1,4 +1,7 @@
-# Co je nového ve skillu rodokmen-cteni-knih
+# Co je nového ve skillu rodokmen-cteni-knih-opus
+
+## 0.1.1 – 25. 12. 2026
+- Přejmenováno z `rodokmen-cteni-knih`, aby bylo vidět, že hlavní čtenář je Opus. Postup se nemění.
 
 ## 0.1.0 – 25. 12. 2026
 - První verze: plné čtení knih, jejichž snímky už jsou na disku. Čtou místní modely, Opus je učí, rozhoduje a kontroluje.

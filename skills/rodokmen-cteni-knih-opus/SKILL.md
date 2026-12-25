@@ -1,6 +1,6 @@
 ---
-name: rodokmen-cteni-knih
-description: Plné čtení celých knih, jejichž snímky už jsou na disku (matriky, gruntovní knihy, soupisy; čeština, latina, němčina, kurent). Čtou místní modely, Claude je učí, rozhoduje sporná místa a kontroluje jména. Výsledek opraví a rozšíří rodokmen a pošle pull requesty do matriky-index a mapa-matrik. Eviduje stav po snímcích, takže jde navázat a dočíst nově přidané snímky. Spuštění uživatelem „/rodokmen-cteni-knih [archiv/kniha …]“ je i souhlas s odesláním PR a s jejich licencí. Spouštěcí fráze: „přečti knihu“, „vytěž knihu“, „dočti nové snímky“, „stav čtení knih“.
+name: rodokmen-cteni-knih-opus
+description: Plné čtení celých knih, jejichž snímky už jsou na disku (matriky, gruntovní knihy, soupisy; čeština, latina, němčina, kurent). Hlavní čtenář je Opus (spotřebuje hodně kreditů), místní modely mu pomáhají a jejich čtení slouží ke kontrole. Výsledek opraví a rozšíří rodokmen a pošle pull requesty do matriky-index a mapa-matrik. Eviduje stav po snímcích, takže jde navázat a dočíst nově přidané snímky. Spuštění uživatelem „/rodokmen-cteni-knih-opus [archiv/kniha …]“ je i souhlas s odesláním PR a s jejich licencí. Spouštěcí fráze: „přečti knihu“, „vytěž knihu“, „dočti nové snímky“, „stav čtení knih“.
 ---
 
 # Čtení celých knih z disku
@@ -16,12 +16,13 @@ Kniha je hotová, až jsou splněné všechny čtyři body u všech jejích sní
 řekni a nech v evidenci otevřené.
 
 ## Kdo co dělá
-**Čtou místní modely, Claude neopisuje celou knihu.**
+**Hlavní čtenář je Opus.** Místní modely čtou celou knihu také, ale u starých rukou zatím nestačí (stupeň C), takže zápisy
+píše Opus z výřezů. Kde je místní model dost přesný (stupeň A nebo B), Opus jen rozhoduje a opravuje.
 
 | kdo | role |
 |---|---|
 | místní modely (víc různých) | přečtou celou knihu, naučí se na písaře |
-| **Opus** | učitel (učící řádky), rozhodčí (neshody), kontrolor (jména, data), validátor (zkouška naslepo), vedoucí celé práce |
+| **Opus** | hlavní čtenář u stupně C, učitel (učící řádky), rozhodčí (neshody), kontrolor (jména, data), validátor (zkouška naslepo), vedoucí celé práce |
 | Fable | druhé čtení učících řádků naslepo; místa, která nerozhodl Opus |
 | Codex | druhé oko u míst, která nerozhodl ani Fable; nerozhoduje |
 
