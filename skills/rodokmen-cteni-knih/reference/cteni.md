@@ -13,10 +13,11 @@ je, aby byly **jiného druhu**: naučený a základní model téhož typu se ple
 |---|---|
 | čeština 17.–19. století | PP-OCRv6 (základ k učení), TužkaOCR; hotový otevřený český model rukopisu jsme nenašli |
 | latina 16.–19. století | navíc McCATMuS (kraken, https://zenodo.org/records/13788177), TRIDIS v2 (https://huggingface.co/magistermilitum/tridis_v2_HTR_historical_manuscripts, spíš starší písmo) |
-| německý kurent | navíc TrOCR: https://huggingface.co/dh-unibe/trocr-kurrent (19. století), https://huggingface.co/dh-unibe/trocr-kurrent-XVI-XVII |
+| německý kurent | navíc TrOCR: https://huggingface.co/dh-unibe/trocr-kurrent (19. století), https://huggingface.co/dh-unibe/trocr-kurrent-XVI-XVII, https://huggingface.co/dh-unibe/trocr-german-kurrent-xvi-xix-from-kurrent-v2; celé strany a tabulky https://huggingface.co/13fragments/kurrent-transcriber-1b; české země 19. století https://zenodo.org/records/11673242 (kraken) |
 | kniha ve více jazycích | vybírej po oddílech, ne pro celou knihu |
 
-1. Podívej se do `zkusenosti.md`, na Zenodo a Hugging Face, jestli není něco nového nebo bližšího.
+1. Podívej se do `zkusenosti.md`, na Zenodo a Hugging Face (i podle data, ne jen podle oblíbenosti) a zeptej se Gemini, jestli není
+   něco nového nebo bližšího. Co Gemini najde, ověř na stránce modelu. „Nic dalšího není“ piš jen s tím, kde ses díval.
 2. Každého kandidáta změř na týchž asi 20 kontrolních řádcích každé ruky. Nech si ho, když čte skoro jako nejlepší, nebo když
    trefí jména, která ostatní minuly. Ostatní vyřaď a výsledek zapiš do `zkusenosti.md`, i neúspěch.
 3. Jen modely, které běží na tomto počítači, s licencí pro takové použití a bez spouštění cizího kódu z repozitáře modelu
