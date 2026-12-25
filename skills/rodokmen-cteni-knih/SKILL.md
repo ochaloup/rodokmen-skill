@@ -34,7 +34,7 @@ Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav
 
 1. **Poznej knihu.** `stav.py najdi`. Co to je za pramen, jazyk, písmo, kolik písařů, jak vypadá zápis. Podívej se do
    `data/vytezovani/zkusenosti.md`, co fungovalo u podobné knihy.
-2. **Modely přečtou celou knihu** na pozadí, bez kreditů.
+2. **Najdi modely pro její jazyk a písmo** (`cteni.md`), co nejvíc různých. Ať přečtou celou knihu na pozadí, bez kreditů.
 3. **Opus učí** písaře, kteří mají aspoň 20 stran. Víc písařů se učí souběžně. Naučený model knihu přečte znovu.
 4. **Změř každého písaře** na kontrolním vzorku a urči stupeň kontroly A, B nebo C (`cteni.md`).
 5. **Opus rozhodne a opraví** podle stupně: neshody modelů, neznámá jména, data. Výsledkem jsou celé zápisy.

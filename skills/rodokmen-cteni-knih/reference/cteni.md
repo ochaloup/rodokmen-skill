@@ -6,8 +6,22 @@ Neopisujeme ho. Pokaždé načti aktuální znění: `git fetch upstream` a
 - nic nestahuje (`ocr.py priprav <archiv>/<kniha> --bez-stazeni`) a na začátku se neptá, co chce člověk dělat sám,
 - o souhlasu s odesláním rozhoduje náš skill.
 
-**Který model:** podle písma a jazyka vyber podle toho návodu a podle `zkusenosti.md`. Vždy aspoň dva různé, ať je co porovnat.
-U nové ruky nejdřív zkus modely, které už umí podobnou ruku. Naučené modely nemaž.
+**Které modely:** co nejvíc různých místních modelů, které pro jazyk a písmo knihy dávají smysl, nejméně dva. Důležitější než počet
+je, aby byly **jiného druhu**: naučený a základní model téhož typu se pletou stejně a počítají se jako jeden hlas.
+
+| pramen | zkus (stav 12/2026, nabídku pokaždé ověř) |
+|---|---|
+| čeština 17.–19. století | PP-OCRv6 (základ k učení), TužkaOCR; hotový otevřený český model rukopisu jsme nenašli |
+| latina 16.–19. století | navíc McCATMuS (kraken, https://zenodo.org/records/13788177), TRIDIS v2 (https://huggingface.co/magistermilitum/tridis_v2_HTR_historical_manuscripts, spíš starší písmo) |
+| německý kurent | navíc TrOCR: https://huggingface.co/dh-unibe/trocr-kurrent (19. století), https://huggingface.co/dh-unibe/trocr-kurrent-XVI-XVII |
+| kniha ve více jazycích | vybírej po oddílech, ne pro celou knihu |
+
+1. Podívej se do `zkusenosti.md`, na Zenodo a Hugging Face, jestli není něco nového nebo bližšího.
+2. Každého kandidáta změř na týchž asi 20 kontrolních řádcích každé ruky. Nech si ho, když čte skoro jako nejlepší, nebo když
+   trefí jména, která ostatní minuly. Ostatní vyřaď a výsledek zapiš do `zkusenosti.md`, i neúspěch.
+3. Jen modely, které běží na tomto počítači, s licencí pro takové použití a bez spouštění cizího kódu z repozitáře modelu
+   (`trust_remote_code`). Stažení nad 2 GB řekni předem. Snímky se nikam neposílají.
+4. U nové ruky zkus i modely, které jsme už naučili na podobné ruce. Naučené modely nemaž.
 
 ## Učení
 - Učí se **písař s aspoň 20 stranami**. Neučí se ten, u kterého se základní modely shodnou tak, že návod říká „bez tréninku“.
@@ -15,6 +29,9 @@ U nové ruky nejdřív zkus modely, které už umí podobnou ruku. Naučené mod
   Fable naslepo jen z obrázku. Porovnej znak po znaku i s velikostí písmen a tečkami. Rozdíl rozhodne výřez; sporný řádek
   se neučí. Kontrolní řádky stejně pečlivě, stojí na nich uváděná přesnost.
 - Máme-li ověřené zápisy téže ruky, předvyplní řádky (`archy.py … --precteno`). Je to jen návrh ke kontrole.
+- **Kolik řádků:** 50 až 70 stačí na souvislý text. Čte-li model po naučení jména špatně a ruka má přes 50 stran, ať Opus přečte
+  ukázku ze dvou míst knihy přesně po řádcích a z ní se skriptem spárují stovky řádků. Pár dvojic si prohlédni na obrázku.
+- **Měř jména, ne znaky.** Model s 88 % znaků mohl mít správně jen 38 % jmen.
 - **Souběžně:** každý písař s `OMP_NUM_THREADS=4`, start po 8 s, na 16 jádrech tři. Víc až podle `zatez.py`.
 - Nepomohlo-li učení, zkus jednou víc řádků nebo jiný model. Pak použij lepší z obou a jdi dál.
 
