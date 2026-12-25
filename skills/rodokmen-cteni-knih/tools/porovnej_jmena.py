@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Příjmení proti sobě: v knize, proti ostatním knihám téže fary, podle domu a proti rodokmenu.
 
-  porovnej_jmena.py <čtení.tsv> … [--fara <precteno.tsv> …] [--rodokmen data/osoby.py] [--vystup k_overeni.tsv]
+  porovnej_jmena.py <čtení.tsv> … [--fara <precteno.tsv> …] [--slovnik <jména místa.tsv>]
+                   [--rodokmen data/osoby.py] [--vystup k_overeni.tsv]
 
+Slovník (sloupce druh, podoba, varianty) platí jako další kniha fary, bere se z něj druh „příjmení“.
 Čtení i --fara mají sloupce snimek, datum, obec, osoby, ostatni. Vypíše příjmení, která se mají ověřit NA SNÍMKU:
   kniha   v knize nejvýš 3×, o písmeno se liší od aspoň třikrát častějšího
   fara    v jiných knihách fary není, o písmeno se liší od příjmení, které tam je
@@ -53,6 +55,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cteni", nargs="+")
     ap.add_argument("--fara", nargs="+", default=[])
+    ap.add_argument("--slovnik")
     ap.add_argument("--rodokmen")
     ap.add_argument("--vystup")
     a = ap.parse_args()
@@ -75,6 +78,10 @@ def main():
         for _, p in jmena(r):
             fara[kmen(p)] += 1
             fara_tvar.setdefault(kmen(p), p)
+    for r in zapisy([a.slovnik] if a.slovnik else []):
+        if r["druh"] == "příjmení":
+            fara[kmen(r["podoba"])] += 1
+            fara_tvar.setdefault(kmen(r["podoba"]), r["podoba"])
     radky = []
     for k in sorted(kde):
         n, duvod, podobna = len(kde[k]), [], []
@@ -82,7 +89,7 @@ def main():
         if blizka:
             duvod.append("kniha")
             podobna += [f"{tvary[x].most_common(1)[0][0]} {len(kde[x])}×" for x in blizka]
-        if a.fara and not fara[k]:
+        if fara and not fara[k]:
             blizka = [x for x in fara if o_pismeno(k, x)]
             duvod.append("fara" if blizka else "nové")
             podobna += [f"{fara_tvar[x]} (fara {fara[x]}×)" for x in blizka]
@@ -103,8 +110,8 @@ def main():
     else:
         print(text, end="")
     print(f"# příjmení {len(kde)}, k ověření {len(radky)}:", dict(collections.Counter(r[0] for r in radky)))
-    if not a.fara:
-        print("# bez --fara chybí nejúčinnější kontrola")
+    if not fara:
+        print("# bez --fara nebo --slovnik chybí nejúčinnější kontrola")
     if a.rodokmen:
         predci = collections.defaultdict(list)
         for c, o in runpy.run_path(a.rodokmen)["P"].items():

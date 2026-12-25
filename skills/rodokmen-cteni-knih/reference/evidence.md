@@ -30,3 +30,6 @@ Dělá se ručně po dávkách, když si o to uživatel řekne. Ostatní práce 
 `data/vytezovani/zkusenosti.md`, jeden řádek na písaře:
 kniha a léta | pramen, jazyk, písmo | model a počet učících řádků | přesnost před a po | jména správně ve vzorku | stupeň | zkouška naslepo | spotřeba | co příště
 Podle toho se u další knihy volí model a stupeň a upřesňují hranice. Zapisuj i neúspěch.
+
+**Spotřeba:** na konci knihy pusť na pozadí `spotreba.py <složka knihy>` a podíly kroků zapiš do řádku. Na uživatele se kvůli ní
+neptej a na nic nečekej; nejde-li změřit, vynech ji.

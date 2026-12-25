@@ -75,6 +75,19 @@ try:
     check("běžné příjmení se nehlásí", "\tDvořák\t" not in v, v)
     check("předek nalezen", "RODOKMEN 1 Jan Novák: 6×" in v, v)
 
+    (tmp / "slovnik.tsv").write_text("druh\tpodoba\tvarianty\troky\tkde\npříjmení\tZlámal\t\t\t\nves\tKovák\t\t\t\n", encoding="utf-8")
+    v = nastroj("porovnej_jmena.py", "kniha.tsv", "--fara", "fara.tsv", "--slovnik", "slovnik.tsv")[1]
+    check("slovník místa: známé příjmení projde, ves se nebere", "Zlámal" not in v and "kniha+fara\tKovák" in v, v)
+
+    prepis = tmp / "claude/projects/p/s/subagents/agent-1.jsonl"
+    prepis.parent.mkdir(parents=True)
+    zprava = '{"type":"assistant","message":{"id":"m1","model":"opus","usage":{"output_tokens":2000000}}}\n'
+    prepis.write_text('{"type":"user","timestamp":"2026-12-25","message":{"content":"kniha_x/zadani_kontroly.md"}}\n' + zprava * 2,
+                      encoding="utf-8")
+    os.environ["CLAUDE_CONFIG_DIR"] = str(tmp / "claude")
+    check("spotřeba podle kroku, zpráva jen jednou", "kontroly\topus\t1\t2.00" in nastroj("spotreba.py", "kniha_x")[1])
+    check("spotřeba bez přepisu jen skončí", "vynech" in nastroj("spotreba.py", "jina")[1])
+
     cteni("a.tsv", ("1L", "1735-01-01", "Holice", "dítě: Jan; otec: Jan Novák", "", "Otecz Jan Nowak z Holicz"))
     cteni("b.tsv", ("1L", "1735-01-07", "Holice", "dítě: Jan; otec: Jan Kovák", "", "Otecz Jan Kowak z Holicz"))
     v = nastroj("porovnej_cteni.py", "a.tsv", "b.tsv")[1]

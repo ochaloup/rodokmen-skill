@@ -45,3 +45,7 @@ naučený na chybném řádku navíc potvrdí chybu učitele.
 ## Kontroly dat
 Vyber, co má u pramene smysl: počet zápisů na stranu, pořadí a mezery v datech, věk proti datům, den křtu a narození, čísla domů
 i v textu, u gruntů součty, splátky a návaznost držitelů. Oprava v údajích patří i do `text`.
+
+**Stejná událost ve dvou pramenech:** kde máme druhý pramen, porovnej je. Věk při úmrtí a křest, svatba a křty dětí, úmrtí a nová
+svatba vdovce, držitel a dům v gruntu proti matrice a soupisu. U cizích lidí stačí, co jde spárovat skriptem, u naší rodiny
+projdi všechno. Rozpor = znovu na oba snímky. Sedí-li čtení a prameny si odporují, nech obě znění a u naší rodiny to zapiš mezi rozpory.

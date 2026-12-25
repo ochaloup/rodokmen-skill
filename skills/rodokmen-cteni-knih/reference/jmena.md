@@ -3,7 +3,7 @@
 Totéž příjmení se v knize a v okolí opakuje, jednou čitelně a jindy ne. Porovnání je levné a najde chyby, na kterých se čtení
 shodla. Pomáhá hlavně srovnání s **jinými knihami téhož místa**, samotná kniha najde málo.
 
-`porovnej_jmena.py <čtení> --fara <precteno.tsv jiných knih místa> --rodokmen data/osoby.py --vystup k_overeni.tsv`
+`porovnej_jmena.py <čtení> --fara <precteno.tsv jiných knih místa> --slovnik data/vytezovani/jmena/<místo>.tsv --rodokmen data/osoby.py --vystup k_overeni.tsv`
 
 | důvod | co znamená |
 |---|---|
@@ -19,6 +19,13 @@ shodla. Pomáhá hlavně srovnání s **jinými knihami téhož místa**, samotn
 5. **Naše rodina:** všechny její zápisy ze všech knih a stran polož vedle sebe. Stejní rodiče, dům a léta mají dát jedno
    příjmení. Liší-li se, znovu na všechny snímky.
 6. **Oprav všude:** v knize, v ostatních knihách, v rodokmenu a příbězích. Odeslaný index podle `odeslani.md`.
+
+## Slovník jmen místa
+`data/vytezovani/jmena/<fara nebo panství>.tsv`, sloupce `druh podoba varianty roky kde`. Druh je příjmení, ves nebo úřad (farář,
+rychtář, písař; do `roky` kdy). Varianty jsou podoby v knihách, `kde` je snímek s nejčitelnějším zápisem.
+- **Zapisuj jen jména ověřená na snímku**, hned po každém kole porovnání. Co je nejisté, tam nepatří.
+- **Další kniha místa** ho dostane do zadání kontroly. Kdo čte naslepo, ho nevidí, jinak by četl, co čeká.
+- První slovník místa založ ze sjednocených jmen knih, které už jsou hotové.
 
 Shoda s jinou knihou je podnět, ne důkaz: může jít o jiného člověka nebo jiný pravopis, `text` zůstává doslova. Podobu jména
 neměň hromadně podle dojmu. Faráře, písaře a rychtáře porovnej i se seznamem držitelů úřadu. Špatné jméno, které je v kraji

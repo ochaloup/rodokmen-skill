@@ -38,13 +38,14 @@ Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav
 3. **Opus učí** písaře, kteří mají aspoň 20 stran. Víc písařů se učí souběžně. Naučený model knihu přečte znovu.
 4. **Změř každého písaře** na kontrolním vzorku a urči stupeň kontroly A, B nebo C (`cteni.md`).
 5. **Opus rozhodne a opraví** podle stupně: neshody modelů, neznámá jména, data. Výsledkem jsou celé zápisy.
-6. **Jména proti sobě** (`jmena.md`): v knize, s jinými knihami místa, podle domu a s rodokmenem.
+6. **Jména proti sobě** (`jmena.md`): v knize, s jinými knihami místa, podle domu, se slovníkem místa
+   a s rodokmenem. Stejné události ve dvou pramenech proti sobě.
 7. **Nerozhodnutá místa:** Fable, pak Codex, konečné slovo má Opus nad výřezem.
 8. **Zkouška naslepo** (`zkouska.py`): aspoň 60 zápisů. Chyba = projít celý ten druh chyb, případně přísnější stupeň.
 9. **Rodokmen:** naše zápisy proti čtení, jména proti předkům, opravy, nálezy, příběhy, deník.
 10. **Odeslání** obou PR, pak `stav.py napln` a `stav.py over` bez nesrovnalosti.
 11. **Poučení a zpráva.** Řádek do `zkusenosti.md`. Uživateli: nové o rodině, počty, výsledek zkoušky, nejistá místa,
-    odkazy na PR a kolik kniha stála.
+    odkazy na PR; spotřebu, jen když jde změřit sama.
 
 ## Pravidla, která platí vždy
 - **Rozhoduje snímek**, ne většina modelů, ne jiná kniha a ne to, co dává smysl. Co nejde rozhodnout, má `[?]`.
@@ -75,4 +76,5 @@ odlišné knihy, navrhni uživateli pravidlo do skillu, a raději uprav stávaj�
 | `porovnej_cteni.py` | rozdíly dvou čtení |
 | `pasy.py` | zvětšené pásy strany |
 | `zkouska.py` | zkouška naslepo: výběr a porovnání |
+| `spotreba.py` | tokeny pomocníků podle kroků, bez uživatele |
 | `zatez.py` | vejde se na počítač další kniha? |
