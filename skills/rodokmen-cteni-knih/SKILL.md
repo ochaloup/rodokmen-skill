@@ -45,7 +45,7 @@ Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav
 9. **Rodokmen:** naše zápisy proti čtení, jména proti předkům, opravy, nálezy, příběhy, deník.
 10. **Odeslání** obou PR, pak `stav.py napln` a `stav.py over` bez nesrovnalosti.
 11. **Poučení a zpráva.** Řádek do `zkusenosti.md`. Uživateli: nové o rodině, počty, výsledek zkoušky, nejistá místa,
-    odkazy na PR; spotřebu, jen když jde změřit sama.
+    odkazy na PR.
 
 ## Pravidla, která platí vždy
 - **Rozhoduje snímek**, ne většina modelů, ne jiná kniha a ne to, co dává smysl. Co nejde rozhodnout, má `[?]`.
@@ -76,5 +76,4 @@ odlišné knihy, navrhni uživateli pravidlo do skillu, a raději uprav stávaj�
 | `porovnej_cteni.py` | rozdíly dvou čtení |
 | `pasy.py` | zvětšené pásy strany |
 | `zkouska.py` | zkouška naslepo: výběr a porovnání |
-| `spotreba.py` | tokeny pomocníků podle kroků, bez uživatele |
 | `zatez.py` | vejde se na počítač další kniha? |
