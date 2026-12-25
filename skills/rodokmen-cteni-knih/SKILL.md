@@ -1,0 +1,78 @@
+---
+name: rodokmen-cteni-knih
+description: Plné čtení celých knih, jejichž snímky už jsou na disku (matriky, gruntovní knihy, soupisy; čeština, latina, němčina, kurent). Čtou místní modely, Claude je učí, rozhoduje sporná místa a kontroluje jména. Výsledek opraví a rozšíří rodokmen a pošle pull requesty do matriky-index a mapa-matrik. Eviduje stav po snímcích, takže jde navázat a dočíst nově přidané snímky. Spuštění uživatelem „/rodokmen-cteni-knih [archiv/kniha …]“ je i souhlas s odesláním PR a s jejich licencí. Spouštěcí fráze: „přečti knihu“, „vytěž knihu“, „dočti nové snímky“, „stav čtení knih“.
+---
+
+# Čtení celých knih z disku
+
+## Cíl
+**Přečíst všechno do detailu: každý zápis na každém snímku, který máme, se všemi jmény a poznámkami.** Z toho:
+1. **opravit rodokmen** – každý náš zápis z knihy porovnat s novým čtením,
+2. **rozšířit rodokmen** – najít příbuzné, které jsme přehlédli,
+3. **dát čtení ostatním** – PR do https://github.com/pe-pan/matriky-index,
+4. **ukázat, kde co v knize je** – PR do https://github.com/ondrnovy/mapa-matrik (bez jmen).
+
+Kniha je hotová, až jsou splněné všechny čtyři body u všech jejích snímků na disku. Rozsah sám nezužuj. Co nejde dočíst, hned
+řekni a nech v evidenci otevřené.
+
+## Kdo co dělá
+**Čtou místní modely, Claude neopisuje celou knihu.**
+
+| kdo | role |
+|---|---|
+| místní modely (víc různých) | přečtou celou knihu, naučí se na písaře |
+| **Opus** | učitel (učící řádky), rozhodčí (neshody), kontrolor (jména, data), validátor (zkouška naslepo), vedoucí celé práce |
+| Fable | druhé čtení učících řádků naslepo; místa, která nerozhodl Opus |
+| Codex | druhé oko u míst, která nerozhodl ani Fable; nerozhoduje |
+
+Platí i skill `rodokmen` (zápis do dat, brzda, soukromí). `CTENI_DIR` je složka tohoto skillu. Podrobnosti čti, až je potřebuješ:
+`reference/cteni.md` (modely, učení, stupně kontroly), `jmena.md` (jména proti sobě), `evidence.md` (stav, nové snímky),
+`odeslani.md` (PR).
+
+## Postup jedné knihy
+Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav `data/vytezovani/snimky.tsv`.
+
+1. **Poznej knihu.** `stav.py najdi`. Co to je za pramen, jazyk, písmo, kolik písařů, jak vypadá zápis. Podívej se do
+   `data/vytezovani/zkusenosti.md`, co fungovalo u podobné knihy.
+2. **Modely přečtou celou knihu** na pozadí, bez kreditů.
+3. **Opus učí** písaře, kteří mají aspoň 20 stran. Víc písařů se učí souběžně. Naučený model knihu přečte znovu.
+4. **Změř každého písaře** na kontrolním vzorku a urči stupeň kontroly A, B nebo C (`cteni.md`).
+5. **Opus rozhodne a opraví** podle stupně: neshody modelů, neznámá jména, data. Výsledkem jsou celé zápisy.
+6. **Jména proti sobě** (`jmena.md`): v knize, s jinými knihami místa, podle domu a s rodokmenem.
+7. **Nerozhodnutá místa:** Fable, pak Codex, konečné slovo má Opus nad výřezem.
+8. **Zkouška naslepo** (`zkouska.py`): aspoň 60 zápisů. Chyba = projít celý ten druh chyb, případně přísnější stupeň.
+9. **Rodokmen:** naše zápisy proti čtení, jména proti předkům, opravy, nálezy, příběhy, deník.
+10. **Odeslání** obou PR, pak `stav.py napln` a `stav.py over` bez nesrovnalosti.
+11. **Poučení a zpráva.** Řádek do `zkusenosti.md`. Uživateli: nové o rodině, počty, výsledek zkoušky, nejistá místa,
+    odkazy na PR a kolik kniha stála.
+
+## Pravidla, která platí vždy
+- **Rozhoduje snímek**, ne většina modelů, ne jiná kniha a ne to, co dává smysl. Co nejde rozhodnout, má `[?]`.
+- Claude čte jen ze zvětšených výřezů, nikdy z celé zmenšené strany.
+- **Dvě podoby jména:** `text` doslova, `osoby` a `ostatni` dnešní češtinou. Výklad do nich nepatří.
+- **Nic se nestahuje.** Výjimka: chybí do 10 snímků, zkus je přes brzdu; po první blokaci konec.
+- Do rodokmenu jen naše rodina.
+- Všechno hned na disk. Sezení může kdykoli skončit.
+
+## Souhlas
+Spustil-li skill uživatel, má souhlas s větví a pushem do jeho forků, s otevřením PR v obou projektech a s licencí (index CC BY 4.0,
+mapa CC0). Znovu se neptej. Načetl-li sis skill sám, připrav větve a zeptej se. Souhlas neplatí pro nasazení webu, push
+rodokmenu ani odpovědi správcům.
+
+## Víc knih najednou
+Jen když si o to uživatel řekne. Agentů spusť, kolik je potřeba. Před každou další knihou spusť `zatez.py`, ukaž čísla a
+zeptej se, jestli ji opravdu začít. Bez odpovědi pokračuj v rozdělaných.
+
+## Jak se skill učí
+Kniha je pokaždé jiná. Co se ukázalo u jedné, patří do `data/vytezovani/zkusenosti.md`, ne sem. Potvrdí-li se to u další
+odlišné knihy, navrhni uživateli pravidlo do skillu, a raději uprav stávající, než přidat nové.
+
+## Nástroje (`python3 -I CTENI_DIR/tools/<nástroj>`, z kořene projektu)
+| nástroj | k čemu |
+|---|---|
+| `stav.py` | evidence: `najdi`, `nastav`, `napln`, `over`, `knihy` |
+| `porovnej_jmena.py` | příjmení proti sobě |
+| `porovnej_cteni.py` | rozdíly dvou čtení |
+| `pasy.py` | zvětšené pásy strany |
+| `zkouska.py` | zkouška naslepo: výběr a porovnání |
+| `zatez.py` | vejde se na počítač další kniha? |

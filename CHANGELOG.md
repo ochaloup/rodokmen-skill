@@ -6,6 +6,11 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-h – 25. 12. 2026
+- Nový skill `rodokmen-cteni-knih` (zkušební 0.1): přečte celé knihy, jejichž snímky už jsou na disku. Čtou místní modely,
+  Claude je učí na písaře, rozhoduje sporná místa a porovnává jména mezi knihami. Eviduje stav po snímcích, opraví a doplní
+  rodokmen a pošle čtení do matriky-index a mapa-matrik.
+
 ## 0.13.1-g – 22. 12. 2026
 - `kontrola.py` nově hlásí obec, která je přes 40 km od ostatních obcí předka i jeho rodičů, partnera a dítěte – bývá to
   jiná ves stejného jména nebo omyl. Ověřené výjimky patří do `web.json` → `mapa_daleko_schvaleno`.

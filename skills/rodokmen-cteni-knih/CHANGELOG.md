@@ -1,0 +1,6 @@
+# Co je nového ve skillu rodokmen-cteni-knih
+
+## 0.1.0 – 25. 12. 2026
+- První verze: plné čtení knih, jejichž snímky už jsou na disku. Čtou místní modely, Opus je učí, rozhoduje a kontroluje.
+  Stupeň kontroly podle toho, jak model čte písaře. Porovnání jmen v knize, mezi knihami, podle domu a proti rodokmenu,
+  zkouška naslepo, evidence po snímcích, výsledek do rodokmenu, indexu matrik a mapy matrik.

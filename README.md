@@ -11,7 +11,7 @@ Vznikl při skutečném hledání předků jedné rodiny.
 
 **Autor a správce:** Jindřich Šaršon ([sarsonj@gmail.com](mailto:sarsonj@gmail.com), [GitHub](https://github.com/sarsonj))
 
-**Aktuální verze: 0.13.1-g (vydána 22. 12. 2026; úprava forku nad 0.13.1).** Skill se průběžně vyvíjí – opravuji chyby a doplňuji postupy pro další archivy
+**Aktuální verze: 0.13.1-h (vydána 25. 12. 2026; úprava forku nad 0.13.1).** Skill se průběžně vyvíjí – opravuji chyby a doplňuji postupy pro další archivy
 podle toho, na co narazíte vy. Jak aktualizovat, najdete v části [Aktualizace](#aktualizace), přehled změn
 po verzích v [CHANGELOG.md](CHANGELOG.md).
 
@@ -71,7 +71,7 @@ s přepisem a překladem, „Co hledáme“ a deník hledání. **[Podívejte se
 AI se vyvíjí rychle a za pár měsíců může skill dávat lepší, nebo jen jiné výsledky. Proto je tu uvedeno, s čím byl
 vyzkoušený.
 
-- **Stav k 22. 12. 2026 (verze 0.13.1-g):** v Claude Code používejte jako hlavní model **Claude Opus 5.6**, staré písmo
+- **Stav k 25. 12. 2026 (verze 0.13.1-h):** v Claude Code používejte jako hlavní model **Claude Opus 5.6**, staré písmo
   čte výrazně lépe než předchozí Opus 5.5. Pomocníci, kteří hledají a čtou matriky jako první, běží na
   **Claude Sonnet 5.6**. Každý jejich nález pak hlavní model ověřuje na snímku.
 - **V Codexu** (zkušebně) doporučuji na čtení matrik model **GPT-6.3-Astra**.
@@ -147,6 +147,9 @@ skills/rodokmen-podcast/
 skills/rodokmen-animace/
                      krátký kreslený film k dílu podcastu (zkušební 0.1): scénář s vtipem od Fable, kresba SVG,
                      časování podle namluveného hlasu, titulky, úvodní pohlednice a závěr se zdroji, MP4
+skills/rodokmen-cteni-knih/
+                     plné čtení celých knih, které už jsou na disku (zkušební 0.1): čtou místní modely, Claude je učí
+                     a kontroluje; evidence po snímcích, výsledek do rodokmenu, indexu matrik a mapy matrik
 .claude-plugin/      instalace jako plugin
 ```
 
