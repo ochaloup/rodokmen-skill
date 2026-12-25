@@ -32,6 +32,7 @@ je, aby byly **jiného druhu**: naučený a základní model téhož typu se ple
 - Máme-li ověřené zápisy téže ruky, předvyplní řádky (`archy.py … --precteno`). Je to jen návrh ke kontrole.
 - **Kolik řádků:** 50 až 70 stačí na souvislý text. Čte-li model po naučení jména špatně a ruka má přes 50 stran, ať Opus přečte
   ukázku ze dvou míst knihy přesně po řádcích a z ní se skriptem spárují stovky řádků. Pár dvojic si prohlédni na obrázku.
+  Zkušenost: 900 a 1200 řádků zvedlo jména nejvýš o písmeno vedle z 69 na 91 % a z 54 na 83 %. Stačí 6 epoch.
 - **Měř jména, ne znaky.** Model s 88 % znaků mohl mít správně jen 38 % jmen.
 - **Souběžně:** každý písař s `OMP_NUM_THREADS=4`, start po 8 s, na 16 jádrech tři. Víc až podle `zatez.py`.
 - Nepomohlo-li učení, zkus jednou víc řádků nebo jiný model. Pak použij lepší z obou a jdi dál.
