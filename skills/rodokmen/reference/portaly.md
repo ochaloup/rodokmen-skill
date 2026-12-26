@@ -27,6 +27,17 @@ tak skill pracuje. Nástroje a skripty jen tam, kde je archiv pouští (hlídá 
 listování po stránkách. Než začneš číst velkou část svazku, podívej se na detailu knihy, jestli taková volba je; když
 ano, stáhni knihu jednou a čti ji z disku (`pracovni/<svazek>/`).
 
+## Přihlášení v Playwrightu – `tools/prihlaseni.js`
+Přihlásí uživatele na FamilySearch (účtem Google), ndk.cz (knihovním účtem MZK) a Acta Publica, každý web v nové kartě.
+Použij, když uživatel o přihlášení požádá nebo přihlášení vypršelo.
+1. Skript je jen ve skillu. Zkopíruj ho do `.playwright-mcp/` v projektu (není v gitu) a v kopii nastav `ACCOUNT` na
+   účet Google uživatele. E-mail nikdy nezapisuj do souboru ve skillu. Jiná knihovna než MZK: změň `LIBRARY_IDP`.
+2. Spusť `browser_run_code_unsafe` s `filename: ".playwright-mcp/prihlaseni.js"`. Z terminálu to nejde.
+3. Předem uživateli řekni, ať sleduje okno prohlížeče: heslo, které prohlížeč nepředvyplní, a 2FA zadá sám, skript čeká
+   až 5 minut. O heslo si v chatu neříkej.
+
+Výsledek je stav pro každý web. kramerius5.nkp.cz vlastní přihlášení nemá, jeho odkaz vede na ndk.cz.
+
 ## Sdílené indexy matrik – zkus je vždy před čtením knihy
 Dva otevřené projekty sbírají, co už někdo z matrik vytěžil. Šetří čas i archivy, proto je používej:
 - **matriky-index** (https://github.com/pe-pan/matriky-index, web https://pe-pan.github.io/matriky-index/) – zápisy
@@ -514,7 +525,7 @@ jen prvních ~30 zásahů, proto přidávej slova; `detail osobnosti:15` vypíš
      gisplan.kosice.sk; cintoriny.sk jen část obcí). Rusíni vedení po 1950 jako pravoslavní mají starší zápisy
      v řeckokatolických knihách.
 - **Snímek do projektu (Playwright):** nástroje dostanou od FamilySearch 403, snímek vydá jen přihlášený prohlížeč.
-  Uživatel se jednou přihlásí v okně Playwrightu (přihlášení zůstane). ARK snímku je v adrese prohlížeče
+  Uživatel se jednou přihlásí v okně Playwrightu (výše „Přihlášení v Playwrightu“). ARK snímku je v adrese prohlížeče
   (`/ark:/61903/3:1:…`) i ve výsledcích hledání. Nejdřív `python3 -I tools/cache.py najdi <adresa nebo ark>
   --nahled pracovni/nahled.jpg` – je-li snímek už uložený, prohlížeč nepotřebuješ. Jinak `browser_evaluate`
   s `filename: "pracovni/fs.json"`:

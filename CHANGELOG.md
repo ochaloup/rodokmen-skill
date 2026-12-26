@@ -6,6 +6,11 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-i – 26. 12. 2026
+- Nový skript `prihlaseni.js` pro Playwright: přihlásí na FamilySearch (účtem Google), ndk.cz (knihovním účtem MZK)
+  a Acta Publica. Heslo, které prohlížeč nepředvyplní, a 2FA zadává uživatel sám v okně prohlížeče. Postup je
+  v `portaly.md` → Přihlášení v Playwrightu.
+
 ## 0.13.1-h – 25. 12. 2026
 - Nový skill `rodokmen-cteni-knih-opus` (zkušební 0.1): přečte celé knihy, jejichž snímky už jsou na disku. Hlavní
   čtenář je Opus, místní modely se učí na písaře a pomáhají s kontrolou; jména se porovnávají mezi knihami. Eviduje stav po snímcích, opraví a doplní
