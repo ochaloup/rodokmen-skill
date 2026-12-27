@@ -50,13 +50,18 @@ dat nezapisuje ani jako „nejspíš“.
 **6. Ověření.** `sestav.py` musí skončit bez chyb. Pak přečti hotový Markdown od začátku do konce naposledy a namátkou aspoň
 deset úseků porovnej s průchody. Do `KONTROLA.md` napiš, co je nejisté a **stojí za poslech**, s časem a důvodem, nejdůležitější nahoře.
 
-**7. Vytěžení** je samostatné čtení, ne výpis z paměti po redakci. Otevři hotový přepis a jdi téma po tématu:
-- Ke každé zmíněné osobě vypiš fakta: vztah, narození a úmrtí i s příčinou, sňatky, děti, povolání, školy, bydliště, stěhování.
-- Každý fakt porovnej s `data/osoby.py` (i `SIDE`) a `data/udaje_od_rodiny.md`: potvrzuje, doplňuje, nebo odporuje? Ptej se jen na to, co data neřeknou.
+**7. Vytěžení: dvě čtení hotového přepisu.** Nikdy z paměti po redakci. Výsledkem je `VYTEZENI.md` vedle přepisu
+(formát v `prikazy.md`): každé téma má aspoň jeden řádek, i když se z něj nic nebere.
+- **První čtení, co zaznělo.** Jdi téma po tématu a vypiš každý fakt o každé osobě, i vyslovený mimochodem: vztah, narození, úmrtí
+  a příčina, sňatky, děti, povolání, školy, bydliště, stěhování. Data rodokmenu zatím neotvírej, ať vidíš, co říká nahrávka.
+- **Druhé čtení, porovnání s rodokmenem.** Čti přepis znovu od začátku. U každého řádku otevři záznam osoby v `data/osoby.py`
+  (i `SIDE` a příbuzné kolem), její příběh a `data/udaje_od_rodiny.md`. Zapiš, co tam stojí, a výsledek: *potvrzuje*, *doplňuje*,
+  *odporuje*, nebo *vynecháno* s důvodem. Přepočítej věk a roky. Přidej, co první čtení přehlédlo.
+- U bezejmenných („jeho bratr“, „babiččina sestra“) zkus osobu najít v datech. Ptej se jen na to, co data neřeknou.
 - Mluví-li dva o téže věci různě, zapiš a uživateli řekni obě verze a kdo je řekl.
-- Na konci projdi seznam témat: každé má zapsaný fakt, nebo důvod, proč ne. Teprve pak je vytěženo.
+- `vytezeno.py` musí skončit bez chyb. Hlídá jen vynechaná témata, ne přehlédnutý fakt uvnitř tématu; od toho je druhé čtení.
 
-**8. Do rodokmenu.** Přepis a metadata do `data/deniky/`, zvuk zůstává v `pracovni/`. Co rodina řekla, do
+**8. Do rodokmenu.** Teprve z `VYTEZENI.md`. Přepis, tabulka a metadata do `data/deniky/`, zvuk zůstává v `pracovni/`. Co rodina řekla, do
 `data/udaje_od_rodiny.md` (kdo, kdy, nahrávka a čas), rozpory do `data/rozpory_a_novinky.md`, stopy do plánu, hledání do deníku. Fakt
 z vyprávění má stav `fam`, nikdy `doc`. Na web jen se souhlasem; hovor o žijících, nemocech, penězích a sporech nejdřív ukaž uživateli.
 Chce-li uživatel něco vynechat, projdi zápis po položkách a škrtni jen to, ne i fakta kolem.

@@ -60,5 +60,29 @@ class Prepis(unittest.TestCase):
         self.assertEqual(spolecne.cas(3723.9), "01:02:03")
 
 
+class Vytezeni(unittest.TestCase):
+    def over(self, *radky):
+        d = Path(tempfile.mkdtemp())
+        (d / "n.md").write_text("# N\n\n### 00:00:00 Svatba\n\n### 00:01:00 Děti\n", encoding="utf-8")
+        (d / "VYTEZENI.md").write_text("## n\n" + "\n".join(radky) + "\n", encoding="utf-8")
+        return subprocess.run([sys.executable, "-I", str(TOOLS / "vytezeno.py"), str(d / "VYTEZENI.md"), str(d / "n.md")],
+                              capture_output=True, text=True)
+
+    def test_uplna_tabulka_projde(self):
+        r = self.over("| 00:00:00 | brali se 1941 | 1941 | potvrzuje |", "| 00:01:00 | hra | – | vynecháno: netýká se rodiny |")
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_chybejici_tema_hlasi(self):
+        r = self.over("| 00:00:00 | brali se 1941 | 1941 | potvrzuje |")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("chybí téma „Děti“", r.stderr)
+
+    def test_prazdny_sloupec_a_cizi_vysledek_hlasi(self):
+        r = self.over("| 00:00:00 | brali se 1941 |  | potvrzuje |", "| 00:01:00 | hra | – | asi nic |")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("4 vyplněné sloupce", r.stderr)
+        self.assertIn("výsledek musí začínat", r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

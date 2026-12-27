@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-m – 27. 12. 2026
+- `rodokmen-prepis-zvuku` 0.2: údaje z nahrávky se berou dvojím čtením. První vypíše, co zaznělo, druhé každý údaj porovná
+  s rodokmenem. Tabulka ukáže, co potvrzuje, doplňuje, odporuje a co se vynechalo; vynechané téma nástroj ohlásí.
+
 ## 0.13.1-l – 27. 12. 2026
 - Nový skill `rodokmen-prepis-zvuku` (zkušební 0.1): přepíše rodinné nahrávky do čitelné češtiny a odliší mluvčí A, B, C.
   Rozpoznává místně, nahrávky nikam neposílá. Tři automatické průchody, dvě kola oprav, kontrola slov, čísel a jmen,

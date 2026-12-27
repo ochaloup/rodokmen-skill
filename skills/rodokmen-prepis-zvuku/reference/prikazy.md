@@ -19,7 +19,7 @@ pracovni/prepis_zvuku/          mimo git
     metadata.json               okolnosti, nahrávky, mluvčí
     pruchody/<klíč>.<model>.<úprava>.json
     mluvci/  redakce/<klíč>.txt  povolena.txt
-data/deniky/<sada>/             <klíč>.md, metadata.json, KONTROLA.md
+data/deniky/<sada>/             <klíč>.md, metadata.json, KONTROLA.md, VYTEZENI.md
 ```
 Pracovní složka není v gitu. Připomeň uživateli zálohu zvuku jinam než na tento disk.
 
@@ -29,6 +29,7 @@ PY ZVUK_DIR/tools/rozpoznej.py <nahrávka> <průchod.json> --model modely/large-
 PY ZVUK_DIR/tools/mluvci.py modely/mluvci/hlasy.onnx prace/<sada>/mluvci "<nahrávka>=<průchod.json>" …
 PY ZVUK_DIR/tools/podklad.py prace/<sada>/pruchody/<klíč>.*.json --mluvci prace/<sada>/mluvci/<klíč>.mluvci.json --od 10:00 --do 20:00
 PY ZVUK_DIR/tools/sestav.py redakce/<klíč>.txt metadata.json <klíč> <výstup> --pruchody … --slovnik modely/slovnik/cs_CZ --povolena povolena.txt
+PY ZVUK_DIR/tools/vytezeno.py data/deniky/<sada>/VYTEZENI.md data/deniky/<sada>/<klíč>.md …
 ```
 V podkladu značí `~` slovo s nízkou jistotou a `A?` nejistý hlas.
 
@@ -38,6 +39,16 @@ V podkladu značí `~` slovo s nízkou jistotou a `A?` nejistý hlas.
 A: Věta. [nejisté slovo?] [nesrozumitelné]
 B?: Odpověď nejistého mluvčího.
 *: děti si hrají, hovor stranou
+```
+
+## VYTEZENI.md
+Nadpis je klíč nahrávky, čas je začátek tématu. Víc faktů v tématu = víc řádků se stejným časem.
+```
+## 10_30
+| Téma | Co zaznělo | Co má rodokmen | Výsledek |
+|---|---|---|---|
+| 00:01:23 | bratr Jan učil v Brně | Jan * 1906, povolání chybí | doplňuje: udaje_od_rodiny |
+| 00:04:10 | děti si hrají | – | vynecháno: netýká se rodiny |
 ```
 
 ## metadata.json
