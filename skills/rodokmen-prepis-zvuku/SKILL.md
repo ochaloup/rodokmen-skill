@@ -51,6 +51,6 @@ deset úseků porovnej s průchody. Do `KONTROLA.md` napiš, co je nejisté a **
 
 **7. Do rodokmenu.** Přepis a metadata do `data/deniky/`, zvuk zůstává v `pracovni/`. Co rodina řekla, do
 `data/udaje_od_rodiny.md` (kdo, kdy, nahrávka a čas), rozpory do `data/rozpory_a_novinky.md`, stopy do plánu, hledání do deníku. Fakt
-z vyprávění má stav `fam`, nikdy `doc`. Do rodokmenu a příběhů jen věcná fakta, osobní výroky vypravěče zůstávají v přepisu. Na web jen se souhlasem; hovor o žijících, nemocech, penězích a sporech nejdřív ukaž uživateli.
+z vyprávění má stav `fam`, nikdy `doc`. Na web jen se souhlasem; hovor o žijících, nemocech, penězích a sporech nejdřív ukaž uživateli.
 
 **8. Zpráva uživateli.** Nejdřív co nového nahrávka říká o rodině, pak kdo je které písmeno a pět až deset míst k poslechu.
