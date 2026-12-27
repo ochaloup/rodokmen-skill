@@ -4,7 +4,7 @@
 // a majitel si toho nevšimne, protože je u Netlify přihlášený.
 // Adresu a stav ochrany zjistí přes netlify-cli (web propojený v .netlify/state.json); --url <adresa> = jen otevřít adresu.
 import { npxSync } from "./npx.mjs";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const BRANA = /document\.cookie\s*=\s*'rodokmen=/;   // přihlašovací stránka (prihlaseni.html z tools/export_web.py)
 // export vyrobí bránu Netlify jen s otázkou v nastavení; bránu Cloudflare vždy, u otevřeného webu s OTEVRENY = true
@@ -101,9 +101,31 @@ for (let pokus = 0; pokus < 3; pokus++) {   // hned po nasazení může web pár
   await new Promise((ok) => setTimeout(ok, 5000));
 }
 
+// První stránka z balíku (scripts/sloucit.mjs), když jsou stránky složky sloučené.
+function zBaliku(d) {
+  const balik = existsSync(`dist/baliky/${d}`) && readdirSync(`dist/baliky/${d}`)[0];
+  if (!balik) return null;
+  const data = readFileSync(`dist/baliky/${d}/${balik}`);
+  return Object.keys(JSON.parse(data.subarray(4, 4 + data.readUInt32LE(0))))[0];
+}
+
 const kam = res.headers.get("location") || "";
 if (BRANA.test(text)) {
-  konec(0, `V pořádku: ${url} bez přihlášení ukáže rodinnou otázku.`);
+  const vnitrni = ["osoba", "zdroj"].flatMap((d) => {
+    const stranka = (existsSync(`dist/${d}`) && readdirSync(`dist/${d}`).find((s) => existsSync(`dist/${d}/${s}/index.html`))) || zBaliku(d);
+    return stranka ? [`/${d}/${encodeURIComponent(stranka)}/`] : [];
+  });
+  for (const cesta of vnitrni) {
+    let r, telo;
+    try {
+      r = await fetch(new URL(cesta, url), { redirect: "manual", headers: { "cache-control": "no-cache" } });
+      telo = await r.text();
+    } catch (e) {
+      konec(1, `CHYBA: vnitřní stránka ${cesta} nejde otevřít (${e.cause?.code || e.message}).`);
+    }
+    if (!BRANA.test(telo)) konec(1, `CHYBA: vnitřní stránka ${cesta} bez přihlášení neukázala rodinnou otázku (odpověď ${r.status}).`);
+  }
+  konec(0, `V pořádku: ${url} bez přihlášení ukáže rodinnou otázku${vnitrni.length ? `, i na stránkách ${vnitrni.join(" a ")}` : ""}.`);
 }
 if ((res.status >= 300 && res.status < 400 && /netlify\.com/.test(kam)) ||
     ((res.status === 401 || res.status === 403) && /netlify|login/i.test(text))) {

@@ -10,7 +10,7 @@ import Base from '../layouts/Base.astro';
   <script is:inline>
     window.addEventListener('DOMContentLoaded', () => {
       if (window.PagefindUI) {
-        new PagefindUI({ element: '#search', showSubResults: true, translations: { placeholder: 'Hledat jméno, místo…', zero_results: 'Nic nenalezeno pro [SEARCH_TERM]' } });
+        new PagefindUI({ element: '#search', showSubResults: true, showImages: false, debounceTimeoutMs: 500, translations: { placeholder: 'Hledat jméno, místo…', zero_results: 'Nic nenalezeno pro [SEARCH_TERM]' } });
       } else {
         document.getElementById('search').textContent = 'Vyhledávání je dostupné až po sestavení webu (npm run build).';
       }

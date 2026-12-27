@@ -9,6 +9,13 @@ Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to 
 ## 0.13.1-j – 27. 12. 2026
 - `metodika.md` → Ztotožnění: u častého jména ve vsi nejdřív rozlišit všechny muže toho jména (matky dětí, domy),
   teprve pak vybrat otce. Bez vlastního křtu dítěte nezakládat starší předky.
+- `kontrola.py` nově hlásí osobu, jejíž vlastní křest jmenuje jinou matku než strom (častá stopa jmenovce). Prověřený případ
+  odškrtne `overeno={"matka-ve-krtu": "proč"}`.
+- Web na Cloudflare: stránky zápisů a úryvky hledání se před nahráním sloučí do balíků, aby se velký rodokmen vešel do
+  limitu 20 000 souborů (u rodokmenu se 4 300 zápisy klesl počet z 25 800 na 14 000). Adresy se nemění.
+- Hledání: výzkumný deník se prohledává po částech a odkaz vede na správné místo. Hledání stahuje méně dat.
+- Deník na webu: řádky tabulky za vloženým odstavcem už nesplynou do jednoho odstavce.
+- Kontrola po nasazení ověří bez přihlášení i jednu stránku osoby a jednoho zápisu.
 
 ## 0.13.1-i – 26. 12. 2026
 - Nový skript `prihlaseni.js` pro Playwright: přihlásí na FamilySearch (účtem Google), ndk.cz (knihovním účtem MZK)

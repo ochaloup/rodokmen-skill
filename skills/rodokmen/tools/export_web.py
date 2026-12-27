@@ -657,6 +657,10 @@ def main():
         path = os.path.join(DATA, src)
         text = open(path, encoding="utf-8-sig").read() if os.path.exists(path) else ""
         text = strip_comments(re.sub(r"^# .*\n", "", text, count=1))
+        if src == "research_log.md":   # řádky za přerušením tabulky potřebují novou hlavičku, jinak splynou v jeden odstavec
+            hlava = re.search(r"^\|[^\n]*\n\|[-| :]+\|\n", text, re.M)
+            if hlava:
+                text = re.sub(r"(?m)^(?!\|)(.*)\n(?=\|(?! # \|))", lambda m: f"{m[1]}\n\n{hlava[0]}", text)
         if src == "zajimavosti.md":
             text = autolink(text, people, [(e.get("re") or re.escape(n), f"/stranka/{e.get('stranka', slugify(n))}/", n)
                                            for n, e in jload("mista.json", {}).items()

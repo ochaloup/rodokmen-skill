@@ -106,6 +106,10 @@ Nasazování i přenos jsou zdarma bez limitu; brána běží před každým sou
    Bránu (`web/cloudflare/worker.js`) a `web/wrangler.jsonc` vyrábí export – ručně neupravovat. Brána musí běžet
    před každým souborem (`run_worker_first`), jinak by šly stránky a fotky stáhnout bez přihlášení.
 Další aktualizace = jen `npm run nasadit-cloudflare`.
+**Limit 20 000 souborů** (Cloudflare zdarma; 25 MiB na soubor): `scripts/sloucit.mjs` proto před nahráním sloučí úryvky
+hledání a stránky zápisů do balíků a brána z nich vydá jen žádaný kus. Adresy se nemění. V náhledu a na jiném hostingu
+zůstávají soubory zvlášť. Dlouhou stránku (deník) dává `scripts/hledani.mjs` do hledání po částech (`<Base hledani="casti">`),
+stránku, která do hledání nepatří, vynechá `hledani="ne"`.
 
 **Pasti:**
 - „You need to verify your email address to use Workers“ (403) u nového účtu: Cloudflare chce ověřený e-mail – ověření
