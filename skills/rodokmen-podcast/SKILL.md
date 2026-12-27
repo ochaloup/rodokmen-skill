@@ -19,6 +19,7 @@ Pracuje se v kořeni projektu rodokmenu (načti skill `rodokmen` kvůli pravidl�
 | `reference/dejepis.md` | kroky 2, 4 a 5 | osa dějin, podle které se vymezí díly a jejich části; co posluchač zná ze školy |
 | `reference/sumar.md` | krok 5 | co je sumář, druhy tvrzení, osnova |
 | `reference/vzpominky.md` | kroky 4–7 u vzpomínkového dílu | souhlas, co je jinak, sumář a kontrola dílu podle pamětí |
+| `reference/cestina.md` | kroky 6, 7 a namluvení | přirozená a spisovná čeština, kontrola textu a výslovnosti |
 | `reference/pro_autora.md` | kroky 4, 5 a 6 | jak se má vyprávět, délka částí, odevzdání |
 
 ## Zásady

@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-podcast
 
+## 0.3.29 – 28. 12. 2026
+- Nový návod `reference/cestina.md`: přirozená a spisovná čeština, kontrola textu před namluvením a výslovnosti v nahrávce.
+
 ## 0.3.28 – 22. 12. 2026
 - `cely_dil.py rozdel`: část končí za svým posledním slovem, nádech před další částí už nezazní před znělkou.
 

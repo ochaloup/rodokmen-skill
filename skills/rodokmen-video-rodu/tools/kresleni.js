@@ -6,7 +6,9 @@ const ctx = document.getElementById('c').getContext('2d');
 const F = 'Lato,sans-serif';
 const INK = '#1f2d3a', TLUM = '#5f7080', CERV = '#c8452d', MODRA = '#2f6f9f', OKR = '#d99a2b', ZEL = '#5d8a4a', PAP = '#ffffff';
 
-const V = n => UVOD + n + PAUZY.reduce((s, [t, d]) => s + (t <= n ? d : 0), 0);
+// Po opravě části nahrávky: casy.js může mít KOTVY = [[čas v původní nahrávce, čas v opravené], …], scéna pak zůstane beze změny.
+const kotva = n => { if (typeof KOTVY === 'undefined') return n; const i = Math.max(1, KOTVY.findIndex(k => n <= k[0])), [a, b] = KOTVY[i - 1], [c, d] = KOTVY[i]; return n > KOTVY.at(-1)[0] ? n - KOTVY.at(-1)[0] + KOTVY.at(-1)[1] : b + (n - a) * (d - b) / (c - a); };
+const V = n0 => { const n = kotva(n0); return UVOD + n + PAUZY.reduce((s, [t, d]) => s + (t <= n + 1e-3 ? d : 0), 0); };
 const mez = (x, a, b) => Math.min(b, Math.max(a, x));
 const hl = x => { x = mez(x, 0, 1); return x * x * (3 - 2 * x); };
 const usek = (t, a, b) => hl((t - a) / (b - a));

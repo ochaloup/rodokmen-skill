@@ -6,6 +6,11 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-o – 28. 12. 2026
+- Podcast, animace a video o rodu mají společný návod na češtinu: přirozené a spisovné věty, žádná vymyšlená obrazná spojení,
+  kontrola větu po větě před namluvením a kontrola výslovnosti v nahrávce.
+- Video o rodu: část nahrávky jde namluvit znovu bez překreslování scény.
+
 ## 0.13.1-n – 27. 12. 2026
 - Nový skill `rodokmen-video-rodu` 0.1.0 (zkušební): přehledové video o jednom rodu pro dospělé, vlevo malovaný strom, vpravo mapa.
 - Čtení knih: první čtení dělá společný model naučený na víc knihách, na písaře se doučí 50 řádky (snadná ruka) nebo

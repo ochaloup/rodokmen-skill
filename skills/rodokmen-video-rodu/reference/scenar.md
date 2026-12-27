@@ -4,6 +4,7 @@
 `vypravec_ai_studio.txt` (týž text s několika `<short pause>` a `<long pause>`).
 
 ## Text
+- **Čeština** podle `reference/cestina.md` skillu `rodokmen-podcast`, autor ji dostane v zadání.
 - **Jeden oblouk.** Najdi, co je na rodu zvláštní (jeden dům po staletí, cesta za prací, řemeslo), a na tom postav pořadí.
 - Věcný a svižný tón se suchým humorem. Bez nostalgie a frází typu „každé jméno má svůj příběh“.
 - **Žádné otázky, otazníky ani „nevíme“**, v hlase ani v obraze. Nejisté se buď řekne pravdivě bez zaváhání, nebo vynechá.

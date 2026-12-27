@@ -1,5 +1,8 @@
 # Co je nového (rodokmen-animace)
 
+## 0.4.4 – 28. 12. 2026
+- Čeština scénáře podle společného návodu `cestina.md` skillu rodokmen-podcast.
+
 ## 0.4.3 – 21. 12. 2026
 - Citát z pamětí a dopisů doslova, i s chybou nebo zvláštností pisatele.
 

@@ -13,10 +13,11 @@ Zkušební verze: kreslicí pomůcky a výroba jsou hotové, scéna (strom, mapa
 1. **Data.** Přímá linie rodu od nejstaršího předka k nejmladšímu členovi, jejich příběhy, zápisy, obce a zajímavosti.
    Má-li linie méně než pět doložených generací, řekni uživateli, že video bude chudé.
 2. **Sumář a scénář** podle `reference/scenar.md`. Píše ho silnější model na psaní (v Claude Code agent `model: "fable"`).
-   Ty ho zkontroluj proti datům: jména, roky, čísla, příbuzenství, počet předků.
+   Ty ho zkontroluj proti datům (jména, roky, čísla, příbuzenství, počet předků) a větu po větě podle `cestina.md`.
 3. **Schválení.** Ukaž uživateli text po záběrech, sporná místa a otázky na rodinu. Dřív nenamlouvej ani nekresli.
 4. **Namluvení** podle `reference/namluveni.md` skillu `rodokmen-podcast`. Hlas a styl drž u všech rodů stejné, zapiš je
-   do `animace/POSTUP.md`. Letopočty a jména v nahrávce ověř.
+   do `animace/POSTUP.md`. Letopočty, jména a výslovnost v nahrávce ověř.
+   Oprava: namluv znovu celé odstavce, vlož je v tichu mezi odstavci a do `casy.js` dej `KOTVY` (`kresleni.js`); scéna se nemění.
 5. **Časy.** `casy.py` a `pauzy.py` ze skillu `rodokmen-animace` dají začátky vět a pauzy. Do `casy.js` dílu patří
    `UVOD`, `PAUZY` a `KONEC_HLASU`; funkce `V(čas v nahrávce)` je převede na čas ve videu, scéna používá jen ji.
 6. **Kreslení.** Zkopíruj `VIDEO_DIR/tools/*` do `animace/`. Scéna načte `casy.js`, `kresleni.js` (text, karta, graf, výřez,
