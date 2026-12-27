@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-p – 28. 12. 2026
+- Video o rodu: seznam kontrol po napsání scénáře (data, míra jistoty, čeština, srozumitelnost, citlivost, obrázky, závěrečná čísla).
+
 ## 0.13.1-o – 28. 12. 2026
 - Podcast, animace a video o rodu mají společný návod na češtinu: přirozené a spisovné věty, žádná vymyšlená obrazná spojení,
   kontrola větu po větě před namluvením a kontrola výslovnosti v nahrávce.

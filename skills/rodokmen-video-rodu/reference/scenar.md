@@ -25,3 +25,14 @@
 4. Obrázky: ověřená cesta, rozměr, co na nich je, autor a licence.
 5. Místa a souřadnice, závěrečné zdroje.
 Délka: asi 2,1 slova za sekundu, k tomu 1 s na záběr. Záběr nad 25 s rozděl.
+
+## Kontroly po napsání (dělá vedoucí model, ne autor)
+Každou nalezenou chybu oprav ve všech čtyřech souborech a kontrolu zopakuj. Bez nich se nenamlouvá.
+1. **Data.** Každé jméno, rok, věk, číslo domu, cena a příbuzenství proti datům projektu, ne jen proti sumáři. Věk a rozdíly let přepočítej.
+2. **Míra jistoty.** Co je v datech „pravděpodobně“ nebo z vyprávění, nesmí v textu znít jako doložené.
+3. **Čeština** větu po větě (`cestina.md`).
+4. **Poslech bez znalosti rodu.** Přečti jen text: je u každé věty jasné, o kom je? Pozor na stejná jména otce a syna a na osobu,
+   která se objeví bez představení. Jeden oblouk, žádný fakt dvakrát.
+5. **Citlivost.** Žijící jen jménem a rokem narození, smrt věcně, nedávné úmrtí co nejstručněji. Nic, co by se někoho v rodině dotklo.
+6. **Obrázky.** Každý otevři: je na něm to, co říká věta, a je z té doby? Autor a licence.
+7. **Čísla v závěru** (generace, předci) spočítej znovu z dat těsně před renderem.
