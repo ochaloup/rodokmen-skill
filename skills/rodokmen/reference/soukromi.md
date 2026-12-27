@@ -6,6 +6,13 @@
 - Citlivé věci z nedávné minulosti (sebevraždy, věznění, nemoci) – zeptej se uživatele, jestli a jak je zmínit.
 - Matriční údaje starší než lhůty jsou veřejné, ale ohleduplnost platí i pro ně (zbytečně nezesměšňovat).
 
+## Skeny z knih, novin a časopisů
+Skeny o rodině **na web patří, i z děl s omezeným přístupem** (v NDK „Díla nedostupná na trhu“): web je soukromý, za rodinnou
+otázkou. Totéž platí pro rodinná videa. Nevynechávej je kvůli licenci a neukládej jen přepis z OCR – obrázek ulož také.
+- Dej tam stranu nebo výřez, kde se o rodině píše, ne celou knihu, a do popisku zdroj (název, rok, strana, odkaz).
+- Ze snímku obrazovky ořízni lištu prohlížeče, bývá v ní číslo čtenářského účtu.
+- Je-li web otevřený všem (`prihlaseni.otevreny`), zeptej se nejdřív uživatele.
+
 ## Před zveřejněním webu projdi s uživatelem
 `python3 -I tools/kontrola.py` hlásí `CITLIVÉ` u textů z posledních ~100 let (sebevražda, nemoc, rozvod, dluhy, nemanželské
 dítě…), které jdou na web – v poznámkách osob, ve „Co hledáme“ (`ISSUES`), u bočních příbuzných, v zajímavostech a v příběhu.

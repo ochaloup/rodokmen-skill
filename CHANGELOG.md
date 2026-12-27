@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-k – 27. 12. 2026
+- `soukromi.md`: skeny z knih, novin a časopisů o rodině patří na soukromý rodinný web i do videí, také z děl s omezeným
+  přístupem. Uvádí se zdroj a ořízne se lišta s číslem čtenářského účtu.
+
 ## 0.13.1-j – 27. 12. 2026
 - `metodika.md` → Ztotožnění: u častého jména ve vsi nejdřív rozlišit všechny muže toho jména (matky dětí, domy),
   teprve pak vybrat otce. Bez vlastního křtu dítěte nezakládat starší předky.
