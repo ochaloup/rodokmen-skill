@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-l – 27. 12. 2026
+- Čtení knih: první čtení dělá společný model naučený na víc knihách, na písaře se doučí 50 řádky (snadná ruka) nebo
+  300 řádky (těžká). Jména dál ověřuje Opus na výřezu.
+
 ## 0.13.1-k – 27. 12. 2026
 - `soukromi.md`: skeny z knih, novin a časopisů o rodině patří na soukromý rodinný web i do videí, také z děl s omezeným
   přístupem. Uvádí se zdroj a ořízne se lišta s číslem čtenářského účtu.

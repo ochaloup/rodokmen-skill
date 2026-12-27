@@ -24,6 +24,11 @@ je, aby byly **jiného druhu**: naučený a základní model téhož typu se ple
    (`trust_remote_code`). Stažení nad 2 GB řekni předem. Snímky se nikam neposílají.
 4. U nové ruky zkus i modely, které jsme už naučili na podobné ruce. Naučené modely nemaž.
 
+**První čtení dělá společný model.** Je-li v projektu větší model naučený na řádcích z víc knih téhož jazyka a písma (cestu drží
+`zkusenosti.md`), začni jím a na písaře ho douč. Snadná ruka 50 řádků, těžká 300. Víc už skoro nepomáhá. Změřeno na knize, kterou
+model neviděl: snadné ruce 94–97 % znaků, těžké 85–88 % a jen asi polovina slov s velkým písmenem bez chyby. Proto i s ním platí
+stupně kontroly níže a jména vždy ověřuje Opus na výřezu.
+
 ## Učení
 - Učí se **písař s aspoň 20 stranami**. Neučí se ten, u kterého se základní modely shodnou tak, že návod říká „bez tréninku“.
 - **Učící řádky potřebují největší jistotu**, model jejich chybu zopakuje v celé knize. Opus je přečte ze zvětšeného výřezu,
