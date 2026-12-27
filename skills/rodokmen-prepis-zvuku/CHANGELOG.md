@@ -3,3 +3,5 @@
 ## 0.1.0 – 27. 12. 2026
 - První verze: tři místní průchody (Faster Whisper), rozlišení mluvčích přes celou sadu nahrávek, dvě kola oprav,
   kontrola proti průchodům, slovníku a rodokmenu, výsledek s okolnostmi vzniku do dat rodokmenu.
+- Vytěžení údajů je samostatné čtení po tématech proti datům rodokmenu.
+- Sporná místa venku: výřez s potlačeným větrem. Nápověda jmen se nepočítá jako opora.

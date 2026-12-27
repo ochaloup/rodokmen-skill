@@ -1,6 +1,6 @@
 # Co se zkoušelo a co z toho plyne
 
-Zkušenosti z listopadu a prosince 2026: 16 nahrávek dědy (14 hodin, 2007–2015), 3 nahrávky babiček a rodinné setkání venku.
+Zkušenosti z listopadu a prosince 2026: 16 nahrávek jednoho pamětníka (14 hodin), 3 kratší rozhovory a rodinné setkání se 6 nahrávkami, zčásti venku.
 Přepis ověřený poslechem k dispozici nebyl, nejde tedy o měření přesnosti.
 
 ## Vývoj postupu
@@ -46,3 +46,8 @@ Hotové rozdělení mluvčích (pyannote v `sherpa-onnx`) našlo na 24 minutách
   Hotová diarizace pyannote ve stejné situaci našla 95 hlasů.
 - Bez grafické karty běžel Turbo asi 0,4násobek a plný model 0,6–0,8násobek délky nahrávky. Tři průchody najednou se navzájem brzdí.
 - Čekat na jiný proces přes `pgrep -f` nejde, příkaz najde sám sebe. Čekej na `"hotovo": true` ve výstupu.
+
+## Co selhalo při vytěžení
+Přepis byl v pořádku, ale údaje se z něj vypsaly jednou a z paměti. Až druhé čtení proti datům doplnilo sourozence, příčinu úmrtí
+a příbuznou, kterou rodokmen už znal. Uživatel mezitím odpovídal na otázku, na kterou odpovídala data, a jméno z průchodu s nápovědou
+se ukázalo jako chybné. Proto je vytěžení vlastní krok.

@@ -43,14 +43,23 @@ Co nedává smysl v žádném průchodu, nedomýšlej.
 - vynechané úseky: buď doplň, nebo řádkem `*:` řekni, co tam je;
 - jména a místa proti `data/osoby.py`, `data/mista.json` a `data/udaje_od_rodiny.md`; roky a věk proti sobě navzájem.
 
-**5. Sporná místa.** Kde na slově záleží (jméno, rok, vztah), rozpoznej výřez znovu: plný model, posunutý začátek, případně
-`--napoveda` se jmény, která jsou ověřená. Nápověda umí jméno podsunout, proto sama nestačí.
+**5. Sporná místa.** Kde na slově záleží (jméno, rok, vztah), rozpoznej výřez 2–4 minuty znovu oběma modely, venku
+s potlačeným větrem (`prikazy.md`). `--napoveda` jen na krátký výřez a nikdy jako opora: jméno, které dal jen průchod s nápovědou, se do
+dat nezapisuje ani jako „nejspíš“.
 
 **6. Ověření.** `sestav.py` musí skončit bez chyb. Pak přečti hotový Markdown od začátku do konce naposledy a namátkou aspoň
 deset úseků porovnej s průchody. Do `KONTROLA.md` napiš, co je nejisté a **stojí za poslech**, s časem a důvodem, nejdůležitější nahoře.
 
-**7. Do rodokmenu.** Přepis a metadata do `data/deniky/`, zvuk zůstává v `pracovni/`. Co rodina řekla, do
+**7. Vytěžení** je samostatné čtení, ne výpis z paměti po redakci. Otevři hotový přepis a jdi téma po tématu:
+- Ke každé zmíněné osobě vypiš fakta: vztah, narození a úmrtí i s příčinou, sňatky, děti, povolání, školy, bydliště, stěhování.
+- Každý fakt porovnej s `data/osoby.py` (i `SIDE`) a `data/udaje_od_rodiny.md`: potvrzuje, doplňuje, nebo odporuje? Ptej se jen na to, co data neřeknou.
+- Mluví-li dva o téže věci různě, zapiš a uživateli řekni obě verze a kdo je řekl.
+- Na konci projdi seznam témat: každé má zapsaný fakt, nebo důvod, proč ne. Teprve pak je vytěženo.
+
+**8. Do rodokmenu.** Přepis a metadata do `data/deniky/`, zvuk zůstává v `pracovni/`. Co rodina řekla, do
 `data/udaje_od_rodiny.md` (kdo, kdy, nahrávka a čas), rozpory do `data/rozpory_a_novinky.md`, stopy do plánu, hledání do deníku. Fakt
 z vyprávění má stav `fam`, nikdy `doc`. Na web jen se souhlasem; hovor o žijících, nemocech, penězích a sporech nejdřív ukaž uživateli.
+Chce-li uživatel něco vynechat, projdi zápis po položkách a škrtni jen to, ne i fakta kolem.
+Opraví-li uživatel, co zaznělo, oprav data; v přepisu nech slova mluvčího a přidej řádek `*:`.
 
-**8. Zpráva uživateli.** Nejdřív co nového nahrávka říká o rodině, pak kdo je které písmeno a pět až deset míst k poslechu.
+**9. Zpráva uživateli.** Nejdřív co nového nahrávka říká o rodině, pak kdo je které písmeno a pět až deset míst k poslechu.

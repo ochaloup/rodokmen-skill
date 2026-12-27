@@ -9,7 +9,7 @@ Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to 
 ## 0.13.1-l – 27. 12. 2026
 - Nový skill `rodokmen-prepis-zvuku` (zkušební 0.1): přepíše rodinné nahrávky do čitelné češtiny a odliší mluvčí A, B, C.
   Rozpoznává místně, nahrávky nikam neposílá. Tři automatické průchody, dvě kola oprav, kontrola slov, čísel a jmen,
-  přepis s okolnostmi vzniku a seznam nejistých míst k poslechu.
+  přepis s okolnostmi vzniku a seznam nejistých míst k poslechu. Údaje pak vytěží po tématech a porovná s rodokmenem.
 
 ## 0.13.1-k – 27. 12. 2026
 - `soukromi.md`: skeny z knih, novin a časopisů o rodině patří na soukromý rodinný web i do videí, také z děl s omezeným
