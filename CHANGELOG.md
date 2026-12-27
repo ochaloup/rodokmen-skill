@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-j – 27. 12. 2026
+- `metodika.md` → Ztotožnění: u častého jména ve vsi nejdřív rozlišit všechny muže toho jména (matky dětí, domy),
+  teprve pak vybrat otce. Bez vlastního křtu dítěte nezakládat starší předky.
+
 ## 0.13.1-i – 26. 12. 2026
 - Nový skript `prihlaseni.js` pro Playwright: přihlásí na FamilySearch (účtem Google), ndk.cz (knihovním účtem MZK)
   a Acta Publica. Heslo, které prohlížeč nepředvyplní, a 2FA zadává uživatel sám v okně prohlížeče. Postup je
