@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-r – 28. 12. 2026
+- Rychlejší příprava webu: obrázky zápisů se kreslí na všech jádrech procesoru. U webu s 5 000 zápisy to v čisté kopii trvá 103 s místo víc než 9 minut.
+
 ## 0.13.1-q – 28. 12. 2026
 - Čtení knih: před knihou se její snímky hledají na celém disku, ne jen ve složce knihy.
 

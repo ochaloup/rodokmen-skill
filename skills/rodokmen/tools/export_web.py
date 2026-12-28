@@ -9,6 +9,7 @@ web/nginx.conf, web/apache.htaccess a web/netlify/edge-functions/brana.js.
 Spouští se z web/ příkazem `npm run data` (nebo přímo `python3 -I tools/export_web.py`, na Windows `python -I -X utf8 …`).
 """
 import hashlib, html, json, os, re, shutil, subprocess, sys, unicodedata
+from concurrent.futures import ThreadPoolExecutor, as_completed
 if sys.argv[1:2] in (["-h"], ["--help"]):   # nápověda místo pádu
     sys.exit(__doc__.strip())
 for _s in (sys.stdout, sys.stderr):   # UTF-8 výstup i na Windows bez -X utf8 (cp1250 neumí třeba „→“)
@@ -352,7 +353,7 @@ def draw_boxes(src, dst, boxes, small):
     cmd = [magick_bin(), src, "-fill", "none", "-stroke", "#d7302a", "-strokewidth", str(sw)]
     for x0, y0, x1, y1 in boxes:
         cmd += ["-draw", f"rectangle {x0 * W:.0f},{y0 * H:.0f},{x1 * W:.0f},{y1 * H:.0f}"]
-    subprocess.run(cmd + ["-quality", "90", dst], check=True)
+    subprocess.run(cmd + ["-quality", "90", dst], check=True, env={**os.environ, "MAGICK_THREAD_LIMIT": "1"})
     return True
 
 
@@ -713,6 +714,13 @@ def main():
     nakresleno = nakresleno or {}
     zv = os.path.join(DATA, "zvyrazneni.json")
     hl_mtime = os.path.getmtime(zv) if os.path.exists(zv) else 0
+
+    def obrazek(sub, key, src, dst, boxes):
+        if not (sub == "zdroje" and boxes and draw_boxes(src, dst, boxes, os.path.join(VYREZY, key + ".jpg"))):
+            shutil.copy2(src, dst)
+        return sub, key, boxes
+
+    prace, zarazeno = [], set()
     try:
         for sub, src_dir in (("img", VYREZY), ("zdroje", ZDROJE)):
             dst_dir = os.path.join(WEB, "public", sub)
@@ -729,9 +737,15 @@ def main():
                     stale = (bool(boxes) and hl_mtime > os.path.getmtime(dst)) if prvni_evidence \
                         else nakresleno.get(key, []) != boxes
                 if stale:
-                    if not (sub == "zdroje" and boxes and draw_boxes(src, dst, boxes, os.path.join(VYREZY, key + ".jpg"))):
-                        shutil.copy2(src, dst)
-                    copied += 1
+                    if dst not in zarazeno:
+                        zarazeno.add(dst)
+                        prace.append((sub, key, src, dst, boxes))
+                elif sub == "zdroje":
+                    nakresleno[key] = boxes
+        with ThreadPoolExecutor(os.cpu_count() or 4) as pool:
+            for ukol in as_completed([pool.submit(obrazek, *p) for p in prace]):
+                sub, key, boxes = ukol.result()
+                copied += 1
                 if sub == "zdroje":
                     nakresleno[key] = boxes   # až po úspěšném nakreslení nebo zkopírování
     finally:   # i po pádu uložit, co už je hotové; zápis přes dočasný soubor, aby nezůstala půlka
