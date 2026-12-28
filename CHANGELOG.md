@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-v – 28. 12. 2026
+- Scénáře podcastu, animací a videí: „podle rodiny“, „vyprávělo se“ nebo „myslíme si“ se neopakuje. Ve videu o rodu zazní
+  jednou, jinde to řekne popisek v obraze.
+
 ## 0.13.1-u – 28. 12. 2026
 - Kontrola dat najde rodiče, které údaj osoby nebo její vlastní křest, svatba či úmrtí jmenuje, ale ve stromu chybí. Nemá-li se
   rodič zakládat (jen kandidát, sporné jméno), důvod patří do `overeno`: `"nezalozeni-rodice"`.

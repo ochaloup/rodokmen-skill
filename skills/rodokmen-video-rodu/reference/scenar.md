@@ -10,7 +10,7 @@
 - **Žádné otázky, otazníky ani „nevíme“**, v hlase ani v obraze. Nejisté se buď řekne pravdivě bez zaváhání, nebo vynechá.
   Otázky na rodinu patří do zprávy uživateli a do úkolů projektu.
 - Smrt, nemoc a chudoba věcně, bez vtipu a bez hudebního důrazu.
-- Rodinné vyprávění označ („podle rodinného vyprávění“), nejvýš dvakrát za díl.
+- Rodinné vyprávění označ v hlase jednou za díl, jinde jen popiskem v obraze (`cestina.md` → Neopakuj, odkud to víš).
 - Žijící lidé jen jménem a rokem narození.
 - Žádný fakt dvakrát. Letopočty v textu slovy, v obraze číslicemi.
 - **Konec:** kolik generací a kolik známých předků má nejmladší člen linie, pak zdroje. Počet spočítej z dat těsně před renderem.
@@ -31,7 +31,7 @@ Každou nalezenou chybu oprav ve všech čtyřech souborech a kontrolu zopakuj. 
 1. **Data.** Každé jméno, rok, věk, číslo domu, cena a příbuzenství proti datům projektu, ne jen proti sumáři. Věk a rozdíly let přepočítej.
 2. **Míra jistoty.** Co je v datech „pravděpodobně“ nebo z vyprávění, nesmí v textu znít jako doložené.
 3. **Čeština** větu po větě (`cestina.md`).
-4. **Poslech bez znalosti rodu.** Přečti jen text: je u každé věty jasné, o kom je? Pozor na stejná jména otce a syna a na osobu,
+4. **Poslech bez znalosti rodu.** Přečti jen text: je u každé věty jasné, o kom je? Pozor na stejná jména otce a syna, na „podle rodiny“ a podobné obraty víc než jednou a na osobu,
    která se objeví bez představení. Jeden oblouk, žádný fakt dvakrát.
 5. **Citlivost.** Žijící jen jménem a rokem narození, smrt věcně, nedávné úmrtí co nejstručněji. Nic, co by se někoho v rodině dotklo.
 6. **Obrázky.** Každý otevři: je na něm to, co říká věta, a je z té doby? Autor a licence.
