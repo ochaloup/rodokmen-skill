@@ -117,6 +117,76 @@ def jina_matka_ve_krtu(P, zaz, prep):
     return nalezy
 
 
+def druhy_pad(jmeno):
+    """Možné tvary 2. pádu křestního jména: Jan → Jana, Matěj → Matěje, Marek → Marka, Jiří → Jiřího, Anna → Anny."""
+    if jmeno[-1] in "íý":
+        return {jmeno + "ho"}
+    if jmeno[-1] == "a":
+        return {jmeno[:-1] + ("i" if jmeno[-2:-1] in "cčjšž" else "y"), jmeno[:-1] + "e"}
+    if jmeno[-1] in "eě":
+        return {jmeno}
+    kratsi = {jmeno[:-2] + jmeno[-1] + "a"} if re.search(r"[^aeiouy]e[klc]$", jmeno) else set()
+    return kratsi or {jmeno + ("e" if jmeno[-1] in "cčjřšžsxz" else "a"), jmeno + "a"}
+
+
+def nezalozeni_rodice(P, SIDE, SAME, zaz, neznamy):
+    """Předci, jejichž údaje nebo vlastní zápis jmenují rodiče, který ve stromu chybí: [(číslo, "otec"/"matka", jméno, kde)]."""
+    muzi, zeny, jmena_zen = set(), set(), set()
+    for p in [*P.values(), *SIDE]:
+        jm = re.match(r"[^\W\d_]{3,}", p.get("n") or "")
+        zena = jm and vypada_na_zenu(p["n"])
+        if zena is not None and jm and jm[0][0].isupper():
+            (zeny if zena else muzi).update(druhy_pad(jm[0]))
+            if zena:
+                jmena_zen.add(jm[0])
+    muzi -= zeny
+    texty = {z.get("klic"): z.get("shrnuti") or "" for z in zaz}
+    # „syn sedláka Jana Nováka a jeho ženy Anny“: mezi „syn“ a jménem jen malá písmena a †, u jména dítěte je 1. pád
+    vazby = [re.compile(rf"\b(?:{kdo})\s+" r"((?:(?:†|po|[a-záčďéěíňóřšťúůýž]+)\s+){0,4})([^\W\d_]+)([^.;]*)")
+             for kdo in ("syn|syna|synem", "dcera|dcery|dceru|dcerou")]
+    nalezy = []
+    for k, p in sorted((k, p) for k, p in P.items() if isinstance(k, int) and k not in SAME and not neznamy(p)):
+        if "nezalozeni-rodice" in (p.get("overeno") or {}):
+            continue
+        mista = [k] + [a for a, c in SAME.items() if c == k and isinstance(a, int)]
+        chybi = [kdo for kdo, o in (("otec", 0), ("matka", 1))
+                 if not any((r := P.get(SAME.get(2 * m + o, 2 * m + o))) and not neznamy(r) for m in mista)]
+        krestni = bez_hacku(p.get("n", "")).split(" ")[0][:5]
+        if not chybi or len(krestni) < 3:
+            continue
+        vazba = vazby[k % 2]   # lichá čísla jsou ženy: „dcera“ v zápisu muže je nevěsta nebo jeho dítě
+        useky = [("údaj", m) for f in p.get("f", []) if isinstance(f, str) and (m := re.match(r"(?:nemanželsk[ýá]\s+)?" + vazba.pattern, f))
+                 and m[2] not in jmena_zen]   # „dcera Marie“ může být dítě: 1. a 2. pád jsou stejné
+        deti = {r for m in mista for r in P.get(m // 2, {}).get("r", [])}   # zápis jejího dítěte stejného jména
+        partner = {r for m in mista for r in P.get(m ^ 1, {}).get("r", [])}   # křest a úmrtí společného dítěte citují oba
+        sam = druhy_pad(p["n"].split()[0])
+        prijmeni = bez_hacku((re.sub(r"\(.*?\)", "", p["n"]).split()[1:] or [""])[-1])
+        for r in p.get("r", []):
+            druh = re.search(r"_(krest|snatek|umrti)_(.+)", r)
+            casti = druh[2].split("_") if druh else []
+            if (not druh or r in deti or druh[1] != "snatek" and r in partner
+                    or not any(c.startswith(krestni) and prijmeni[:2] in ("", d[:2]) for c, d in zip(casti, casti[1:]))):
+                continue
+            for m in vazba.finditer(texty.get(r, "")):   # jméno osoby těsně před „syn/dcera“
+                pred = re.split(r"[.;]|\b(?:syn|dcer)", texty[r][max(0, m.start() - 90):m.start()])[-1]
+                if druh[1] == "umrti" and m[2] in sam:   # „Jiří, syn Jiřího, 24 let“ bývá její dítě
+                    break
+                if any(bez_hacku(w).startswith(krestni[:4]) for w in re.findall(r"[^\W\d_]+", pred)[-6:]):
+                    useky.append((r, m))
+                    break
+        for kde, m in useky:
+            if (m[3].split() or [""])[0] in jmena_zen:   # „od křtu syna Pavla Dorota“: jméno dítěte a jeho matky
+                continue
+            otec = m[2] if m[2] in muzi else None
+            matka = m[2] if m[2] in zeny else next((w for w in re.findall(
+                r"\ba\s+(?:†\s*)?(?:(?:jeho|manželky|ženy|matky|zemřelé)\s+){0,3}(?:†\s*)?([^\W\d_]+)", m[3])[:1] if otec and w in zeny), None)
+            for kdo, jm in (("otec", otec), ("matka", matka)):
+                if jm and kdo in chybi:
+                    chybi.remove(kdo)
+                    nalezy.append((k, kdo, jm, kde, m[0][:90]))
+    return nalezy
+
+
 def zaznamy_mimo_tabulku(path):
     """Počet nadpisů s datem v deníku vedeném po nadpisech; precteno.py, web ani počet řádků je nevidí."""
     if not os.path.exists(path):
@@ -142,7 +212,7 @@ def dvojita_cisla(zdroj):
 # Závorka, která u čp. označuje jiný zdroj než zápis (strom, vyprávění, pozemková kniha, kronika, literatura, PK) nebo
 # cituje matriku „(N 1780 sn. 5)“; obecná „(kniha …)“ ani „(z Hořic str. 3)“ čp. neomluví.
 ZDROJ_CP = re.compile(r"\([^)]*\b(?:strom|vyprávění|rodin)|\((?:podle |dle |z )?(?:pozemkov\w* knih\w*|kronik\w*|literatur\w*|PK\s*\d)", re.I)
-CITACE_MATRIKY = re.compile(r"\([NOZ] \d[^)]*\b(?:pag|str|sn)\.")
+CITACE_MATRIKY = re.compile(r"\([NOZ] [\dA-ZÁČĎÉÍŇÓŘŠŤÚŽ][^)]*\b(?:pag|str|sn|fol)\.")
 
 
 def je_predek(p, d):
@@ -363,7 +433,7 @@ def main():
             warn.append(f"osoba {k}: overeno má být slovník {{\"pravidlo\": \"proč údaj platí\"}}")
             continue
         for x in o:
-            if x not in (*chronologie.PRAVIDLA, "matka-ve-krtu"):
+            if x not in (*chronologie.PRAVIDLA, "matka-ve-krtu", "nezalozeni-rodice"):
                 warn.append(f"osoba {k}: overeno – neznámé pravidlo '{x}' (platná: {', '.join(chronologie.PRAVIDLA)})")
     for v in chronologie.kontrola(P, SAME) if chronologie else []:
         warn.append(f"časová návaznost u osoby {v.k}: {v.text} Pokud údaj platí, přidej k osobě {v.k} "
@@ -432,6 +502,10 @@ def main():
 
     def neznamy(p):   # jako placeholder() v export_web.py
         return p.get("n", "").startswith(("otec neuveden", "matka neuvedena")) or p.get("n", "") in ("", "?")
+
+    for k, kdo, jm, kde, text in nezalozeni_rodice(P, SIDE, SAME, zaz, neznamy):
+        warn.append(f"osoba {k} ({P[k].get('n')}): {kdo} chybí ve stromu, ale data tuto osobu jmenují ({kde}: „{text}“) – založ ji, "
+                    f"nebo přidej k osobě {k} do overeno: \"nezalozeni-rodice\": \"proč ji nezakládat\"")
 
     # vazba na původní strom (ged/uid z ged_import.py) – pro sloučení s MyHeritage (ged_export.py --rozdil)
     gedy = {}
@@ -574,7 +648,8 @@ def main():
                                  | cisla_domu(str(prep.get(r, {}).get("cs", ""))) for r in zapisy))
         fakta = [f for f in p.get("f", []) if isinstance(f, str)   # „(podle stromu)“, „(z vyprávění)“ = zdroj označený
                  and not ZDROJ_CP.search(f) and not CITACE_MATRIKY.search(f)
-                 and not re.search(r"\([^)]*\bknize\b|\([^)]*,\s*s\.\s*\d", f)]   # „v pamětní knize“, „Autor, Dílo, s. 85“
+                 and not re.search(r"\([^)]*\bknize\b|\([^)]*,\s*s\.\s*\d", f)   # „v pamětní knize“, „Autor, Dílo, s. 85“
+                 and not re.search(r"\([^)]*\b(?:kniha [A-ZÁČĎÉÍŇÓŘŠŤÚŽ]|rodinn\w+ doklad)", f)]   # „(kniha J. Nováka)“
         for c in sorted(set(re.findall(r"čp\.\s*(\d+)", " ".join(fakta))) - dolozena, key=int):
             warn.append(f"osoba {k} ({p.get('n')}): čp. {c} není v žádném citovaném zápisu – ověřit, "
                         "nebo označit zdroj (strom, vyprávění)")

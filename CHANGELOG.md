@@ -6,6 +6,12 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-u – 28. 12. 2026
+- Kontrola dat najde rodiče, které údaj osoby nebo její vlastní křest, svatba či úmrtí jmenuje, ale ve stromu chybí. Nemá-li se
+  rodič zakládat (jen kandidát, sporné jméno), důvod patří do `overeno`: `"nezalozeni-rodice"`.
+- Číslo domu má zdroj i s citací „(Z Dýšina 12, fol. 10)“, „(kniha J. Nováka)“ a „(rodinné doklady)“.
+- Příběhy osob: kontrola roků zná i příbuzné ze stejné větve a zápisy, na které příběh odkazuje.
+
 ## 0.13.1-t – 28. 12. 2026
 Převzato z návrhů pro původní skill (čísla PR v sarsonj/rodokmen-skill):
 - Kontrola dat najde předky vedené jako doložené, ke kterým vede cesta jen přes pravděpodobnou osobu. `--vse` vypíše celé výčty (#319).

@@ -119,7 +119,8 @@ def cp(fakt):
 for fakt, omluveno in (("Holice čp. 36 (podle stromu)", True), ("Holice čp. 36 (pozemková kniha)", True),
                        ("Holice čp. 36 (podle pozemkové knihy)", True), ("Holice čp. 36 (kronika obce)", True),
                        ("Holice čp. 36 (PK 12)", True), ("Holice čp. 36 (literatura)", True),
-                       ("Holice čp. 36 (N 1780 sn. 5)", True),
+                       ("Holice čp. 36 (N 1780 sn. 5)", True), ("Holice čp. 36 (Z Dýšina 12, fol. 10)", True),
+                       ("Holice čp. 36 (kniha J. Nováka)", True), ("Holice čp. 36 (ADP, rodinné doklady)", True),
                        ("Holice čp. 36 (matriční kniha to neuvádí)", False), ("Holice čp. 36 (z Hořic str. 3)", False),
                        ("Holice čp. 36 (mlýn)", False), ("Holice čp. 36", False)):
     out = cp(fakt)

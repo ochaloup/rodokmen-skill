@@ -69,8 +69,12 @@ def years_check(k, body, P, SIDE, recs):
     known = json.dumps(d, ensure_ascii=False) + json.dumps(P.get((k // 2) ^ 1, {}), ensure_ascii=False)
     for r in (P.get(k, {}).get("r") or []):
         known += recs.get(r, {}).get("shrnuti", "") + recs.get(r, {}).get("datum", "")
+    known += json.dumps([s for s in SIDE if s.get("k") in (k // 2, k // 4, *range(2 * k, 2 * k + 2), *range(4 * k, 4 * k + 4))], ensure_ascii=False)
+    for r in re.findall(r"\]\(/zdroj/([^/)]+)/?\)", body):
+        known += recs.get(r, {}).get("shrnuti", "") + recs.get(r, {}).get("datum", "") + r
     ok = " ".join(re.findall(r"<!-- *roky ověřeny:([^>]*)-->", body))
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"\]\([^)]*\)", "]", body)
     return sorted({y for y in re.findall(r"(?<!\d)(1[5-9]\d\d|20[0-2]\d)(?!\d)", body) if y not in known and y not in ok})
 
 
