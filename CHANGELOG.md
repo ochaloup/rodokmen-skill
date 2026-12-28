@@ -6,6 +6,15 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-t – 28. 12. 2026
+Převzato z návrhů pro původní skill (čísla PR v sarsonj/rodokmen-skill):
+- Kontrola dat najde předky vedené jako doložené, ke kterým vede cesta jen přes pravděpodobnou osobu. `--vse` vypíše celé výčty (#319).
+- Nejistý rok se na webu neukáže jako jistý: „1762 (?) – 1829“ je „1762?–1829“ (#315, bez změn mapy).
+- Hroby na slovenských hřbitovech i z pohrebiska.sk a pohrebiskasr.sk: `pohrebiska.py` (#327).
+- Nezávislá kontrola čtení naslepo, jen na přání uživatele: `naslepo.py`, `reference/kontroly.md` (#316).
+- Brzda archivů: poškozený stav už nezruší stopku, hlídač pozná víc způsobů stahování. Tempo stahování se nemění (#346).
+- `mista.py pridej` neuloží přepínač jako název obce (#333). Návod, jak žádat matriční úřad (#337).
+
 ## 0.13.1-s – 28. 12. 2026
 - Nový příkaz `/nasad` (i `/nasaď`): počká na konec rozdělaného kola smyčky, opraví upozornění kontroly dat, uklidí
   `STAV.md` do archivu, sestaví a nasadí web, ověří ho a odešle projekt na GitHub. Spouští se jen na pokyn uživatele.

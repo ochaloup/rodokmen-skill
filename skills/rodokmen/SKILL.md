@@ -223,7 +223,7 @@ tolik neubývají.
   snímek; ARON a Porta fontium zvládají dobře. Prohlížeč může mít najednou jen jeden pomocník, proto dávej přednost
   nástrojům bez prohlížeče.
 
-### Nezávislá kontrola (nabídni po uzavřené větvi a u milníku)
+### Nezávislá kontrola (jen na přání uživatele)
 Jiný pomocník na silnějším modelu přečte zápisy naslepo, porovná je s daty a projde vazby rodič–dítě. Stojí to
 kredity, proto se nejdřív zeptej. Postup a zadání: `reference/kontroly.md`.
 

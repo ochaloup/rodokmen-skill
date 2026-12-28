@@ -467,6 +467,7 @@ def main():
                     + vypis([f"přes {d} ({P[d].get('n')}, {P[d].get('st', 'unk')}): "
                              + vypis(sorted(ks, key=lambda x: int(x.split()[0])), 10, ", ") for d, ks in sorted(slabe.items())], 5))
     bez_carky, mimo_mista = [], []
+    krestni_jmena = {((p.get("n") or "").split() or [""])[0] for p in [*P.values(), *SIDE]}
     for k, p in P.items():   # sňatek „× Jméno“ má jmenovat partnera na sousedním čísle (k ^ 1, SAME vzít v úvahu)
         satky = [kmeny(bez_obce(f)) for f in p.get("f", []) if isinstance(f, str) and f.startswith("×")]
         satky = [s for s in satky if s]
@@ -498,7 +499,7 @@ def main():
                          and (slova[0][-1] not in "áéíý" or slova[0] in JMENA_MUZ)
                          and not any(kmeny(x) & jmena for x in re.split(r"[,;]", re.sub(r"\(.*?\)", "", zbytek))[1:]))
             # místo sňatku, které export nenajde v mista.json: obec doplnit, nebo je v „místě“ jméno („Řetová Dorota, …“)
-            if misto and not bez_mista and misto[:1].isupper() and not any(rx.search(misto) for rx in obce):
+            if misto and not bez_mista and misto not in krestni_jmena and misto[:1].isupper() and not any(rx.search(misto) for rx in obce):
                 mimo_mista.append(f"{k}: „{f}“ (místo „{misto}“)")
     if bez_carky:
         warn.append(f"{len(bez_carky)} sňatků bez čárky mezi místem a partnerem (do exportu GEDCOM by se jméno mohlo "
