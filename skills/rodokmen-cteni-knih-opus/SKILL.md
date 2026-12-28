@@ -33,7 +33,8 @@ Platí i skill `rodokmen` (zápis do dat, brzda, soukromí). `CTENI_DIR` je slo�
 ## Postup jedné knihy
 Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav `data/vytezovani/snimky.tsv`.
 
-1. **Poznej knihu.** `stav.py najdi`. Co to je za pramen, jazyk, písmo, kolik písařů, jak vypadá zápis. Podívej se do
+1. **Najdi všechny její snímky na disku**, ne jen ve složce knihy (`evidence.md` → Kde všude hledat snímky). Teprve potom `stav.py najdi`.
+   **Poznej knihu.** Co to je za pramen, jazyk, písmo, kolik písařů, jak vypadá zápis. Podívej se do
    `data/vytezovani/zkusenosti.md`, co fungovalo u podobné knihy.
 2. **Najdi modely pro její jazyk a písmo** (`cteni.md`), co nejvíc různých. Máš-li společný model z dřívějších knih, první čte on. Ať přečtou celou knihu na pozadí, bez kreditů.
 3. **Opus učí** písaře, kteří mají aspoň 20 stran. Víc písařů se učí souběžně. Naučený model knihu přečte znovu.

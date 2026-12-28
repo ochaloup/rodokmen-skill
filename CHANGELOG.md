@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-q – 28. 12. 2026
+- Čtení knih: před knihou se její snímky hledají na celém disku, ne jen ve složce knihy.
+
 ## 0.13.1-p – 28. 12. 2026
 - Video o rodu: seznam kontrol po napsání scénáře (data, míra jistoty, čeština, srozumitelnost, citlivost, obrázky, závěrečná čísla).
 

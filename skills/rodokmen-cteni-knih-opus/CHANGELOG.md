@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-cteni-knih-opus
 
+## 0.1.2 – 28. 12. 2026
+- Před každou knihou se její snímky hledají na celém disku, ne jen ve složce knihy.
+
 ## 0.1.1 – 25. 12. 2026
 - Přejmenováno z `rodokmen-cteni-knih`, aby bylo vidět, že hlavní čtenář je Opus. Postup se nemění.
 
