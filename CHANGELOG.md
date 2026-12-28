@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-s – 28. 12. 2026
+- Nový příkaz `/nasad` (i `/nasaď`): počká na konec rozdělaného kola smyčky, opraví upozornění kontroly dat, uklidí
+  `STAV.md` do archivu, sestaví a nasadí web, ověří ho a odešle projekt na GitHub. Spouští se jen na pokyn uživatele.
+
 ## 0.13.1-r – 28. 12. 2026
 - Rychlejší příprava webu: obrázky zápisů se kreslí na všech jádrech procesoru. U webu s 5 000 zápisy to v čisté kopii trvá 103 s místo víc než 9 minut.
 
