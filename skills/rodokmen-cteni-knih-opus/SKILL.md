@@ -28,7 +28,7 @@ píše Opus z výřezů. Kde je místní model dost přesný (stupeň A nebo B),
 
 Platí i skill `rodokmen` (zápis do dat, brzda, soukromí). `CTENI_DIR` je složka tohoto skillu. Podrobnosti čti, až je potřebuješ:
 `reference/cteni.md` (modely, učení, stupně kontroly), `jmena.md` (jména proti sobě), `evidence.md` (stav, nové snímky),
-`odeslani.md` (PR).
+`odeslani.md` (PR), `uceni_modelu.md` (výklad doučení modelu pro uživatele, s cvičením).
 
 ## Postup jedné knihy
 Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav `data/vytezovani/snimky.tsv`.

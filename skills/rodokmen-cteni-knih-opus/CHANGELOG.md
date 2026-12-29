@@ -1,5 +1,8 @@
 # Co je nového ve skillu rodokmen-cteni-knih-opus
 
+## 0.1.3 – 29. 12. 2026
+- Výklad pro člověka, co znamená doučit model: bez vzorců, s příklady, příkazy a cvičením na pár minut.
+
 ## 0.1.2 – 28. 12. 2026
 - Před každou knihou se její snímky hledají na celém disku, ne jen ve složce knihy.
 

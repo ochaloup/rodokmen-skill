@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-w – 29. 12. 2026
+- Skill `rodokmen-cteni-knih-opus` umí vysvětlit, co znamená doučit model na čtení starého písma: bez vzorců, na příkladech
+  a s cvičením na pár minut (`reference/uceni_modelu.md`).
+
 ## 0.13.1-v – 28. 12. 2026
 - Scénáře podcastu, animací a videí: „podle rodiny“, „vyprávělo se“ nebo „myslíme si“ se neopakuje. Ve videu o rodu zazní
   jednou, jinde to řekne popisek v obraze.
