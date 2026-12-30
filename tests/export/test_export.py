@@ -138,6 +138,33 @@ else:
     obec = next(p for p in site["places"] if p["name"] == "Holice")
     ma("pole „stranka“ určí stránku obce", obec["page"] == "holice-v-dejinach", obec["page"])
 
+# soubory stránek: chybějící originál se ohlásí, i když ve web/public/ zůstala stará kopie
+tmp = tempfile.mkdtemp(prefix="soubory_test_")
+try:
+    shutil.copytree(os.path.join(SKILL, "template", "data"), os.path.join(tmp, "data"))
+    shutil.copytree(TOOLS, os.path.join(tmp, "tools"), ignore=shutil.ignore_patterns("__pycache__"))
+    shutil.copytree(os.path.join(SKILL, "template", "web"), os.path.join(tmp, "web"),
+                    ignore=shutil.ignore_patterns("node_modules", "dist", ".astro"))
+    with open(os.path.join(tmp, "data", "osoby.py"), "w", encoding="utf-8") as f:
+        f.write(f"P = {P!r}\nLINES = {{}}\nSIDE = []\nISSUES = []\nHYPOTEZY = []\nSAME = {{}}\n")
+    os.makedirs(os.path.join(tmp, "data", "stranky"), exist_ok=True)
+    with open(os.path.join(tmp, "data", "stranky", "holice.md"), "w", encoding="utf-8") as f:
+        f.write("---\ntitle: Holice\nlead: ''\n---\n![Ves](/stranky/holice/je.jpg)\n![Náves](/stranky/holice/n%C3%A1ves.jpg)\n"
+                '<a href="/stranky/holice/neni.jpg"><img src="/stranky/holice/neni.jpg"></a>\n![Fara](/stranky/holice/kopie.jpg)\n')
+    for cesta in (("dokumenty", "stranky", "holice", "je.jpg"), ("dokumenty", "stranky", "holice", "náves.jpg"),
+                  ("web", "public", "stranky", "holice", "kopie.jpg")):
+        soubor = os.path.join(tmp, *cesta)
+        os.makedirs(os.path.dirname(soubor), exist_ok=True)
+        open(soubor, "wb").close()
+    r = subprocess.run(PY + [os.path.join(tmp, "tools", "export_web.py")], capture_output=True, text=True,
+                       encoding="utf-8", cwd=os.path.join(tmp, "web"))
+    hlasky = [x for x in r.stdout.splitlines() if "chybí soubor" in x]
+    ma("chybějící soubor stránky se ohlásí jednou", sum("holice/neni.jpg" in x for x in hlasky) == 1, r.stdout + r.stderr)
+    ma("stará kopie ve web/public/ chybějící originál nezakryje", sum("holice/kopie.jpg" in x for x in hlasky) == 1, hlasky)
+    ma("existující soubory (i s diakritikou v adrese) bez hlášky", len(hlasky) == 2, hlasky)
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
 # stálé adresy osob (data/adresy.json)
 tmp = tempfile.mkdtemp(prefix="adresy_test_")
 puvodni_data = export_web.DATA

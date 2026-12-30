@@ -47,7 +47,13 @@ Smyčka sama nekončí, proto se čeká na konec **kola**, ne celé smyčky. Mů
 2. Kroky skriptu `nasadit-cloudflare` z `web/package.json` spouštěj **po jednom**, bez posledního (nahrání):
    příprava dat s `--nasazeni`, build, případně sloučení do balíků. Přečti celý výstup každého kroku.
 3. POZOR nebo mrtvý odkaz: oprav v projektu, commitni, aktualizuj kopii a sestav znovu.
-4. `find dist -type f` nesmí mít víc než 20 000 souborů (limit Cloudflare zdarma).
+4. Obrázky a soubory stránek (obce, příběhy, podcasty) musí být na webu i v gitu:
+   - `POZOR: chybí soubor /stranky/…`: hledej ho ve `web/public/stranky/` a `dokumenty/` projektu i kopie pro nasazení,
+     v `pracovni/` a v `git log --all -- <cesta>`, vrať ho do `dokumenty/stranky/<stránka>/` a commitni. Odkaz ze stránky
+     sám neodebírej. Nenajde-li se, zapiš ho do `TODO.md` a vyjmenuj v závěrečné zprávě; nasazení to nezastaví.
+   - `git ls-files --others dokumenty/stranky` musí být prázdné. Soubor jen na tomto počítači by na webu
+     nasazeném odjinud chyběl: commitni ho, je-li tvůj nebo ho stránka používá.
+5. `find dist -type f` nesmí mít víc než 20 000 souborů (limit Cloudflare zdarma).
 
 ## 5. Nasadit a ověřit
 1. Poslední krok skriptu: `node scripts/nasadit_cloudflare.mjs`. Web na Netlify: `npm run nasadit`.

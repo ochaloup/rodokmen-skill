@@ -10,6 +10,7 @@ Spouští se z web/ příkazem `npm run data` (nebo přímo `python3 -I tools/ex
 """
 import hashlib, html, json, os, re, shutil, subprocess, sys, unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from urllib.parse import unquote
 if sys.argv[1:2] in (["-h"], ["--help"]):   # nápověda místo pádu
     sys.exit(__doc__.strip())
 for _s in (sys.stdout, sys.stderr):   # UTF-8 výstup i na Windows bez -X utf8 (cp1250 neumí třeba „→“)
@@ -778,6 +779,12 @@ def main():
               for m in re.finditer(r"/(osoba|zdroj|rod|rodina)/([^/\s)\"'#?<>\]]+)", t) if m.group(2) not in targets[m.group(1)]]
     for f, link in dict.fromkeys(broken):
         print(f"POZOR: nefunkční odkaz {link}/ v {f} – oprav ho (adresy stránek jsou ve web/src/data/site.json)")
+    # hledá se v dokumenty/, ne ve web/public/: tam zůstávají kopie z dřívějška a chybějící originál by zakryly
+    missing = [(f, m.group(1)) for f, t in texts.items()
+               for m in re.finditer(r"[\"'(](/stranky/[^\s\"'()<>?#]+\.\w+)", t)
+               if not os.path.exists(os.path.join(ROOT, "dokumenty", *unquote(m.group(1)).strip("/").split("/")))]
+    for f, link in dict.fromkeys(missing):
+        print(f"POZOR: chybí soubor {link} v {f} – patří do dokumenty{link}")
 
     # stránky Statistiky a Domy se počítají z hotového site.json
     sys.path.insert(0, TOOLS)

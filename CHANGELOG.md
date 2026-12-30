@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-x – 30. 12. 2026
+- Příprava webu ohlásí obrázky a soubory, na které stránky obcí a příběhů odkazují, ale v projektu nejsou („chybí soubor“).
+- `/nasad` před nahráním ověří, že žádný nechybí a že jsou všechny uložené v gitu, ne jen na jednom počítači.
+
 ## 0.13.1-w – 29. 12. 2026
 - Skill `rodokmen-cteni-knih-opus` umí vysvětlit, co znamená doučit model na čtení starého písma: bez vzorců, na příkladech
   a s cvičením na pár minut (`reference/uceni_modelu.md`).
