@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-y – 30. 12. 2026
+- Vějíř k tisku na 4 listy A3 nebo jeden A1, naležato i na výšku: `vejir_tisk.py`. Místo dostanou jen známí předci, takže je písmo
+  na okraji několikrát větší než u vějíře z webu. Počet generací jde omezit (`--generace`). Potřebuje knihovnu reportlab.
+
 ## 0.13.1-x – 30. 12. 2026
 - Příprava webu ohlásí obrázky a soubory, na které stránky obcí a příběhů odkazují, ale v projektu nejsou („chybí soubor“).
 - `/nasad` před nahráním ověří, že žádný nechybí a že jsou všechny uložené v gitu, ne jen na jednom počítači.

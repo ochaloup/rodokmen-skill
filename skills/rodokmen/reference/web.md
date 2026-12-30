@@ -226,6 +226,17 @@ grafická karta posouvá připravený obraz, po zastavení se dokreslí ostrý v
 
 ## Vějíř jako plakát
 `python3 -I tools/fan_chart.py vystupy/` → SVG a HTML (a PNG, je-li nainstalovaný Google Chrome, na Windows i Microsoft Edge) k tisku.
+Stačí do 6 generací; u většího rodokmenu je písmo na okraji nečitelné.
+
+**Velký rodokmen na 4 listy A3** (slepí se do A1): `tools/vejir_tisk.py <složka>`. Úhel dělí jen mezi známé předky, kreslí
+ovál přes celý papír a jméno na konci linie posune ven, kde je místo. Pak hledá co největší společné písmo.
+1. Knihovna reportlab, jednou: `python3 -m venv pracovni/venv_tisk`, `pracovni/venv_tisk/bin/pip install reportlab`. Nástroj pak
+   spouštěj `pracovni/venv_tisk/bin/python -I tools/vejir_tisk.py …` (Windows `pracovni/venv_tisk/Scripts/python`).
+2. Zeptej se, jestli bude viset naležato (výchozí), nebo na výšku (`--na-vysku`), a jestli chce všechny předky, nebo větší písmo.
+   Nástroj vypíše velikost písma po generacích: pod 5 bodů se čte jen zblízka, na zeď omez generace (`--generace 10`).
+3. Prohlédni si celek i výřez okraje z PNG, než soubory předáš.
+4. Uživateli řekni: tisk na 100 % (ne „přizpůsobit stránce“), listy zleva doprava a shora dolů, překryv 10 mm, šedé rysky =
+   kde horní list oříznout, nejdřív jeden list na zkoušku. Do tiskárny `vejir_A1.pdf`. Na plakátu jsou i žijící (`soukromi.md`).
 
 ## Aktualizace staršího projektu
 Znovu spusť `python3 -I SKILL_DIR/tools/novy_projekt.py <složka projektu>`. Data (`data/`, výřezy) zůstanou. Projekt má
