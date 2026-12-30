@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-z – 30. 12. 2026
+- Čtení knih: každý zápis rodokmenu se před odesláním porovná s přečtenou knihou (`rodokmen.py`), nástroj hlídá, že žádný nezbyl.
+
 ## 0.13.1-y – 30. 12. 2026
 - Vějíř k tisku na 4 listy A3 nebo jeden A1, naležato i na výšku: `vejir_tisk.py`. Místo dostanou jen známí předci, takže je písmo
   na okraji několikrát větší než u vějíře z webu. Počet generací jde omezit (`--generace`). Potřebuje knihovnu reportlab.

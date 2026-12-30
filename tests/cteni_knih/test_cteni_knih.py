@@ -2,7 +2,7 @@
 
 Z kořene repozitáře: python3 -I tests/cteni_knih/test_cteni_knih.py skills/rodokmen-cteni-knih-opus
 """
-import os, shutil, subprocess, sys, tempfile
+import json, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
 
@@ -84,6 +84,28 @@ try:
     v = nastroj("porovnej_cteni.py", "a.tsv", "b.tsv")[1]
     check("rozdíl data a jména", all(x in v for x in ("DATUM", "jan novak×jan kovak")), v)
     check("shodná čtení bez rozdílu", "v údajích 0 v textu 0" in nastroj("porovnej_cteni.py", "a.tsv", "a.tsv")[1])
+
+    cteni("rk.tsv", ("1L", "1735-01-07", "Holice", "dítě: Jan; otec: Jan Novák", "", "7. January Jan syn Jana Nowaka z Holicz"),
+          ("1L", "1735-02-03", "Holice", "dítě: Eva; otec: Petr Bílý", "", "3. February Ewa dczera Petra Byleho z Holicz"),
+          ("2L", "1736-01-01", "Holice", "dítě: Anna; otec: Jan Novák", "", "Anna dczera Jana Nowaka"),
+          ("2R", "1736-05-01", "Holice", "dítě: Jan; otec: Petr Bílý", "kmotr: Jan Novák", "Jan syn Petra Byleho"))
+    zaznamy = [dict(klic=k, svazek="a1", snimek=s, datum=d) for k, s, d in
+               (("jan", 1, "2. 1. 1735"), ("eva", 1, "2. 1735"), ("neni", 2, "5. 5. 1736"), ("necteny", 9, "1. 1. 1740"))]
+    (tmp / "data/zaznamy.json").write_text(json.dumps(zaznamy), encoding="utf-8")
+    (tmp / "data/prepisy.json").write_text(json.dumps(dict(
+        jan=dict(orig="2. January Jan syn Jana Nowaka z Holicz"), eva=dict(orig="February Ewa dczera Petra Byleho z Holicz"),
+        neni=dict(orig="Wit syn Mikulasse Kowarze ze Chrudimi"))), encoding="utf-8")
+    (tmp / "data/osoby.py").write_text('P = {4: dict(n="Jan Novák", f=["sedlák v Holicích"])}\n', encoding="utf-8")
+    v = nastroj("rodokmen.py", "rk.tsv", "--svazek", "a1", "--mista", "Holic")[1]
+    check("rodokmen: jiné datum", "jan: jiné datum: rodokmen 1735-01-02, kniha 1735-01-07" in v, v)
+    check("rodokmen: zápis chybí, snímek nečten", "neni: v knize chybí" in v and "necteny: snímek nečten" in v, v)
+    check("rodokmen: další zápisy rodiny", "1  rodina: hlavní osoba" in v and "1  rodina: kmotr" in v, v)
+    check("rodokmen: datum jen s měsícem není shoda dne", "eva: jiné datum" in v, v)
+    check("rodokmen: --over bez verdiktů neprojde", nastroj("rodokmen.py", "--over", "rodokmen.tsv")[0] == 1)
+    s = (tmp / "rodokmen.tsv").read_text(encoding="utf-8").splitlines()
+    (tmp / "rodokmen.tsv").write_text("\n".join([s[0]] + [x + "sedí" for x in s[1:]]) + "\n", encoding="utf-8")
+    nastroj("rodokmen.py", "rk.tsv", "--svazek", "a1", "--mista", "Holic")
+    check("rodokmen: verdikty zůstanou", nastroj("rodokmen.py", "--over", "rodokmen.tsv")[0] == 0)
 
     nastroj("zkouska.py", "priprav", "kniha.tsv", "zk", 2, 3)
     s = (tmp / "zk/zk_1/seznam.tsv").read_text(encoding="utf-8").splitlines()

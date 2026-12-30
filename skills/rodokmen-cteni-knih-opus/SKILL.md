@@ -44,7 +44,10 @@ Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav
    a s rodokmenem. Stejné události ve dvou pramenech proti sobě.
 7. **Nerozhodnutá místa:** Fable, pak Codex, konečné slovo má Opus nad výřezem.
 8. **Zkouška naslepo** (`zkouska.py`): aspoň 60 zápisů. Chyba = projít celý ten druh chyb, případně přísnější stupeň.
-9. **Rodokmen:** naše zápisy proti čtení, jména proti předkům, opravy, nálezy, příběhy, deník.
+9. **Rodokmen, před odesláním, i když ještě chybí snímky:** `rodokmen.py` vypíše každý náš zápis z knihy a každý další zápis
+   našich rodin. Ke každému řádku napiš verdikt nad snímkem, ne z přepisu: sedí / opraven rodokmen / opravena kniha / nový
+   příbuzný / jiná rodina. Porovnej datum, jména, ves, povolání i kmotry. Liší-li se datum nebo zápis v knize chybí, chyba je
+   na jedné ze stran. Pak opravy, nálezy, příběhy a deník. `rodokmen=ano` v evidenci až po `rodokmen.py --over` bez chyby.
    Co kniha naznačí, ale nedoloží (nejistý předek, jiná fara, chybějící křest), zapiš hned jako úkol do `data/PLAN.md`:
    číslo osoby, co hledat, v které knize a letech. Do `STAV.md` dej jen odkaz na úkol. Z plánu si ho vezme smyčka.
 10. **Odeslání** obou PR, pak `stav.py napln` a `stav.py over` bez nesrovnalosti.
@@ -78,6 +81,7 @@ odlišné knihy, navrhni uživateli pravidlo do skillu, a raději uprav stávaj�
 | `stav.py` | evidence: `najdi`, `nastav`, `napln`, `over`, `knihy` |
 | `porovnej_jmena.py` | příjmení proti sobě |
 | `porovnej_cteni.py` | rozdíly dvou čtení |
+| `rodokmen.py` | naše zápisy a rodiny proti knize, `--over` hlídá verdikty |
 | `pasy.py` | zvětšené pásy strany |
 | `zkouska.py` | zkouška naslepo: výběr a porovnání |
 | `zatez.py` | vejde se na počítač další kniha? |

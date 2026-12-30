@@ -11,7 +11,7 @@ poučení a kde přesně se skončilo.
 | `zapisu` | počet zápisů, které na snímku začínají; prázdná strana 0 a důvod v poznámce |
 | `postup` | stupeň kontroly a verze tohoto skillu, podle které se četlo; po zpřísnění postupu jde vybrat, co číst znovu |
 | `navazuje` | číslo snímku, na kterém useknutý zápis začíná nebo pokračuje a který nemáme |
-| `rodokmen`, `index`, `mapa` | „ano“ nebo číslo PR; netýká-li se, „ne“ |
+| `rodokmen`, `index`, `mapa` | „ano“ nebo číslo PR; netýká-li se, „ne“; `rodokmen` „ano“ až po kroku 9, do té doby „část“ |
 
 ## Kde všude hledat snímky
 `stav.py` vidí jen složku knihy. Snímky z dřívějšího hledání předků bývají jinde, proto před každou knihou, a znovu než napíšeš

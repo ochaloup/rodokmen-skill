@@ -1,5 +1,9 @@
 # Co je nového ve skillu rodokmen-cteni-knih-opus
 
+## 0.1.4 – 30. 12. 2026
+- Porovnání s rodokmenem má vlastní nástroj `rodokmen.py`: najde naše zápisy s jiným datem nebo bez protějšku v knize a všechny
+  další zápisy našich rodin. Dělá se před odesláním a kniha bez verdiktů u všech řádků není hotová.
+
 ## 0.1.3 – 29. 12. 2026
 - Výklad pro člověka, co znamená doučit model: bez vzorců, s příklady, příkazy a cvičením na pár minut.
 
