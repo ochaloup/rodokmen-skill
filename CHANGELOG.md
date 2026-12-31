@@ -6,6 +6,9 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-za – 31. 12. 2026
+- `prihlaseni.js`: přihlášení do NDK se ověřuje podle práv účtu. Odkaz „Přihlásit“ může na stránce zůstat i po přihlášení.
+
 ## 0.13.1-z – 30. 12. 2026
 - Čtení knih: každý zápis rodokmenu se před odesláním porovná s přečtenou knihou (`rodokmen.py`), nástroj hlídá, že žádný nezbyl.
 

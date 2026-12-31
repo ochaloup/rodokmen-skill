@@ -84,10 +84,12 @@ async (page) => {
     await tab.goto('https://ndk.cz', { waitUntil: 'domcontentloaded' });
 
     const signIn = tab.locator('a', { hasText: /^\s*Přihlásit\s*$/ }).first();
-    const signOut = tab.locator('a', { hasText: /^\s*Odhlásit\s*$/ }).first();
-    // NDK briefly shows the sign-in link even to a signed-in user.
-    const signedIn = await signOut.waitFor({ timeout: 5000 }).then(() => true, () => false);
-    if (signedIn) return 'already signed in';
+    // The page can show the sign-in link even to a signed-in user, the API roles are reliable.
+    const signedIn = () => tab.evaluate(async () => {
+      const { roles } = await (await fetch('/search/api/v5.0/user')).json();
+      return roles.some((role) => (role.name ?? role) !== 'common_users');
+    });
+    if (await waitForAny(tab, { signedIn }, 5000).then(() => true, () => false)) return 'already signed in';
 
     const rejectCookies = tab.getByRole('button', { name: 'Odmítnout všechny' });
     await rejectCookies.waitFor({ timeout: 3000 }).then(() => rejectCookies.click(), () => {});
@@ -103,7 +105,7 @@ async (page) => {
     const status = step === 'done' ? 'signed in' : await submitCredentials(tab, {
       username: '#username', password, remember: '#rememberme', submit: '#wp-submit', done,
     });
-    await signOut.waitFor();
+    await waitForAny(tab, { signedIn }, 30000);
     return status;
   };
 
