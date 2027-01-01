@@ -1,6 +1,6 @@
 ---
 name: rodokmen-cteni-knih-opus
-description: Plné čtení celých knih, jejichž snímky už jsou na disku (matriky, gruntovní knihy, soupisy; čeština, latina, němčina, kurent). Hlavní čtenář je Opus (spotřebuje hodně kreditů), místní modely mu pomáhají a jejich čtení slouží ke kontrole. Výsledek opraví a rozšíří rodokmen a pošle pull requesty do matriky-index a mapa-matrik. Eviduje stav po snímcích, takže jde navázat a dočíst nově přidané snímky. Spuštění uživatelem „/rodokmen-cteni-knih-opus [archiv/kniha …]“ je i souhlas s odesláním PR a s jejich licencí. Spouštěcí fráze: „přečti knihu“, „vytěž knihu“, „dočti nové snímky“, „stav čtení knih“.
+description: Plné čtení celých knih, jejichž snímky už jsou na disku (matriky, gruntovní knihy, soupisy; čeština, latina, němčina, kurent). Čtou povinně místní modely (bez kreditů), Opus je učí, rozhoduje sporná místa a kontroluje; sám čte jen ruku, kde všechny možnosti místních modelů prokazatelně selhaly. Výsledek opraví a rozšíří rodokmen a pošle pull requesty do matriky-index a mapa-matrik. Eviduje stav po snímcích, takže jde navázat a dočíst nově přidané snímky. Spuštění uživatelem „/rodokmen-cteni-knih-opus [archiv/kniha …]“ je i souhlas s odesláním PR a s jejich licencí. Spouštěcí fráze: „přečti knihu“, „vytěž knihu“, „dočti nové snímky“, „stav čtení knih“.
 ---
 
 # Čtení celých knih z disku
@@ -16,14 +16,14 @@ Kniha je hotová, až jsou splněné všechny čtyři body u všech jejích sní
 řekni a nech v evidenci otevřené.
 
 ## Kdo co dělá
-**Hlavní čtenář je Opus.** Místní modely čtou celou knihu také, ale u starých rukou zatím nestačí (stupeň C), takže zápisy
-píše Opus z výřezů. Kde je místní model dost přesný (stupeň A nebo B), Opus jen rozhoduje a opravuje.
+**Knihu čte místní model. Je to povinnost, ne přednost.** Opus celou ruku čte sám, jen když jsou vyčerpané všechny kroky
+v `reference/cteni.md` → Povinná cesta místním modelem a výsledek každého je zapsaný. „Model čte špatně“ bez těch kroků nestačí.
 
 | kdo | role |
 |---|---|
-| místní modely (víc různých) | přečtou celou knihu, naučí se na písaře |
-| **Opus** | hlavní čtenář u stupně C, učitel (učící řádky), rozhodčí (neshody), kontrolor (jména, data), validátor (zkouška naslepo), vedoucí celé práce |
-| Fable | druhé čtení učících řádků naslepo; místa, která nerozhodl Opus |
+| **místní modely** (víc různých) | čtenář: přečtou celou knihu, naučí se na písaře |
+| Opus | učitel (učící řádky), rozhodčí (neshody), kontrolor (jména, data), validátor (zkouška naslepo), vedoucí celé práce; čtenář jen u ruky, kde povinná cesta prokazatelně selhala |
+| Fable | druhé čtení učících řádků naslepo; místa, která nerozhodl Opus; rada, když není jasné, jak dál |
 | Codex | druhé oko u míst, která nerozhodl ani Fable; nerozhoduje |
 
 Platí i skill `rodokmen` (zápis do dat, brzda, soukromí). `CTENI_DIR` je složka tohoto skillu. Podrobnosti čti, až je potřebuješ:
@@ -36,7 +36,7 @@ Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav
 1. **Najdi všechny její snímky na disku**, ne jen ve složce knihy (`evidence.md` → Kde všude hledat snímky). Teprve potom `stav.py najdi`.
    **Poznej knihu.** Co to je za pramen, jazyk, písmo, kolik písařů, jak vypadá zápis. Podívej se do
    `data/vytezovani/zkusenosti.md`, co fungovalo u podobné knihy.
-2. **Najdi modely pro její jazyk a písmo** (`cteni.md`), co nejvíc různých. Máš-li společný model z dřívějších knih, první čte on. Ať přečtou celou knihu na pozadí, bez kreditů.
+2. **Projdi povinnou cestu místním modelem** (`cteni.md`). Najdi modely pro její jazyk a písmo, co nejvíc různých, i nové na internetu. Máš-li společný model z dřívějších knih, první čte on. Ať přečtou celou knihu na pozadí, bez kreditů.
 3. **Opus učí** písaře, kteří mají aspoň 20 stran. Víc písařů se učí souběžně. Naučený model knihu přečte znovu.
 4. **Změř každého písaře** na kontrolním vzorku a urči stupeň kontroly A, B nebo C (`cteni.md`).
 5. **Opus rozhodne a opraví** podle stupně: neshody modelů, neznámá jména, data. Výsledkem jsou celé zápisy.

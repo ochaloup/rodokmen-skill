@@ -1,5 +1,23 @@
 # Modely, učení a stupně kontroly
 
+## Povinná cesta místním modelem
+Pro každou ruku projdi kroky v tomto pořadí. Po každém změř jména a data na stejném kontrolním vzorku a výsledek zapiš do
+`pracovni/vytezovani/<kniha>/modely.tsv` (`ruka krok model jmena_presne jmena_do1 data pozn`). Skonči, jakmile je ruka ve stupni A nebo B.
+
+1. **Hotové modely na disku:** společný model a modely naučené na podobných rukou a stejném století.
+2. **Nové modely na internetu:** Zenodo, Hugging Face, články a dotaz na Gemini podle jazyka, století a písma knihy. Kandidáty
+   vyzkoušej. Do `modely.tsv` zapiš i kde ses díval a co neprošlo.
+3. **Učení z hotových přepisů, bez nového čtení:** přečtené knihy téhož století, jazyka nebo písaře. Přepis s konci řádků se
+   spáruje skriptem s obrázky řádků. Namátkou ověř asi 25 párů na obrázku a každý 25. snímek nech stranou na měření.
+4. **Doučení na písaře:** 50 řádků, u těžké ruky 300.
+5. **Lepší vstup:** větší rozlišení, jiné dělení na řádky, úprava kontrastu, čtení po sloupcích tabulky.
+6. **Slovníky a pravidla:** jména a místa farnosti, pevné formule, posloupnost dat a čísel listů vyberou mezi čteními modelů.
+
+**Opus čte celou ruku sám, až když** všech šest kroků má řádek v `modely.tsv` a ruka je pořád ve stupni C. Krok, který nejde udělat
+(nemáme přepis téže doby), má řádek s důvodem. Ruka do 5 stran smí přeskočit kroky 3 až 5. Jedna těžká ruka neznamená, že Opus čte i ostatní.
+Nevíš-li, zda pokračovat, zeptej se Fable, ukaž mu `modely.tsv` a řiď se doporučením.
+Místní model nezmírňuje cíl: každý zápis se všemi detaily. Co model vynechal, doplní kontrola.
+
 ## Postup modelů se bere z matriky-index
 Neopisujeme ho. Pokaždé načti aktuální znění: `git fetch upstream` a
 `git show upstream/main:.claude/skills/cteni-knihy/SKILL.md`. Nový nebo lepší postup převezmi. U nás jinak:
@@ -49,7 +67,7 @@ Přesnost na znak nestačí, rozhodují jména a data. Opus přečte naslepo 30 
 |---|---|---|
 | **A** | jména a data má model ve vzorku správně aspoň v 95 % | sestaví zápisy ze strojového textu, na snímek se dívá u neshod modelů, neznámých jmen, dat a okrajů |
 | **B** | něco mezi | projde jednou každý zápis: strojový text vedle výřezu, opraví ho |
-| **C** | model čte špatně (jména pod 60 %), nebo má písař jen pár stran | čte sám z výřezu |
+| **C** | model čte špatně (jména pod 60 %) i po celé povinné cestě, nebo má písař jen pár stran | čte sám z výřezu |
 
 Hranice jsou výchozí odhad, upřesni je podle `zkusenosti.md`. **Druhé celé čtení Opusem se nedělá.** Místo něj jsou jména
 proti sobě a zkouška naslepo. Najde-li zkouška víc než ojedinělou chybu ve jménech, datech nebo vsích, písař dostane přísnější stupeň.

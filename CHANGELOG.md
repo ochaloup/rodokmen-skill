@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-zb – 1. 1. 2027
+- Čtení knih: místní model je povinný čtenář. Opus čte celou ruku sám, až když vyzkoušené a zapsané možnosti místních modelů
+  (i nové modely z internetu a učení z hotových přepisů) nestačí.
+
 ## 0.13.1-za – 31. 12. 2026
 - `prihlaseni.js`: přihlášení do NDK se ověřuje podle práv účtu. Odkaz „Přihlásit“ může na stránce zůstat i po přihlášení.
 
