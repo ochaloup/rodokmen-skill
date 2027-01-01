@@ -330,4 +330,5 @@ místo, jinak archiv zablokuje požadavky.
 | `slusne.py` | brzda proti zablokování archivem (`stav`, `zastav`, `odblokuj`) |
 | `export_web.py`, `fan_chart.py` | data → web (volá ho `npm run data`); vějíř jako plakát k tisku |
 | `strom_cas.py` | modul: příbuzní a roky pro Strom a pohled „V čase“ (používá ho export i kontrola) |
+| `grunty.py` | stránky domů a gruntů: seznam zápisů o domě, hlídání zastaralého textu (`web.md` → Stránky domů a gruntů) |
 | `vejir_tisk.py` | velký vějíř na 4 listy A3 nebo A1 s co největším písmem (`web.md` → Vějíř jako plakát) |

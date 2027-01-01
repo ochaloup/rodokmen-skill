@@ -19,6 +19,7 @@ for _s in (sys.stdout, sys.stderr):   # UTF-8 výstup i na Windows bez -X utf8 (
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, TOOLS)   # python3 -I složku skriptu nepřidá
+import grunty  # noqa: E402
 import strom_cas  # noqa: E402
 ROOT = os.path.dirname(TOOLS)
 DATA = os.path.join(ROOT, "data")
@@ -861,8 +862,11 @@ def main():
     for f in os.listdir(pages_gen):
         if f not in page_files:
             os.remove(os.path.join(pages_gen, f))
+    zaznamy = jload("zaznamy.json", [])
+    page_texts = {f[:-3]: open(os.path.join(pages_dir, f), encoding="utf-8-sig").read() for f in page_files}
+    write(os.path.join(gen_dir, "grunty.json"), json.dumps(grunty.overview(page_texts, zaznamy, cfg.get("stranky_k_rodum", {})), ensure_ascii=False))
     for f in page_files:
-        write(os.path.join(pages_gen, f), strip_comments(open(os.path.join(pages_dir, f), encoding="utf-8-sig").read()))
+        write(os.path.join(pages_gen, f), strip_comments(grunty.with_records(page_texts[f[:-3]], zaznamy)))
         img_src = os.path.join(ROOT, "dokumenty", "stranky", f[:-3])
         if os.path.isdir(img_src):
             img_dst = os.path.join(WEB, "public", "stranky", f[:-3])
@@ -950,6 +954,8 @@ def main():
         spec.loader.exec_module(pribehy)
         for k, n in pribehy.stale(P, SIDE):
             print(f"POZOR: příběh osoby {k} ({n}) neodpovídá datům – zkontroluj ho, pak tools/pribehy.py otisk {k}")
+    for s in grunty.stale(P, zaznamy, cfg.get("stranky_k_osobam", {})):
+        print(f"POZOR: text stránky domu {s} neodpovídá datům – zkontroluj ho (tools/grunty.py zapisy {s}), pak tools/grunty.py otisk {s}")
     broken = [(f, m.group(0)) for f, t in texts.items()
               for m in re.finditer(r"/(osoba|zdroj|rod|rodina)/([^/\s)\"'#?<>\]]+)", t) if m.group(2) not in targets[m.group(1)]]
     for f, link in dict.fromkeys(broken):

@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import grunty from '../generated/grunty.json';
+import domyData from '../data/domy.json';
+import { lines } from '../lib/data.js';
+const pages = import.meta.glob('../generated/stranky/*.md', { eager: true });
+const domy = Object.entries(grunty)
+  .map(([slug, g]) => ({ ...g, slug, ...pages[`../generated/stranky/${slug}.md`].frontmatter }))
+  .sort((a, b) => a.title.localeCompare(b.title, 'cs', { numeric: true }));
+const rody = Object.entries(lines).sort(([, a], [, b]) => a.k - b.k);
+const skupiny = [
+  ...rody.map(([klic, l]) => ({ nazev: l.name, barva: l.color, domy: domy.filter((d) => d.rod === klic) })),
+  { nazev: 'Další domy', barva: '#a39a8e', domy: domy.filter((d) => !lines[d.rod]) },
+].filter((s) => s.domy.length > 0);
+const zapisu = (n) => `${n} ${n === 1 ? 'zápis' : n >= 2 && n <= 4 ? 'zápisy' : 'zápisů'} o domě`;
+---
+<Base title="Grunty a domy předků" wide>
+  <h1>Grunty a domy předků</h1>
+  <p class="lead">Statky, chalupy a domky, které naši předci drželi po generace. Každý dům má svůj příběh: kdo na něm hospodařil, kdo ho komu předal, co o něm říkají staré knihy a mapy.{domyData.domy.length > 0 && <> Další adresy jsou na <a href="/domy/">mapě domů</a>.</>}</p>
+  {domy.length === 0 && <p class="muted">Stránky domů zatím nejsou.</p>}
+  {skupiny.map((s) => (
+    <section>
+      <h2>{s.nazev}</h2>
+      <div class="grid2">
+        {s.domy.map((d) => (
+          <a class="card line-card card-link grunt" style={`--c:${s.barva}`} href={`/stranka/${d.slug}/`}>
+            {d.obrazek && <img src={d.obrazek} alt="" loading="lazy" />}
+            <h3>{d.title}</h3>
+            {d.lead && <p class="small">{d.lead}</p>}
+            {d.zapisu > 0 && <p class="small muted">{zapisu(d.zapisu)}</p>}
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>
+
+<style>
+  .grid2 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .grunt img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin: 1.4rem 0 0.6rem; }
+</style>

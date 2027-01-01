@@ -6,6 +6,11 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-zf – 1. 1. 2027
+- Stránky domů a gruntů: nový rozcestník `/grunty/` s kartami podle rodů, tlačítko na něj je na úvodu a u mapy. Stránka domu dostane
+  při každé přípravě webu sama tabulku zápisů, které dům jmenují. Když se data o domě změní, export upozorní, že text zastaral
+  (`tools/grunty.py`, návod `web.md` → Stránky domů a gruntů). Starším stránkám stačí přidat značku `<!-- dum: … -->`.
+
 ## 0.13.1-ze – 1. 1. 2027
 - Statistiky počítají i pravděpodobné svatby, narození a úmrtí („nejspíš × …“, „1. × …“), dřív je přeskakovaly. Neberou už datum svatby
   jako datum narození. Na stránce je datum výpočtu a příprava webu vypíše, co se od minula změnilo; `/nasad` to kontroluje.

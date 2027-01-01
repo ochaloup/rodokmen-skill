@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import RouteMap from '../../components/RouteMap.astro';
+import grunty from '../../generated/grunty.json';
 
 export function getStaticPaths() {
   const pages = import.meta.glob('../../generated/stranky/*.md', { eager: true });
@@ -10,8 +11,9 @@ export function getStaticPaths() {
   }));
 }
 const { mod } = Astro.props;
+const { slug } = Astro.params;
 const { Content, frontmatter } = mod;
-const back = frontmatter.zpet ?? [];
+const back = [...(grunty[slug] ? [['/grunty/', 'Grunty a domy předků']] : []), ...(frontmatter.zpet ?? [])];
 ---
 <Base title={frontmatter.title} hledani={frontmatter.hledani}>
   {back.length > 0 && <p class="crumbs">{back.map(([url, label], i) => <>{i > 0 && ' · '}<a href={url}>{label}</a></>)}</p>}

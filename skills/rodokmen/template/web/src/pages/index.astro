@@ -4,6 +4,7 @@ import { stats, lines, href, config, linesTitle } from '../lib/data.js';
 import fan from '../generated/fan.svg?raw';
 import FamilyMap from '../components/FamilyMap.astro';
 import site from '../data/site.json';
+import grunty from '../generated/grunty.json';
 import { frontmatter as pribeh } from '../generated/pribeh.md';
 const lineList = Object.values(lines).sort((a, b) => a.k - b.k);
 const uvod = config.uvod ?? {};
@@ -59,6 +60,14 @@ const cards = config.zajimavosti_na_uvodu ?? [];
       <h2>Kde žili naši předci</h2>
       <FamilyMap height="420px" compact />
       <p><a href="/mapa/">Celá mapa se jmény a filtrem rodů →</a> <a href="/mista/" style="margin-left:1rem">Obce předků a jejich časové osy →</a></p>
+    </>
+  )}
+
+  {Object.keys(grunty).length > 0 && (
+    <>
+      <h2>Grunty a domy předků</h2>
+      <p>Statky a chalupy, které předci drželi po generace: kdo na nich hospodařil a co o nich říkají staré knihy a mapy.</p>
+      <p><a class="btn" href="/grunty/">🏠 Grunty a domy předků →</a></p>
     </>
   )}
 

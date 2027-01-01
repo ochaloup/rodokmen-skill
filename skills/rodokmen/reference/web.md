@@ -192,6 +192,12 @@ zkus v `launch.json` `"runtimeExecutable": "node"` a `"runtimeArgs": ["web/node_
   Odkazy na ně z osob a rodů: `web.json` → `stranky_k_osobam` (`{"<číslo>": [[url, popis]]}`), `stranky_k_rodum`
   (`{"<slug rodu>": [[url, popis]]}`); v Dokumentech `stranky_v_dokumentech` (`[[url, popis]]`) a u sady
   `stranky_k_sadam` (`{"<sada>": "<adresa>"}`).
+- **Stránky domů a gruntů:** historie jednoho domu je samostatná stránka se značkou za hlavičkou `<!-- dum: Holic | 5 -->`
+  (začátek jména vsi, aby sedl i skloněný, a čísla popisná; víc čísel čárkou). Export pak sám před `## Prameny` vloží tabulku všech zápisů,
+  které dům jmenují („Holice čp. 5“), a stránku přidá na rozcestník `/grunty/` (první obrázek stránky, rod podle
+  `stranky_k_rodum`). Odkaz na rozcestník je na úvodu a u mapy. Vyprávění se samo nepřepíše: po dopsání textu spusť
+  `tools/grunty.py otisk <stránka>`; změní-li se pak zápisy o domě nebo osoby odkázané v `stranky_k_osobam`, export vypíše POZOR.
+  Co v textu chybí, ukáže `tools/grunty.py zapisy <stránka>` (hvězdička), pak text doplň a otisk obnov.
 - **Dokumenty:** položky `data/dokumenty.json` s polem `"sada"` (např. „Rodokmen od strýce“) se na stránce `/dokumenty/`
   seskupí; menu „Dokumenty“ se ukáže, jakmile je nějaký dokument.
 - **Malované stromy:** karty v `data/strom_*.json` (přímá linie: `generace` s `muz`/`zena` a `dite`; vývod:

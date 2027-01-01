@@ -165,6 +165,30 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
+# stránky domů (tools/grunty.py)
+import grunty  # noqa: E402
+STRANKA = ("---\ntitle: Grunt Holice čp. 5\n---\n<!-- dum: Holic | 5, 7 -->\n"
+           '<img loading="lazy" src="/stranky/holice-cp5/skica.jpg">\n\nText.\n\n## Prameny\n- kniha\n')
+ZAP = [dict(klic=k, datum=d, nazev=n, shrnuti=s) for k, d, n, s in (
+    ("c", "3. 2. 1850", "Křest Jana", "V Holicích (čp. 5) se narodil Jan."),
+    ("a", "asi 1783", "Soupis: Novákovi v Holicích v domě čp. 7", ""),
+    ("b", "23. 10. 1849", "Prodej", "Grunt Holice čp. 5 koupil Karel."),
+    ("x", "1800", "Křest", "Narozen v Holicích čp. 50."),
+    ("y", "1801", "Křest", "Narozen ve Lhotě čp. 5, kmotr z Holic."))]
+ma("dům: zápisy podle data, čp. 50 ani jiná ves ne", [z["klic"] for z in grunty.records(STRANKA, ZAP)] == ["a", "b", "c"],
+   grunty.records(STRANKA, ZAP))
+s = grunty.with_records(STRANKA, ZAP)
+ma("dům: tabulka před Prameny", s.index("| 23. 10. 1849 | [Prodej](/zdroj/b/) |") < s.index("## Prameny"), s)
+ma("stránka bez značky beze změny", grunty.with_records("## Prameny\n", ZAP) == "## Prameny\n")
+ma("rozcestník: počet, obrázek a rod", grunty.overview({"holice-cp5": STRANKA, "holice": "text"}, ZAP, {"novakovi": [["/stranka/holice-cp5/", "Grunt"]]})
+   == {"holice-cp5": dict(zapisu=3, obrazek="/stranky/holice-cp5/skica.jpg", rod="novakovi")})
+LIDI, ODKAZY = {4: o("Jan Novák", y="1850")}, {"4": [["/stranka/holice-cp5/", "Grunt"]]}
+h = grunty.otisk("holice-cp5", STRANKA, LIDI, ZAP, ODKAZY)
+ma("otisk se změní s novým zápisem o domě i s údaji osoby, cizím zápisem ne",
+   h != grunty.otisk("holice-cp5", STRANKA, LIDI, ZAP[:2], ODKAZY)
+   and h != grunty.otisk("holice-cp5", STRANKA, {4: o("Jan Novák", y="1851")}, ZAP, ODKAZY)
+   and h == grunty.otisk("holice-cp5", STRANKA, LIDI, ZAP[:3], ODKAZY))
+
 # stálé adresy osob (data/adresy.json)
 tmp = tempfile.mkdtemp(prefix="adresy_test_")
 puvodni_data = export_web.DATA

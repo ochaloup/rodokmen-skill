@@ -27,7 +27,8 @@ Smyčka sama nekončí, proto se čeká na konec **kola**, ne celé smyčky. Mů
 5. `git pull --rebase`. Konflikt v datech řeš ručně, nic nepřepisuj.
 
 ## 2. Data
-1. `python3 -I tools/kontrola.py`, a má-li projekt `tools/pribehy.py`, i `python3 -I tools/pribehy.py stav`.
+1. `python3 -I tools/kontrola.py`, a má-li projekt `tools/pribehy.py`, i `python3 -I tools/pribehy.py stav`. Má-li `tools/grunty.py`, i `python3 -I tools/grunty.py stav`:
+   hlášenou stránku domu doplň podle nových zápisů, pak obnov otisk.
 2. Každé hlášení zkus opravit podle pramene: přečti citovaný zápis, výřez nebo deník a oprav údaj, odkaz či příběh.
    - Upozornění neumlčuj: do `overeno` a `…_schvaleno` jen případ, který jsi opravdu prověřil, s důvodem.
    - Příběh nejdřív porovnej s daty, teprve pak zapiš otisk.
