@@ -1,0 +1,135 @@
+---
+// Malá mapka na stránce osoby: narození (hvězda), sňatek (prsteny), bydliště (domeček),
+// úmrtí (křížek), pohřeb (náhrobek). Místa z údajů osoby (pins z export_web.py).
+// Jedno místo = jeden štítek se všemi značkami; seznam pod mapkou funguje i bez JavaScriptu, mapa se načte,
+// až na ni čtenář dojede (štítek, domeček, seznam a odložené načtení podle forku mosladil/rodokmen-skill, MIT).
+import 'leaflet/dist/leaflet.css';
+const { pins = [], color = '#8a6d52' } = Astro.props;
+const ORDER = ['birth', 'home', 'marriage', 'death', 'grave'];
+const LABEL = { birth: 'narození / křest', home: 'bydliště', marriage: 'sňatek', death: 'úmrtí', grave: 'pohřeb' };
+// sloučit stejný druh na stejném místě (víc údajů = víc řádků v popisku)
+const merged = {};
+for (const p of pins) {
+  const key = `${p.t}|${p.place}`;
+  const g = (merged[key] ??= { t: p.t, place: p.place, lat: p.lat, lon: p.lon, texts: [] });
+  if (!g.texts.includes(p.text)) g.texts.push(p.text);
+}
+const items = Object.values(merged).sort((a, b) => ORDER.indexOf(a.t) - ORDER.indexOf(b.t));
+const radky = ORDER.map((t) => ({ t, mista: [...new Set(items.filter((i) => i.t === t).map((i) => i.place))] })).filter((x) => x.mista.length);
+const payload = JSON.stringify({ items, nazvy: LABEL });
+const ICON = {
+  birth: `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#f2b632" stroke="#5a4310" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+  home: `<svg viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5V20h-17z" fill="var(--c)" stroke="#3b2e22" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+  marriage: `<svg viewBox="0 0 24 24"><circle cx="9" cy="13" r="5.6" fill="none" stroke="#5a4310" stroke-width="3.6"/><circle cx="15" cy="11" r="5.6" fill="none" stroke="#5a4310" stroke-width="3.6"/><circle cx="9" cy="13" r="5.6" fill="none" stroke="#e8b923" stroke-width="2"/><circle cx="15" cy="11" r="5.6" fill="none" stroke="#e8b923" stroke-width="2"/><path d="M14.26 14.92A5.6 5.6 0 0 1 12.21 17.59" fill="none" stroke="#5a4310" stroke-width="3.6"/><path d="M14.26 14.92A5.6 5.6 0 0 1 12.21 17.59" fill="none" stroke="#e8b923" stroke-width="2"/></svg>`,
+  death: `<svg viewBox="0 0 24 24"><path d="M10 2h4v5h5v4h-5v11h-4V11H5V7h5z" fill="#111" stroke="#fff" stroke-width="1"/></svg>`,
+  grave: `<svg viewBox="0 0 24 24"><path d="M6 21V9a6 6 0 0 1 12 0v12z" fill="#9a9a9a" stroke="#444" stroke-width="1.3"/><path d="M4 21.5h16" stroke="#444" stroke-width="2"/><path d="M12 9v6M9.5 11.2h5" stroke="#555" stroke-width="1.4"/></svg>`,
+};
+---
+{items.length > 0 && (
+  <figure class="pmap-wrap" style={`--c:${color}`}>
+    <div class="pmap" data-pmap={payload} data-icons={JSON.stringify(ICON)} role="group" aria-label="Mapa míst života"></div>
+    <figcaption>
+      <ul class="pmap-legend">
+        {radky.map((x) => <li><i set:html={ICON[x.t]}></i><span><span class="muted">{LABEL[x.t]}:</span> {x.mista.join(' · ')}</span></li>)}
+      </ul>
+    </figcaption>
+  </figure>
+)}
+
+<script>
+  import L from 'leaflet';
+  const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  type Bod = { t: string; place: string; lat: number; lon: number; texts: string[] };
+  const zkrat = (t: string) => (t.length > 160 ? t.slice(0, 160).replace(/\s+\S*$/, '') + '…' : t);
+  function nakresli(el: HTMLElement) {
+    const { items, nazvy } = JSON.parse(el.dataset.pmap!) as { items: Bod[]; nazvy: Record<string, string> };
+    const icons = JSON.parse(el.dataset.icons!);
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    const map = L.map(el, { scrollWheelZoom: false, dragging: !touch });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    const mista = new Map<string, Bod[]>();
+    for (const it of items) mista.set(`${it.lat},${it.lon}`, [...(mista.get(`${it.lat},${it.lon}`) ?? []), it]);
+    const stitky = L.layerGroup().addTo(map);
+    const poradi = Object.keys(nazvy);   // narození, bydliště, sňatek, úmrtí, pohřeb
+    const druhy = (g: Bod[]) => poradi.filter((t) => g.some((x) => x.t === t));
+    const sirka = (g: Bod[]) => druhy(g).length * 22 + 8;
+
+    // Místa, jejichž štítky by se při tomhle přiblížení překryly (obec a její hřbitov), mají štítek společný.
+    function rozmisti() {
+      stitky.clearLayers();
+      type Stitek = { body: Bod[]; pt: L.Point; ll: L.LatLng };
+      const novy = (body: Bod[]): Stitek => {
+        const m = [...new Map(body.map((x) => [`${x.lat},${x.lon}`, x])).values()];
+        const ll = L.latLng(m.reduce((n, x) => n + x.lat, 0) / m.length, m.reduce((n, x) => n + x.lon, 0) / m.length);
+        return { body, ll, pt: map.project(ll) };
+      };
+      const vse = [...mista.values()].map(novy);
+      for (let i = 0; i < vse.length; i++) {
+        const j = vse.findIndex((b, n) => n > i && Math.abs(b.pt.y - vse[i].pt.y) < 28
+          && Math.abs(b.pt.x - vse[i].pt.x) < (sirka(b.body) + sirka(vse[i].body)) / 2);
+        if (j < 0) continue;
+        vse[i] = novy([...vse[i].body, ...vse[j].body].sort((a, b) => poradi.indexOf(a.t) - poradi.indexOf(b.t)));
+        vse.splice(j, 1);
+        i = -1;   // spojený štítek je širší, porovnat znovu od začátku
+      }
+      for (const { body, ll } of vse) {
+        const nazev = [...new Set(body.map((x) => x.place))];
+        const w = sirka(body);
+        const m = L.marker(ll, {
+          alt: `${nazev.join(', ')}: ${druhy(body).map((t) => nazvy[t]).join(', ')}`,
+          icon: L.divIcon({ className: 'pmap-ico', html: druhy(body).map((t) => icons[t]).join(''), iconSize: [w, 28], iconAnchor: [w / 2, 14] }),
+        }).addTo(stitky);
+        const tip = nazev.map((n) => `<strong>${esc(n)}</strong>` + [...new Set(body.filter((x) => x.place === n).flatMap((x) => x.texts))]
+          .map((t) => `<br>${esc(zkrat(t))}`).join('')).join('<br>');
+        // popisek na stranu, kde je v mapce místo (u okraje by se jinak ořízl)
+        const openTip = () => {
+          const pt = map.latLngToContainerPoint(ll);
+          const { x: sw, y: sh } = map.getSize();
+          const direction = pt.x < sw / 3 ? 'right' : pt.x > (2 * sw) / 3 ? 'left' : pt.y > sh / 2 ? 'top' : 'bottom';
+          const offset: [number, number] = direction === 'right' ? [w / 2, 0] : direction === 'left' ? [-w / 2, 0] : direction === 'top' ? [0, -12] : [0, 12];
+          m.unbindTooltip().bindTooltip(tip, { direction, offset }).openTooltip();
+        };
+        m.on('mouseover click', openTip);
+        m.on('mouseout', () => m.closeTooltip());
+        const uzel = m.getElement();
+        uzel?.setAttribute('aria-label', m.options.alt!);
+        uzel?.addEventListener('focus', openTip);
+        uzel?.addEventListener('blur', () => m.closeTooltip());
+      }
+    }
+
+    const b = L.latLngBounds(items.map((x) => [x.lat, x.lon] as [number, number]));
+    const fit = () => {
+      map.invalidateSize();
+      if (b.getNorthEast().distanceTo(b.getSouthWest()) < 1000) map.setView(b.getCenter(), 12, { animate: false });
+      else map.fitBounds(b, { padding: [50, 40], maxZoom: 13, animate: false });
+    };
+    fit();
+    rozmisti();
+    map.on('zoomend', rozmisti);
+    // velikost mapky se ustálí až po načtení stylů a rozvržení stránky – přizpůsobit znovu
+    let w = el.clientWidth, h = el.clientHeight;
+    new ResizeObserver(() => {
+      if (el.clientWidth !== w || el.clientHeight !== h) { w = el.clientWidth; h = el.clientHeight; fit(); }
+    }).observe(el);
+  }
+  const hlidac = new IntersectionObserver((v) => v.forEach((e) => {
+    if (e.isIntersecting) { hlidac.unobserve(e.target); nakresli(e.target as HTMLElement); }
+  }), { rootMargin: '200px' });
+  document.querySelectorAll<HTMLElement>('.pmap').forEach((el) => hlidac.observe(el));
+</script>
+
+<style is:global>
+  .pmap-wrap { margin: 0; }
+  .pmap { width: 100%; height: 260px; border: 1px solid var(--line); border-radius: 12px; z-index: 0; }
+  .pmap-ico { display: flex; align-items: center; justify-content: center; gap: 2px; background: #fff; border: 1px solid #8a7a66; border-radius: 14px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+  .pmap-ico svg { display: block; width: 20px; height: 20px; }
+  .pmap .leaflet-tooltip { white-space: normal; width: max-content; max-width: min(250px, 60vw); font-size: 0.8rem; line-height: 1.35; }
+  .pmap-legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.5rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; }
+  .pmap-legend li { display: flex; align-items: flex-start; gap: 0.3rem; margin: 0; }
+  .pmap-legend i { flex: none; width: 17px; height: 17px; margin-top: 0.12rem; }
+  .pmap-legend svg { display: block; width: 100%; height: 100%; }
+</style>

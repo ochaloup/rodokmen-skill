@@ -32,6 +32,7 @@ const payload = JSON.stringify({ places: site.places, lines, names, compact });
     // on touch devices move the map with two fingers; otherwise show a short hint.
     const touch = window.matchMedia('(pointer: coarse)').matches;
     const map = L.map(el, { scrollWheelZoom: false, dragging: !touch, tap: false });
+    (el as any)._mapa = map;   // pro animaci v čase (MapaCas.astro)
     const hint = L.DomUtil.create('div', 'fmap-hint', el);
     hint.textContent = touch ? 'Mapu posunete dvěma prsty' : `Pro přiblížení mapy držte ${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl'} a točte kolečkem`;
     let hintTimer = 0;

@@ -8,7 +8,7 @@ web/nginx.conf, web/apache.htaccess a web/netlify/edge-functions/brana.js.
 
 Spouští se z web/ příkazem `npm run data` (nebo přímo `python3 -I tools/export_web.py`, na Windows `python -I -X utf8 …`).
 """
-import hashlib, html, json, os, re, shutil, subprocess, sys, unicodedata
+import datetime, hashlib, html, json, os, re, shutil, subprocess, sys, unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import unquote
 if sys.argv[1:2] in (["-h"], ["--help"]):   # nápověda místo pádu
@@ -246,6 +246,8 @@ def years(y):
     ys = re.findall(r"\d{4}", y)
     if not ys:
         return ""
+    if re.match(r"(žil|dolož|zmi|uv[aá]d)", y, re.I):   # „doložen 1724–1728“: roky, kdy žil, ne narození a úmrtí
+        return "žil " + (ys[0] if ys[0] == ys[-1] else f"{ys[0]}–{ys[-1]}")
     if re.match(r"\*\s*\?", y):   # „* ? – po 1750“: rok patří úmrtí nebo životu, narození neznáme
         y = y[1:].strip()
     if y.startswith("*"):
@@ -314,6 +316,158 @@ def zil_v(text, rx, fary=False):
     S `fary` (web.json: mapa_fary) se počítá i obec za „fara“ – místo křtu nebo sňatku."""
     return any(not jen_nazev(text, m) and (fary and FARA.search(text[:m.start()]) or not MISTO_CIZI.search(text[:m.start()]))
                for m in rx.finditer(text))
+
+
+# Malá mapka na stránce osoby: místa z jejích údajů podle druhu (* narození / křest, × sňatek, † úmrtí, pohřeb, jinak
+# bydliště). Údaj o jiném člověku („otec …“, místo v závorce nebo za další značkou) se nepočítá.
+NEJISTE = r"(?:(?:pravděpodobně|nejspíš|zřejmě|snad|možná|asi)\s+)?"
+DRUHY = [(t, re.compile(NEJISTE + r"(?:\d\.\s*)?" + vzor, re.I)) for t, vzor in (
+    ("birth", r"(?:\*|~(?=\s*\d\d?\.)|narozena?\b|křest\b|pokřtěna?\b)"),
+    ("marriage", r"(?:podruhé\s+|potřetí\s+)?(?:×|sňatek\b|svatba\b|oddáni?\b|oddána\b)"),
+    ("grave", r"(?:pohřben[aoi]?\b|pohřeb\b)"),
+    ("death", r"(?:†|zemřela?\b|padl\b)"))]
+JINA_OSOBA = re.compile(NEJISTE + r"(?:otec|matka|děti|bratr|sestra|švagr|sourozenci|kmotři|svědci|svědkové|tentýž|táž|psána?"
+                        r"|(?:ve?|při)\s+(?:křtu|sňatku|úmrtí|zápisu)\s+psána?"
+                        r"|(?:křest|narození|sňatek|svatba|úmrtí|pohřeb)\s+(?:syn|dcer|vnu|bratr|sest|otc|matk|manžel|dítě|dětí)\w*|zemřela?\s+(?:mu\s+|jí\s+)?(?:otec|matka|manžel|manželka|syn|dcera))\b", re.I)
+# „panství X“, „mimo X“, „poddaný X“, „poddaný pánů z X“, „domovská příslušnost do X“ – osoba tam nežila
+MISTO_JINDE = re.compile(r"\b(?:mimo|kláštera|panství|poddan\w+(?:\s+(?:k|do))?|pán[ůa]\s+ze?"
+                         r"|(?:domovsk\w+\s+(?:obec|obce|obci|list\w*|práv\w*|přísluš\w*)|příslušn\w+)(?:\s+(?:do|k|v|ve|z|ze))?)[\s:]+$", re.I)
+PRIDAVNE = re.compile(r"\w*[scčš]k(?:ý|á|é|ého|ému|ém|ou|ých|ým|ými)\b")   # „Chlum“ v „Chlumský“ není obec
+PUVOD = re.compile(r"\b(?:z|ze|od|do)\s+$")
+ZAPOR = r"(?:nezemřel\w*|nežil\w*|nenalez\w*|nedolož\w*|nepotvrz\w*" \
+        r"|není(?!\s+(?:jist|jasn|znám|uveden|označen|čiteln|ženat|vdan|\w+(?:em|ým|ou)\b))" \
+        r"|nebyl\w*\s+(?:nalez|pokřtěn|pohřben|oddán))"
+KONEC_VETY = r"[;,]|\.\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])|\s–\s+(?=[^\W\d])"
+# kmotr, svědek a odvod: osoba tam jen byla, bydliště to je, až když jiné není
+HOST = re.compile(r"\b(?:[Kk]mot|[Ss]věd|[Oo]dved|[Oo]dvod)\w*(?:(?!,\s*(?!ve?\b|na\b|při\b)[^\W\dA-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]{3,})[^;])*$")
+
+
+def popreno(udaj, a, b):
+    """Věta s místem něco popírá: „sňatek v Holicích nenalezen“, „kniha Holice ho nemá“. Poznámka za doloženým údajem místo
+    neruší: „* 1801 Holice, nenalezen v rejstříku“, „* 1801 Holice (nedoloženo)“, „v Holicích (rodiče nenalezeni)“."""
+    def zapor(text, a, b):
+        od = max([m.end() for m in re.finditer(KONEC_VETY, text[:a])], default=0)
+        za = re.search(KONEC_VETY, text[b:])
+        do = b + za.start() if za else len(text)
+        veta = text[od:do]
+        if re.search(rf"\b{ZAPOR}", veta, re.I):
+            return True
+        if re.search(r"\b(?:knih(?:a|y|u|ou|ách)?\b|matri[kc](?!ář)|rejstřík)", veta, re.I) and re.search(r"\bnemá\b", veta):
+            return True
+        dolozeno = re.match(r"\s*[*†×~].*\d{4}", text[od:a])   # „sňatek v Holicích, nenalezen“ je zápor, „× 1801 Holice, nenalezen …“ ne
+        return bool(re.match(r",\s*nenalezen", text[do:]) and not dolozeno)
+
+    if re.match(rf"\s*možná\b[^;(]*\({ZAPOR}", udaj[udaj.rfind(";", 0, a) + 1:], re.I) and "(" in udaj[b:]:   # „možná pokřtěna v Holicích (nedoloženo)“ je jen domněnka
+        return True
+    # závorka je poznámka: větu kolem ní neovlivní, pro místo uvnitř platí obojí
+    vne = re.sub(r"\([^()]*\)", lambda m: " " * len(m.group()), udaj)
+    uvnitr = next((m for m in re.finditer(r"\([^()]*\)", udaj) if m.start() < a < m.end()), None)
+    return zapor(vne, a, b) or bool(uvnitr and zapor(uvnitr.group()[1:-1], a - uvnitr.start() - 1, b - uvnitr.start() - 1))
+
+
+def hrob(udaj, obec, e):
+    """Kde je hrob: pojmenovaný hřbitov (mista.json: hrbitovy), starý hřbitov pro pohřby před rokem „do“ (hrbitov_stary),
+    hřbitov obce (hrbitov), jinak obec."""
+    rok = re.search(r"\b1[4-9]\d\d\b", udaj)
+    stary = e.get("hrbitov_stary")
+    for nazev, bod in (e.get("hrbitovy") or {}).items():
+        if nazev in udaj:
+            return f"{obec}, {nazev}", bod
+    if stary and rok and int(rok.group()) < stary["do"]:
+        return f"{obec}, {stary.get('nazev', 'starý hřbitov')}", stary["souradnice"]
+    if e.get("hrbitov"):
+        return f"{obec}, hřbitov", e["hrbitov"]
+    return obec, (e["lat"], e["lon"])
+
+
+def mapka_osoby(fakty, geo, fary=False, muz=True):
+    """Značky mapky [{t: birth|home|marriage|death|grave, place, lat, lon, text}]; geo = [(obec, výraz, záznam z mista.json)]."""
+    def obce(text):
+        nalezy = sorted(((m.start(), m.end(), n, e) for n, rx, e in geo for m in rx.finditer(text)),
+                        key=lambda h: (h[0], h[0] - h[1]))
+        out, konec = [], -1
+        for a, b, n, e in nalezy:
+            pred = text[:a]
+            if a < konec or (text[b:b + 1].isalpha() and PRIDAVNE.match(text, max(a, b - 2))):
+                continue   # překryv: delší název vyhrává
+            konec = b
+            if MISTO_JINDE.search(pred) or (MISTO_CIZI.search(pred) and not (fary and FARA.search(pred))) or popreno(text, a, b):
+                continue
+            if pred.count("(") <= pred.count(")"):
+                out.append((a, n, e))
+        return out
+
+    body = []
+    def pridej(t, udaj, n, e, host=False):
+        misto, (lat, lon) = hrob(udaj, n, e) if t == "grave" else (n, (e["lat"], e["lon"]))
+        body.append(dict(t=t, place=misto, lat=lat, lon=lon, text=udaj, host=host))
+
+    for udaj in (f.strip() for f in fakty):
+        if JINA_OSOBA.match(udaj):
+            continue
+        t, m = next(((t, m) for t, rx in DRUHY for m in [rx.match(udaj)] if m), ("home", None))
+        zacatek = m.end() if m else 0
+        hits = obce(udaj)
+        if t == "death" and re.search(r"\(pohř", udaj[:hits[0][0]] if hits else udaj):   # „† (pohřeb) 5. 4. 1850 Holice“
+            t = "grave"
+        # další sňatek uvnitř údaje: „tovaryš, × 1. 2. 1800 Holice, Anna“; za „syn Jan * 1770“ už jde o jiného člověka
+        dalsi = [x for x in re.finditer(r"×", udaj) if x.start() >= zacatek]
+        for i, x in enumerate(dalsi):
+            konec = dalsi[i + 1].start() if i + 1 < len(dalsi) else len(udaj)
+            pred = udaj[zacatek:x.start()]
+            if re.search(r"[;,]\s*$", pred) and (t == "marriage" or not re.search(r"[*†]", pred)):
+                h = next((h for h in hits if x.end() <= h[0] < konec), None)
+                if h and not re.search(r"[,;]|[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]", udaj[x.end():h[0]]) and not PUVOD.search(udaj[:h[0]]):
+                    pridej("marriage", udaj, *h[1:])
+        if dalsi:
+            hits = [h for h in hits if h[0] < dalsi[0].start()]
+        hits = [h for h in hits if not re.search(r"[*†]", udaj[zacatek:h[0]])]
+        if t == "home":   # „syn Karla, sedláka v Holicích“ – bydliště rodičů, ne jeho
+            rodice = re.search(r"[;,]\s*(?:syn|dcera|vnuk|vnučka)\b|\broz(?:ené|ená|\.)", udaj)
+            videno = set()
+            for a, n, e in hits:
+                if n not in videno and not (rodice and a > rodice.start()):
+                    videno.add(n)
+                    pridej(t, udaj, n, e, bool(HOST.search(udaj[:a])))
+            continue
+        if t == "marriage":   # „× … Marie Nováková z Ostřetína“ – původ nevěsty, ne místo sňatku
+            hits = [h for h in hits if not PUVOD.search(udaj[:h[0]])]
+            # „× Jan Novák, kovář v Holicích“ – za jménem jde o bydliště manžela, tedy i její; u muže jen „děti v Holicích“
+            doma = [h for h in hits if re.search(r"[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ].*\bve?\s+$", udaj[zacatek:h[0]])]
+            hits = [h for h in hits if h not in doma]
+            if doma and not hits and not re.search(r"\b(?:syn|dcer)", udaj):
+                if not muz or re.search(r",\s*(?:děti\s+)?ve?\s+$", udaj[:doma[0][0]]):
+                    pridej("home", udaj, *doma[0][1:])
+        pohreb = re.search(r"\bpohřben[aoi]?\b", udaj)   # „† 1890 Holice, pohřben v Ostřetíně“
+        po = [h for h in hits if pohreb and h[0] > pohreb.end() and ";" not in udaj[pohreb.end():h[0]]]
+        if t == "death" and po:
+            pridej("grave", udaj, *po[0][1:])
+            hits = [h for h in hits if h[0] < pohreb.start()]
+        elif t == "grave" and po:
+            hits = po
+        if t in ("birth", "death", "grave"):   # „† 1850 Ostřetín, kovář z Holic“ – odkud byl, ne kde zemřel
+            hits = [h for h in hits if not PUVOD.search(udaj[:h[0]])]
+        if t in ("birth", "death"):   # za středníkem je už jiná věc: „† 1850 X; zápis uvádí narození v Y“
+            za = [re.sub(r"\([^()]*\)", "", udaj[:h[0]]).rpartition(";") for h in hits]
+            hits = [h for h, (_, strednik, veta) in zip(hits, za) if not strednik or t == "birth" and re.search(r"křest|pokřt", veta)]
+        if hits:
+            pridej(t, udaj, *hits[0][1:])
+    jinde = any(x["t"] == "home" and not x["host"] for x in body)
+    return [{k: v for k, v in x.items() if k != "host"} for x in body if not (x["host"] and jinde)]
+
+
+def muze_zit(p, letos):
+    """Bez úmrtí a narozen před méně než 100 lety (nebo rodiče a prarodiče bez roku) – mapka se neukáže."""
+    y = p["y"] or ""
+    if p["note"].startswith("Žijící"):
+        return True
+    m = re.match(r"\s*\*\D*(\d{4})\s*–\s*(\d{4})", y)   # „* 1930–1935“ je nejistý rok narození, ne úmrtí
+    rozsah_narozeni = m and int(m[2]) - int(m[1]) <= 15
+    if "†" in y or (re.search(r"–(?!\s*po\b)\D*\d{4}", y) and not rozsah_narozeni) \
+            or any(re.match(r"\s*(?:†|zemřela?\b(?!\s+(?:mu|jí|otec|matka|manžel|syn|dcera))|padl\b)", f) for f in p["facts"]):
+        return False
+    roky = [int(r) for r in re.findall(r"\b[12]\d{3}\b", y)]
+    return letos - max(roky) < 100 if roky else p["gen"] <= 2
 
 
 def gen(k):
@@ -635,6 +789,12 @@ def main():
     for p in people.values():   # obec v příběhu osoby se dá prokliknout (první zmínka)
         if p["k"] in stories:
             p["story"] = story_html(autolink(stories[p["k"]][0], {}, place_links))
+
+    geo = [(name, re.compile(e.get("re") or re.escape(name)), e) for name, e in jload("mista.json", {}).items()
+           if "lat" in e and not e.get("hypoteza")]
+    letos = datetime.date.today().year
+    for p in people.values():
+        p["pins"] = [] if muze_zit(p, letos) else mapka_osoby(p["facts"], geo, cfg.get("mapa_fary") is True, p["sex"] == "M")
 
     known = [p for p in people.values() if p["k"] > 1]
     stats = dict(ancestors=len(known), documented=sum(p["st"] == "doc" for p in known), records=len(records),

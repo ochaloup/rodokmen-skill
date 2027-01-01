@@ -3,7 +3,10 @@
 Web je statický (Astro + vyhledávání Pagefind), data bere z `data/` přes `tools/export_web.py`.
 Stránky: úvod (lákadlo, statistiky, zajímavosti, mapa, rody, vějíř), příběh, zajímavosti, rody, stránka rodu,
 mapa (OpenStreetMap; název obce v bublině vede na stránku místa s časovou osou lidí a událostí v obci), vějíř přes celou obrazovku s hledáním, seznam předků, kalendář (kdo se v který den narodil, oženil nebo zemřel; bez žijících), zápisy (s výřezem, rámečkem, přepisem
-a překladem), stránka osoby, rodiny, „Co hledáme“, výzkumný deník, hledání.
+a překladem), stránka osoby (s mapkou míst jejího života), rodiny, „Co hledáme“, výzkumný deník, hledání.
+Na stránce Mapa je tlačítko **Přehrát v čase**: animace, kdo z přímých předků v kterém roce žil a kde. Roky a pobyty si
+odhadne z dat (odhadnuté životy jsou světlejší), žijící vynechá. Ukáže se až od 5 předků s doloženým rokem a obcí a od dvou
+obcí (`NEJMIN` v `src/lib/mapa_cas.js`). Když je někdo jinde, než má být, chybí mu u údaje rok nebo obec.
 
 ## Příkazy (ve složce `web/`)
 | příkaz | co dělá |

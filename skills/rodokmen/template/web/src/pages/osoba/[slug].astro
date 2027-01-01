@@ -4,6 +4,7 @@ import PersonLink from '../../components/PersonLink.astro';
 import Record from '../../components/Record.astro';
 import Pedigree from '../../components/Pedigree.astro';
 import MobileTree from '../../components/MobileTree.astro';
+import PersonMap from '../../components/PersonMap.astro';
 import { people, families, lineByK, records, dateKey, href, statusClass, config } from '../../lib/data.js';
 import domyData from '../../data/domy.json';
 
@@ -36,15 +37,20 @@ const myDomy = (domyData.osoby[p.slug] || []).map((id) => domById[id]).filter(Bo
       Podruhé jako {p.also.map((a) => a.rel).join(', ')}.</p>
   )}
   {p.story && <section class="story"><h2>Co o {p.sex === 'M' ? 'něm' : 'ní'} víme</h2><Fragment set:html={p.story} /></section>}
-  {p.facts.length > 0 && <ul class="facts">{p.facts.map((f) => <li>{f}</li>)}</ul>}
-  {p.places?.length > 0 && (
-    <p class="small">Místa: {p.places.map((m, i) => <>{i > 0 && ', '}<a href={href.place(m.slug)}>{m.name}</a></>)}</p>
-  )}
-  {p.note && <p class="note">{p.note}</p>}
-  {myDomy.length > 0 && (
-    <p>{p.sex === 'F' ? 'Žila' : 'Žil'} v domě: {myDomy.map((d, i) => <>{i > 0 && ', '}<a href={`/domy/#${d.id}`}>{d.obec} čp. {d.cp}</a></>)} <span class="muted small">(na mapě domů)</span></p>
-  )}
-  {extraPages.length > 0 && <p>{extraPages.map(([url, label]) => <><a class="btn" href={url}>{label} →</a> </>)}</p>}
+  <div class:list={['person-top', { 'has-map': p.pins?.length > 0 }]}>
+    <div>
+      {p.facts.length > 0 && <ul class="facts">{p.facts.map((f) => <li>{f}</li>)}</ul>}
+      {p.places?.length > 0 && (
+        <p class="small">Místa: {p.places.map((m, i) => <>{i > 0 && ', '}<a href={href.place(m.slug)}>{m.name}</a></>)}</p>
+      )}
+      {p.note && <p class="note">{p.note}</p>}
+      {myDomy.length > 0 && (
+        <p>{p.sex === 'F' ? 'Žila' : 'Žil'} v domě: {myDomy.map((d, i) => <>{i > 0 && ', '}<a href={`/domy/#${d.id}`}>{d.obec} čp. {d.cp}</a></>)} <span class="muted small">(na mapě domů)</span></p>
+      )}
+      {extraPages.length > 0 && <p>{extraPages.map(([url, label]) => <><a class="btn" href={url}>{label} →</a> </>)}</p>}
+    </div>
+    {p.pins?.length > 0 && <PersonMap pins={p.pins} color={line?.color} />}
+  </div>
 
   <h2>Rodina</h2>
   <div class="grid2">

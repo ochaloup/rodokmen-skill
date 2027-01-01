@@ -6,6 +6,16 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## Připraveno do další verze
+- Mapka života na stránce osoby: kde se narodila, oddala, bydlela, zemřela a kde je pohřbená. Žijící ji nemají (návrh #353 od AdamHauner).
+- Mapa: tlačítko „Přehrát v čase“ ukáže, kdo z předků v kterém roce žil a kde (návrh #363 od AdamHauner).
+- Export do GEDCOM: přísnější ochrana žijících, hlavně u příbuzných a předků bez roku, u sňatků a u společných zápisů (#343, #348).
+- Aktualizace projektu přežije přerušení, cizí nastavení nechá být a nepíše mimo projekt (#344).
+- „Doložen 1724–1728“ se ukáže jako „žil 1724–1728“, ne jako narození a úmrtí (#315).
+- Kontrola dat ohlásí zkomolené pole zápisu, třeba jen jedno písmeno místo názvu, a datum bez roku (#360).
+- Kniha bez rejstříku: hledání půlením úseku (#354).
+- Web: dlouhá slova a menu na mobilu (#359), jména ve vějíři pod myší nezblednou (#367), novější závislosti (#358).
+
 ## 0.13.1-zb – 1. 1. 2027
 - Čtení knih: místní model je povinný čtenář. Opus čte celou ruku sám, až když vyzkoušené a zapsané možnosti místních modelů
   (i nové modely z internetu a učení z hotových přepisů) nestačí.

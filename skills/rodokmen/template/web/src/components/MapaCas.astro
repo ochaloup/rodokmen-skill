@@ -1,0 +1,71 @@
+---
+// Ovládání animace „kde kdy žili předci“ nad mapou (FamilyMap.astro). Výpočet: lib/mapa_cas.js, přehrávání: lib/mapa_cas_prehravac.js.
+import site from '../data/site.json';
+import { lineByK, people } from '../lib/data.js';
+import { dataAnimace } from '../lib/mapa_cas.js';
+// Má-li web časovou osu (lib/zivoty.js), vezmou se roky života z ní, aby se obě stránky shodovaly. Jinak platí vlastní odhad.
+const osa = Object.values(import.meta.glob('../lib/zivoty.js', { eager: true }))[0];
+const data = dataAnimace(people, site.places, osa?.zivoty?.(people, site.palette), site.lines);
+const rody = Object.fromEntries(Object.values(lineByK).map((l) => [l.k, { name: l.name, color: l.color }]));
+rody[0] = { name: 'rodiče a prarodiče', color: '#8a6d52' };
+const json = JSON.stringify({ data, rody }).replace(/</g, '\\u003c');
+---
+{data && (
+  <div class="mapa-cas">
+    <script type="application/json" is:inline set:html={json} />
+    <button type="button" data-c="start" hidden>▶ Přehrát v čase</button>
+    <div class="mc-panel" data-c="panel" hidden>
+      <button type="button" data-c="hraj">Pozastavit</button>
+      <span class="mc-osa"><span data-c="od"></span><input type="range" step="1" data-c="posuv" aria-label="Rok" /><span data-c="do"></span></span>
+      <select data-c="rychlost" aria-label="Rychlost"><option value="pomalu">pomalu</option><option value="normalne" selected>normálně</option><option value="rychle">rychle</option></select>
+      <label><input type="checkbox" data-c="sleduj" checked /> posouvat mapu</label>
+      <button type="button" data-c="zavri">Zavřít</button>
+      <details class="small muted"><summary>Jak to číst</summary>
+        <ul>
+          <li>Tečky jsou přímí předci, kteří v daném roce žili. Čím větší tečka, tím víc jich v obci bylo.</li>
+          <li>Světlejší tečka znamená, že pro ten rok nemáme doklad a život je jen odhadnutý. Mezi dvěma záznamy je odhad i místo.</li>
+          <li>Na začátku je teček málo, protože chybějí matriky. Ke konci jich ubývá, protože rodičů je méně než praprarodičů.</li>
+          <li>Časová osa se řídí zapnutými rody. Chybějí žijící a předci, u kterých neznáme obec.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+)}
+
+<script>
+  import { pripravMapuVCase } from '../lib/mapa_cas_prehravac.js';
+  const panel = document.querySelector<HTMLElement>('.mapa-cas');
+  let hotovo = false;
+  const spust = () => {
+    const el = document.querySelector<HTMLElement & { _mapa?: unknown }>('.fmap');
+    if (hotovo || !panel || !el?._mapa) return;
+    hotovo = true;
+    const { data, rody } = JSON.parse(panel.querySelector('script')!.textContent!);
+    pripravMapuVCase(el, panel, data, rody);
+  };
+  // mapa vzniká ve skriptu FamilyMap.astro, který může běžet až po tomhle
+  spust();
+  document.addEventListener('DOMContentLoaded', spust, { once: true });
+  window.addEventListener('load', spust, { once: true });
+</script>
+
+<style is:global>
+  .mapa-cas { margin: 0.6rem 0; scroll-margin-top: 6.5rem; }
+  .mc-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; }
+  .mc-panel[hidden] { display: none; }
+  .mc-osa { flex: 1 1 14rem; min-width: 10rem; display: flex; align-items: center; gap: 0.4rem; font-variant-numeric: tabular-nums; }
+  .mc-osa input { flex: 1; min-width: 0; }
+  .mc-panel details { flex-basis: 100%; }
+  .mc-panel summary { cursor: pointer; }
+  .mc-panel details ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+  .fmap.v-case { min-height: 300px; }
+  .mc-rok, .mc-sipky { display: none; }
+  .v-case .mc-rok { display: flex; flex-direction: column; align-items: flex-end; position: absolute; z-index: 1000; top: 0.6rem; right: 0.8rem; padding: 0.3rem 0.8rem;
+    border-radius: 10px; background: rgba(255, 255, 255, 0.85); color: #3b2e22; pointer-events: none; font-variant-numeric: tabular-nums; }
+  .mc-rok b { font-size: 2.4rem; line-height: 1; }
+  .v-case .mc-sipky { display: block; position: absolute; inset: 0; z-index: 999; pointer-events: none; overflow: hidden; }
+  .mc-sipky div { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; max-width: calc(100% - 12px); overflow: hidden; text-overflow: ellipsis; padding: 0.15rem 0.5rem; border-radius: 999px; background: #3b2e22; color: #fff; font-size: 0.8rem; }
+  .mc-sipky i { display: inline-block; font-style: normal; }
+  .v-case .leaflet-overlay-pane { display: none; }
+  .v-case .leaflet-tile-pane { filter: grayscale(0.7) opacity(0.6); }
+</style>
