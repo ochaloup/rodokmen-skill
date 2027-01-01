@@ -6,7 +6,7 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
-## Připravuje se
+## 0.13.1-ze – 1. 1. 2027
 - Statistiky počítají i pravděpodobné svatby, narození a úmrtí („nejspíš × …“, „1. × …“), dřív je přeskakovaly. Neberou už datum svatby
   jako datum narození. Na stránce je datum výpočtu a příprava webu vypíše, co se od minula změnilo; `/nasad` to kontroluje.
 
