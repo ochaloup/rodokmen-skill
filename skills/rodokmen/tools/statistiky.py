@@ -5,6 +5,8 @@ web/src/data/statistiky.json. Volá ho tools/export_web.py na konci exportu; jde
 Počítá se jen z faktů předků (pole `facts`), boční příbuzní se nepočítají:
   narození „* 12. 3. 1873 Obec čp. 5“, úmrtí „† 14. 5. 1902“, sňatek „× 28. 1. 1897 Obec Jméno“,
   věk „(24 let při sňatku)“, povolání podle klíčových slov, církve podle slov „církev, vyznání“.
+Počítají se i pravděpodobné údaje („nejspíš × …“, „pravděpodobně * …“, „1. × …“); má-li osoba i jistý, platí jistý.
+Na konci vypíše, co se proti minulému výpočtu změnilo.
 """
 import json, os, re, sys
 from collections import Counter, defaultdict
@@ -18,7 +20,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "web", "src", "data", "site.json")
 OUT = os.path.join(ROOT, "web", "src", "data", "statistiky.json")
 
-DATE = r"(\d{1,2})\.\s*(?:\((\d{1,2})\.\?\)|(\d{1,2}))\.\s*(\d{4})"
+DATE = r"(\d{1,2})\.\s*(?:\(\?\)\s*)?(?:\((\d{1,2})\.\?\)|(\d{1,2}))\.\s*(?:\(\?\)\s*)?(\d{4})"
+# datum hned za značkou („× 2) 8. 10. 1888“, „* (pokřtěn) 6. 1. 1742“, „* 3. 1. a pokřtěn 4. 1. 1739“);
+# u „* asi 1774 (18 let při sňatku 13. 2. 1792)“ to není datum narození
+DATUM_UDALOSTI = re.compile(r"[*†×]?\s*(?:\(?\d[.)]{1,2}\s*)?\(?[^(;\d]*(?:\d{1,2}\.\s*\d{1,2}\.,?\s*(?:a\s+)?(?:křest|pokřtěna?)\s*)?" + DATE)
 MESICE = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"]
 
 # klíčové slovo (začátek slova, malými písmeny – „Kovář“ s velkým je příjmení) → (povolání, skupina);
@@ -53,7 +58,7 @@ POVOLANI_RE = [(re.compile(r"(?<!\w)" + re.escape(kw)), name, grp) for kw, name,
 
 
 def parse_date(text):
-    m = re.search(DATE, text)
+    m = DATUM_UDALOSTI.match(text)
     if not m:
         return None
     d, mq, mo, y = m.groups()
@@ -63,8 +68,18 @@ def parse_date(text):
         return None
 
 
+# „nejspíš on: × …“, „pravděpodobně * …“, „1. × …“; „nejspíš to není …“ ani „otec † …“ neprojde
+UVOD = re.compile(r"^(?:(?:pravděpodobně|nejspíš|prob\.?)(?:\s+(?:on|ona))?\s*:?\s*)?(?:\d\.\s*)?(?=[*†×])", re.I)
+
+
+def udalost(f):
+    return UVOD.sub("", f)
+
+
 def first(facts, sign):
-    return [f for f in facts if f.startswith(sign)]
+    """Události se značkou `sign`, napřed jisté, pak pravděpodobné."""
+    jiste = [f for f in facts if f.startswith(sign)]
+    return jiste + [udalost(f) for f in facts if not f.startswith(sign) and udalost(f).startswith(sign)]
 
 
 def place_of(text):
@@ -79,6 +94,13 @@ def place_of(text):
 
 def age(a, b):
     return b.year - a.year - ((b.month, b.day) < (a.month, a.day))
+
+
+def souhrn(st):
+    """Hlavní čísla pro porovnání s minulým výpočtem."""
+    return {**st["prehled"], "s věkem dožití": len(st["doziti"]["list"]), "průměr dožití": st["doziti"]["prumer"],
+            "s věkem při sňatku": sum(len(v["list"]) for v in st["snatek_vek"].values()),
+            "svateb podle měsíce": sum(m["count"] for m in st["snatek_mesice"])}
 
 
 def main():
@@ -205,6 +227,7 @@ def main():
     gens = Counter(p.get("gen", 0) for p in anc)
     years_b = sorted(born.values())
     out = {
+        "spocitano": date.today().isoformat(),
         "prehled": {
             "predku": len(anc),
             "dolozeno": sum(1 for p in anc if p.get("st") == "doc"),
@@ -233,9 +256,17 @@ def main():
         "zapisy_portal": [{"name": k, "count": v} for k, v in arch.most_common()],
         "zapisy_obdobi": [{"name": f"{d}–{d + 49}", "count": decades[d]} for d in sorted(decades)],
     }
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            minule = souhrn(json.load(f))
+    except (OSError, ValueError, KeyError, TypeError):
+        minule = {}
     json.dump(out, open(OUT, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     print(f"statistiky: {len(anc)} předků, {len(life)} s věkem dožití, {sum(len(v) for v in wed_age.values())} s věkem při sňatku, "
           f"{len(occ_list)} povolání")
+    zmeny = [f"{k} {minule[k]} → {v}" for k, v in souhrn(out).items() if k in minule and minule[k] != v]
+    if minule:
+        print("statistiky proti minule: " + (", ".join(zmeny) or "beze změny"))
 
 
 if __name__ == "__main__":

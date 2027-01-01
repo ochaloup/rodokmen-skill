@@ -65,7 +65,8 @@ Náhled spouštěj na pozadí a uživateli pošli odkaz. Vzhled si ověř sám (
 - `zapisy_bez_osoby_schvaleno`: klíče zápisů, které záměrně necituje žádná osoba (místní událost, jmenovec pro srovnání) –
   `kontrola.py` je pak nehlásí jako „necituje ho žádná osoba“.
 - **Statistiky** (`/statistiky/`, `tools/statistiky.py`): povolání, věk dožití a při sňatku, měsíce svateb, generační
-  odstup, místa narození, křestní jména, víra, zápisy podle druhu a archivu. Počítá se jen z faktů přímých předků –
+  odstup, místa narození, křestní jména, víra, zápisy podle druhu a archivu. Přepočítá se při každém `npm run data` i nasazení
+  a vypíše, co se od minula změnilo. Počítá se jen z faktů přímých předků, i pravděpodobných (`nejspíš × …`, `1. × …`) –
   čím jednotnější zápis faktů (`* 12. 3. 1873 Obec čp. 5`, `× …`, `† …`, řemeslo samostatně), tím lepší čísla.
   Obec v přehledu míst odkazuje na stránku o obci (`data/stranky/`), jinak na její časovou osu; bez záznamu
   v `mista.json` nebo při nejednoznačném jménu zůstane bez odkazu.

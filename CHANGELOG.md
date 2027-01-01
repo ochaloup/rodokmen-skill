@@ -6,6 +6,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## Připravuje se
+- Statistiky počítají i pravděpodobné svatby, narození a úmrtí („nejspíš × …“, „1. × …“), dřív je přeskakovaly. Neberou už datum svatby
+  jako datum narození. Na stránce je datum výpočtu a příprava webu vypíše, co se od minula změnilo; `/nasad` to kontroluje.
+
 ## 0.13.1-zd – 1. 1. 2027
 - Čtení knih: `porovnej_pole.py` najde obce, svědky a světce, kteří v doslovném přepisu nejsou. `poradi.py` porovná čísla ohledacích listů
   s daty a ukáže chybějící. Roční součty faráře slouží jako kontrola úplnosti. Knihy jedné fary se čtou za sebou.

@@ -29,7 +29,8 @@ const youngestBride = wedF.list[0], oldestGroom = wedM.list[wedM.list.length - 1
 <Base title="Statistiky">
   <h1>Rodokmen v číslech</h1>
   <p class="lead">Co prozrazují matriky o celé rodině najednou – řemesla, místa, věk při svatbě, délka života i víra.
-    Počítá se jen z údajů, které o předcích opravdu máme, takže čísla jsou orientační.</p>
+    Počítá se z údajů, které o předcích máme, i z těch jen pravděpodobných, takže čísla jsou orientační.
+    {st.spocitano && <>Spočítáno {st.spocitano.split('-').reverse().map(Number).join('. ')}.</>}</p>
 
   <div class="stat-tiles">
     {[[p.predku, 'předků v rodokmenu'], [p.dolozeno, 'doloženo z matrik'], [p.predku ? p.generaci + 1 : 0, 'generací'],

@@ -46,6 +46,8 @@ Smyčka sama nekončí, proto se čeká na konec **kola**, ne celé smyčky. Mů
    Má-li vlastní změny, nejdřív zjisti jaké. Když kopie na tomto počítači není, sestavuj ve `web/` projektu.
 2. Kroky skriptu `nasadit-cloudflare` z `web/package.json` spouštěj **po jednom**, bez posledního (nahrání):
    příprava dat s `--nasazeni`, vějíř k tisku, build, případně sloučení do balíků. Přečti celý výstup každého kroku.
+   Příprava dat přepočítá i Statistiky: najdi řádek „statistiky proti minule“. Přibyli-li předci nebo zápisy a hlásí
+   „beze změny“, zjisti proč. Ručně psané počty v textech (`zajimavosti.md`, `web.json`) oprav, nebo k nim napiš datum.
 3. POZOR nebo mrtvý odkaz: oprav v projektu, commitni, aktualizuj kopii a sestav znovu.
 4. Obrázky a soubory stránek (obce, příběhy, podcasty) musí být na webu i v gitu:
    - `POZOR: chybí soubor /stranky/…`: hledej ho ve `web/public/stranky/` a `dokumenty/` projektu i kopie pro nasazení,
@@ -71,5 +73,5 @@ Smyčka sama nekončí, proto se čeká na konec **kola**, ne celé smyčky. Mů
 3. Čeká-li smyčka, dej jí vědět, že může pokračovat. Smyčku v této relaci znovu rozjeď.
 
 ## Závěrečná zpráva
-Krátce: adresa a verze, výsledek ověření, co se opravilo, která upozornění zůstala a proč, co se přesunulo do archivu.
+Krátce: adresa a verze, výsledek ověření, co se změnilo ve Statistikách, co se opravilo, která upozornění zůstala a proč, co se přesunulo do archivu.
 Přišla-li během nasazení další kola, řekni, že na webu ještě nejsou.
