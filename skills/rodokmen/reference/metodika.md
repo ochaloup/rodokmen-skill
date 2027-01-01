@@ -35,6 +35,8 @@ z nich brát snímky: `portaly.md`, formát dat: `data.md`.
 - **Domovské právo (Heimatrecht).** Vídeňská policejní přihláška, kmenový list vojáka i domovský list uvádějí
   domovskou obec → domovská farnost. **Domovská obec ≠ místo narození** (domovské právo se získávalo i pobytem nebo
   sňatkem).
+- **Svědek nebo kmotr dokládá bydliště.** „Kmotr Jan Novák, mlynář z Holic“ říká, kde ten den bydlel a čím byl. Najdi tak rodinu mezi
+  dvěma domovy nebo ve vsi, kde se jí děti nerodily. Totožnost ověř podle řemesla, domu nebo manželky.
 
 ## Ztotožnění – kdy je to tatáž osoba
 - **Výchozí pravidlo:** dvě osoby stejného jména spoj jen podle **dvou nezávislých znaků** – číslo domu, oba rodiče,
@@ -94,6 +96,11 @@ z nich brát snímky: `portaly.md`, formát dat: `data.md`.
 - **Rodinná data:** rodinné rodokmeny mívají správně den a špatně měsíc (III × VIII, IV × IX) – rozhodne matrika.
 
 ## Mrtvé body – co zkusit, v tomto pořadí
+- **Chybějí rodiče u víc předků:** vypiš všechny předky bez rodičů najednou (jméno, rok, ves) a projdi s nimi celý matriky-index
+  (`portaly.md` → Sdílené indexy), nejdřív sňatky, pak křty, i v sousedních farách. Opakuj, když v indexu přibudou knihy kraje.
+  Shoda je vodítko, zápis přečti na snímku.
+- **Svatba neuvádí ženichova otce:** mohl to být vdovec. Hledej úmrtí první ženy před svatbou a pak jeho první svatbu, tam bývá otec
+  i původ. Totéž platí pro vdovu.
 - **Před 1784 (staré matriky chybí nebo nestačí):** 1. starší společné knihy N/O/Z přečíst celé (nejen rejstřík)
   → 2. gruntovní knihy panství → 3. sirotčí knihy, svatební smlouvy → 4. tereziánský katastr (1713–57) → 5. soupis
   poddaných 1651, berní rula 1654 (Morava: lánové rejstříky 1669–79). Spojuje **grunt/dům a posloupnost držitelů**.
@@ -123,7 +130,8 @@ z nich brát snímky: `portaly.md`, formát dat: `data.md`.
   kartotéka HOK (sudetští Němci), policejní přihlášky. Do `archivni_dotazy.md`.
 - **Sudetoněmecká rodina po 1945:** Heimatortskartei (HOK) → spisy Lastenausgleich → obecní seznamy obyvatel a
   pohřešovaných (vše Bundesarchiv Bayreuth, níže). Spojuje bydliště k 1. 9. 1939.
-- **Změna jména, jazykové tvary:** všechny tvary osoby i místa (výše).
+- **Změna jména, jazykové tvary:** všechny tvary osoby i místa (výše). Zkus i **překlad příjmení**: písař ho mohl přeložit (Ohnesorg =
+  Bezstarosti, Schwarz = Černý). Doklad je stejný dům, manželka nebo děti, ne význam slova.
 
 ## Prameny mimo ČR
 Portály, které skill zná (Matricula, Geneteka, FamilySearch), a jak z nich brát snímky: `portaly.md`.

@@ -44,6 +44,8 @@ Scéna je jedno SVG 1280×720 a časová osa GSAP. Kresba je z `lib/kresba.js`, 
 
 ## Na co si dát pozor
 - Zvýraznění (záře, šipka, jmenovka) se hýbe s tím, co zvýrazňuje: když se posouvá fronta, posouvá se i záře.
+- **Stroje a nástroje kresli tak, jak opravdu fungují** (mlýnské kolo, tkalcovský stav, parní stroj). Nejdřív najdi dobový nákres nebo fotku
+  a zjisti, co se čeho dotýká a kterým směrem se točí; na náhledu ověř, že pohyb dává smysl.
 - Dobové věci: pečeť, ne razítko; podpis negramotného třemi šikmými křížky ×××; oblečení podle stavu.
 - Popisky a bubliny nepřekrývají postavy ani jiný text; ověř na náhledu.
 - Úvodní pohlednice: vtipné drobnosti ve vsi (zvoník, kluci honí kachnu, kočka krade buřt), rychlost klidně svižná.

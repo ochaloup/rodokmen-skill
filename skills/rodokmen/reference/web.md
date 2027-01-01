@@ -215,6 +215,10 @@ zkus v `launch.json` `"runtimeExecutable": "node"` a `"runtimeArgs": ["web/node_
   životy jako pruhy a za ně dějiny z `data/historie.json` (uprav nebo doplň vlastní; `mista` omezí událost na obce z `mista.json`).
   Totéž dává na stránce osoby „Co zažil/a“. Roky čte `tools/strom_cas.py` z pole `y`; „doložen 1713–1728“ nebere jako narození a úmrtí.
   Rozpory hlásí `kontrola.py`; prověřený případ odškrtni u osoby `overeno={"cas": "proč platí"}`.
+- **Dvě časové osy, každá k něčemu jinému, nech obě:** osa na stránce obce (a „Přehrát v čase“ na mapě) ukazuje, **kdo z rodiny v místě kdy
+  byl**; pohled „V čase“ u stromu ukazuje **celé životy vybrané rodiny vedle sebe a dějiny kolem nich**. Strom je na webu jen jeden, `/strom/`.
+- **Otázky pro pamětníky** na stránce „Co hledáme“ (volitelné): zkopíruj `reference/otazky_vypraveni.md` do `data/otazky_vypraveni.md`
+  a s uživatelem uprav. Bez souboru se oddíl neukáže. Žádná jména žijících.
 - **Vějíř k tisku** `/vejir/tisk/`: PDF na 4 listy A3, jedno se všemi generacemi, u větších rodokmenů i druhé s větším písmem. Vyrobí
   ho `npm run tisk`, které je součástí každého nasazení, takže odpovídá vějíři na webu. Potřebuje knihovnu reportlab (Vějíř jako plakát);
   bez ní nebo pod 6 generací se odkaz na webu neukáže.

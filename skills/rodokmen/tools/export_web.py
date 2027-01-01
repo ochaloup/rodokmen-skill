@@ -834,7 +834,7 @@ def main():
     oblasti = {name: region(e) for name, e in jload("mista.json", {}).items()}
     write(os.path.join(gen_dir, "cas.json"), json.dumps(dict(osoby=cas, dejiny=dejiny, mista=oblasti), ensure_ascii=False, separators=(",", ":")))
     for src, dst in (("archivni_dotazy.md", "dotazy.md"), ("research_log.md", "denik.md"), ("zajimavosti.md", "zajimavosti.md"),
-                     ("rodina_a_archiv.md", "rodina_a_archiv.md")):
+                     ("rodina_a_archiv.md", "rodina_a_archiv.md"), ("otazky_vypraveni.md", "otazky_vypraveni.md")):
         path = os.path.join(DATA, src)
         text = open(path, encoding="utf-8-sig").read() if os.path.exists(path) else ""
         text = strip_comments(re.sub(r"^# .*\n", "", text, count=1))

@@ -25,6 +25,7 @@ shodla. Pomáhá hlavně srovnání s **jinými knihami téhož místa**, samotn
 ## Slovník jmen místa
 `data/vytezovani/jmena/<fara nebo panství>.tsv`, sloupce `druh podoba varianty roky kde`. Druh je příjmení, ves nebo úřad (farář,
 rychtář, písař; do `roky` kdy). Varianty jsou podoby v knihách, `kde` je snímek s nejčitelnějším zápisem.
+- **Slovník z jiného století nepoužívej jako rozhodčího**, rodiny i psaní jmen se mezitím změnily.
 - **Zapisuj jen jména ověřená na snímku**, hned po každém kole porovnání. Co je nejisté, tam nepatří.
 - **Další kniha místa** ho dostane do zadání kontroly. Kdo čte naslepo, ho nevidí, jinak by četl, co čeká.
 - První slovník místa založ ze sjednocených jmen knih, které už jsou hotové.

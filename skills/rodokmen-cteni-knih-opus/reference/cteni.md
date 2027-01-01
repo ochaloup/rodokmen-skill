@@ -88,6 +88,12 @@ naučený na chybném řádku navíc potvrdí chybu učitele.
 Vyber, co má u pramene smysl: počet zápisů na stranu, pořadí a mezery v datech, věk proti datům, den křtu a narození, čísla domů
 i v textu, u gruntů součty, splátky a návaznost držitelů. Oprava v údajích patří i do `text`.
 
+- **Obce, svědci a světci:** `porovnej_pole.py` najde jména v polích `obec` a `ostatni`, která v doslovném přepisu nejsou. Pusť ho na
+  celou knihu před zkouškou naslepo, porovnání příjmení tyhle chyby nevidí. U obce ověř i okraj a nadpis oddílu.
+- **Čísla, která jdou popořadě** (ohledací listy, čísla zápisů): `poradi.py` ukáže číslo nebo datum, které nesedí, a s `--mezery`
+  chybějící čísla. Číslují-li se za faru, dej mu všechny její knihy naráz. Chybějící číslo nemusí být vynechaný zápis.
+- **Roční součty faráře** porovnej s počtem přečtených zápisů. Rozdíl = spočítej zápisy na snímcích toho roku.
+
 **Stejná událost ve dvou pramenech:** kde máme druhý pramen, porovnej je. **Vždy křty proti úmrtím dětí** (jméno, otec, ves, věk),
 dál svatba a křty dětí, úmrtí a nová
 svatba vdovce, držitel a dům v gruntu proti matrice a soupisu. U cizích lidí stačí, co jde spárovat skriptem, u naší rodiny

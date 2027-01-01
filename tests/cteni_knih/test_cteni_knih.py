@@ -117,6 +117,45 @@ try:
     check("zkouška najde jiné jméno", "JMÉNA Holub" in v and "s rozdílem 1" in v, v)
     check("pásy strany", nastroj("pasy.py", SKENY, "pom/a.png", "95L:0.1-0.4", "95R:0.2-0.5:0.1-0.9")[0] == 0
           and (tmp / "pom/a.png").exists())
+
+    cteni("pole.tsv", ("1L", "1735-01-01", "Holice", "dítě: Jan", "svědek Petr Zlámal; kmotr Václav Dvořák", "Holicz|Petr Zla|mal|Waczlaw Dworzak"),
+          ("1R", "1735-01-02", "Chrudim", "dítě: Eva", "svědek Petr Kučera", "Holicz|Petr Zlamal"))
+    v = nastroj("porovnej_pole.py", "pole.tsv")[1]
+    check("pole proti přepisu: cizí obec a svědek", "obec\tChrudim\t1\t1R" in v and "ostatni\tKučera" in v, v)
+    check("pole proti přepisu: staré psaní a dělené slovo projdou", "2 různých slov" in v, v)
+
+    cteni("listy.tsv", *[(f"{i}L", f"1850-0{i}-01", "Holice", "zemřelý: Jan", f"ohledací list č. {c}", "x")
+                         for i, c in enumerate((1, 5, 60, 12, 20), 1)])
+    v = nastroj("poradi.py", "listy.tsv", "--mezery")[1]
+    check("pořadí: číslo mimo řadu", "č. 60\tčekáno 5–12\t3L" in v and "mimo pořadí 1 z 5" in v, v)
+    check("pořadí: chybějící čísla", "1850: chybí 2 3 4 6" in v, v)
+
+    kniha = tmp / "index/knihy/vca/a1"
+    kniha.mkdir(parents=True)
+    (kniha / "kniha.yaml").write_text("nazev: Holice\n", encoding="utf-8")
+    dobre = [(s, f"1735-01-0{i}", "Holice", "dítě: Jan", "kmotr Petr", "Jan|syn Pe|tra") for i, s in enumerate(("1L", "1R", "2L", "2R", "3R"), 1)]
+    cteni("idx.tsv", *dobre, ("4L", "1735-02-01", "Holice", "dítě: Jan", "nejspíš omyl písaře", "Jan | syn Pe-|tra"))
+    k, v = nastroj("do_indexu.py", "idx.tsv", kniha, "--cetl", "model/medium 2026-12-25")
+    check("index: výklad a konce řádků zastaví zápis", k != 0 and all(x in v for x in ("nejspíš", "mezera u", "dělicí")) and not (kniha / "precteno.tsv").exists(), v)
+    cteni("idx.tsv", *dobre)
+    k, v = nastroj("do_indexu.py", "idx.tsv", kniha, "--cetl", "model/medium 2026-12-25")
+    check("index: zapsáno s rozsahem snímků", k == 0 and 'snimky: "1–2, 3R"' in (kniha / "kniha.yaml").read_text(encoding="utf-8"), v)
+    cteni("idx2.tsv", *dobre[1:])
+    check("index: řádek z indexu se neztratí", nastroj("do_indexu.py", "idx2.tsv", kniha, "--cetl", "m")[0] != 0
+          and len((kniha / "precteno.tsv").read_text(encoding="utf-8").splitlines()) == 6)
+
+    mapa = tmp / "mapa.json"
+    cizi = dict(scan=1, type="N", year=1735, months="II", by="jiny")
+    mapa.write_text(json.dumps(dict(points=[cizi, dict(scan=9, note="rejstřík", by="jiny")], sources=[]), indent=1), encoding="utf-8")
+    nastroj("do_mapy.py", "idx.tsv", mapa, "--kdo", "novak")
+    check("mapa: bez --zapis beze změny", len(json.loads(mapa.read_text(encoding="utf-8"))["points"]) == 2)
+    v = nastroj("do_mapy.py", "idx.tsv", mapa, "--kdo", "novak", "--zapis")[1]
+    b = json.loads(mapa.read_text(encoding="utf-8"))["points"]
+    check("mapa: nové body, cizí beze změny", len(b) == 4 and cizi in b and b[1]["months"] == "I" and "neměním" in v, v)
+    k, v = nastroj("do_mapy.py", "idx.tsv", mapa, "--kdo", "novak", "--oddily", "Holice:1L-2R")
+    check("mapa: snímek mimo oddíly zastaví", k != 0 and "3R" in v, v)
+    mapa.write_text(json.dumps(dict(points=[dict(cizi, place="Holice")], sources=[]), indent=1), encoding="utf-8")
+    check("mapa: kniha po vsích bez oddílů se nezdvojí", nastroj("do_mapy.py", "idx.tsv", mapa, "--kdo", "novak", "--zapis")[0] != 0)
 finally:
     shutil.rmtree(tmp)
 print(f"{sum(VYSLEDKY)} z {len(VYSLEDKY)} v pořádku")

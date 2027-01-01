@@ -6,6 +6,14 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
+## 0.13.1-zd – 1. 1. 2027
+- Čtení knih: `porovnej_pole.py` najde obce, svědky a světce, kteří v doslovném přepisu nejsou. `poradi.py` porovná čísla ohledacích listů
+  s daty a ukáže chybějící. Roční součty faráře slouží jako kontrola úplnosti. Knihy jedné fary se čtou za sebou.
+- Odeslání: `do_indexu.py` a `do_mapy.py` připraví hotové čtení do větve indexu a mapy, hlídají výklad, konce řádků a cizí body.
+- Hledání předků: chybějící rodiče najednou v celém indexu matrik, svědek jako doklad bydliště, přeložené příjmení, první svatba vdovce.
+- Animace: pozitivní konec, stroje kreslené podle skutečnosti.
+- Web: volitelné otázky pro pamětníky na stránce „Co hledáme“. Návod říká, čím se liší osa obce a pohled „V čase“; obě zůstávají.
+
 ## 0.13.1-zc – 1. 1. 2027
 - Nový rodinný strom místo stromu předků: vybraná osoba uprostřed, kolem ní předci, sourozenci, manželé a děti, přepínač „V čase“ se životy
   a dějinnými událostmi, na stránce osoby „Co zažil/a“ (návrh #366 od OPlevka). Nevlastní sourozenci jen po společném rodiči, roky jen z doložených

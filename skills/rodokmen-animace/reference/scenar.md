@@ -17,6 +17,8 @@ Scénář píše agent s modelem `fable`. Dostane cestu k `sumar.md` dílu podca
   s překvapivou třetí položkou, úřednická pedanterie.
 - **Srovnání** velikosti, ceny nebo vzdálenosti s něčím, co si dnešní dítě představí (fotbalové hřiště, autobus), ale jen tam, kde pomáhá.
 - Nesměje se smrti, nemoci, chudobě ani trestům.
+- **Konec je pozitivní:** díl skončí tím, co se podařilo a co po lidech zůstalo (dům, řemeslo, děti), ne úmrtím ani ztrátou. Musí to být
+  doložené v sumáři; smutnou věc nezamlčuj, jen s ní nekonči.
 - **Citát z pamětí a dopisů doslova**, i s chybou nebo zvláštností pisatele („MY MÁMA MASO“ neopravovat na „my máme maso“).
   U vzpomínek je původní znění to podstatné; text kolem citátu ho nepřepisuje.
 - **Drobnosti pro pozorné (easter eggs):** 5–7 na díl, nikdy v každém záběru. Malá němá gesta vedle hlavního děje:

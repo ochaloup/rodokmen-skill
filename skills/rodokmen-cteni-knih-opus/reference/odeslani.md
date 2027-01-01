@@ -18,6 +18,17 @@ O formátu a kontrole rozhodují ony. O tom, kdy se ptát a co smíš spustit ne
    Žádný cizí bod nesmí ubýt. PR, který projde kontrolou, se **sloučí sám**, proto vše zkontroluj předem.
 5. Skeny, modely ani údaje o rodině do větve nepatří.
 
+## Co hlídat ve formátu
+Rozhoduje aktuální `docs/FORMAT.md`; tohle správce vracel nejčastěji:
+- **Konec řádku** v `text` je `|` bez mezer. Slovo přes dva řádky `Gete|nowicz`, bez dělicího znaménka. Sloupce tabulky odděluj ` ¦ `.
+- **`snimky.tsv`** patří jen ke knihám z Porta fontium (pořadí na portálu → soubor obrázku). Vyrobí ho nástroj v indexu.
+- **Žádný výklad** v `osoby` a `ostatni`: ne „nejspíš“, „zřejmě omyl“, „týž jako“, příbuzenství odjinud. Co je nejisté, má `[?]` nebo „lze číst i …“.
+- **`precteno_cele`** jen u snímků, ze kterých jsou opravdu všechny zápisy.
+
+Zápis do větve (nic neodesílají, nejdřív bez úprav vypíšou, co nesedí):
+`do_indexu.py <konečné.tsv> <worktree>/knihy/<archiv>/<kniha> --cetl "<přezdívka + model/effort datum>"` a
+`do_mapy.py <konečné.tsv> <worktree>/data/<archiv>/<kniha>.json --kdo <účet>`, u knihy dělené po vsích s `--oddily`; po kontrole `--zapis`.
+
 ## Před odesláním
 - `python3 tools/kontrola.py` i po commitu `--zmeny upstream/main`; u mapy `python3 tools/kontrola_pr.py upstream/main HEAD <účet>`. Nula chyb.
 - Znovu `git fetch upstream` a zkouška konfliktu.

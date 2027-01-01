@@ -41,7 +41,8 @@ Výchozí je jedna kniha. Pracovní složka `pracovni/vytezovani/<kniha>/`, stav
 4. **Změř každého písaře** na kontrolním vzorku a urči stupeň kontroly A, B nebo C (`cteni.md`).
 5. **Opus rozhodne a opraví** podle stupně: neshody modelů, neznámá jména, data. Výsledkem jsou celé zápisy.
 6. **Jména proti sobě** (`jmena.md`): v knize, s jinými knihami místa, podle domu, se slovníkem místa
-   a s rodokmenem. Stejné události ve dvou pramenech proti sobě.
+   a s rodokmenem. Stejné události ve dvou pramenech proti sobě. Pak obce a svědci proti přepisu a čísla listů proti datům
+   (`cteni.md` → Kontroly dat).
 7. **Nerozhodnutá místa:** Fable, pak Codex, konečné slovo má Opus nad výřezem.
 8. **Zkouška naslepo** (`zkouska.py`): aspoň 60 zápisů. Chyba = projít celý ten druh chyb, případně přísnější stupeň.
 9. **Rodokmen, před odesláním, i když ještě chybí snímky:** `rodokmen.py` vypíše každý náš zápis z knihy a každý další zápis
@@ -68,6 +69,9 @@ mapa CC0). Znovu se neptej. Načetl-li sis skill sám, připrav větve a zeptej 
 rodokmenu ani odpovědi správcům.
 
 ## Víc knih najednou
+**Knihy jedné fary čti za sebou**, model naučený na první stačí často i na další a slovník jmen už je hotový. Platí to pro stejné
+století a jazyk; u jiného změř model i slovník znovu.
+
 Jen když si o to uživatel řekne. Agentů spusť, kolik je potřeba. Před každou další knihou spusť `zatez.py`, ukaž čísla a
 zeptej se, jestli ji opravdu začít. Bez odpovědi pokračuj v rozdělaných.
 
@@ -83,5 +87,8 @@ odlišné knihy, navrhni uživateli pravidlo do skillu, a raději uprav stávaj�
 | `porovnej_cteni.py` | rozdíly dvou čtení |
 | `rodokmen.py` | naše zápisy a rodiny proti knize, `--over` hlídá verdikty |
 | `pasy.py` | zvětšené pásy strany |
+| `porovnej_pole.py` | obce, svědci a světci v polích proti doslovnému přepisu |
+| `poradi.py` | čísla listů a zápisů proti datům, chybějící čísla |
+| `do_indexu.py`, `do_mapy.py` | hotové čtení do větve indexu a mapy |
 | `zkouska.py` | zkouška naslepo: výběr a porovnání |
 | `zatez.py` | vejde se na počítač další kniha? |
