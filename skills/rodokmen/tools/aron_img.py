@@ -8,7 +8,7 @@ Použití:
       Stahuje celý sken jedním požadavkem (jako tlačítko „stáhnout“ v ARONu) a výřez i zmenšení dělá z disku;
       sken se uloží do sdílené mezipaměti (tools/cache.py), další výřezy téže stránky už na archiv nejdou.
       Když sken nejde stáhnout, vezme dlaždice (pomalejší, desítky požadavků).
-  aron_img.py <apu_id> info          -> název svazku a počet snímků
+  aron_img.py <apu_id> info [--znovu] -> název svazku a počet snímků; --znovu = zeptat se archivu, ne uložené kopie
   aron_img.py <apu_id> link <n>      -> trvalý odkaz na snímek n v prohlížeči ARON (pole "odkaz" v zaznamy.json)
   aron_img.py <apu_id> svazek        -> zapíše svazek do data/svazky.json (klíč = prvních 8 znaků apu_id)
   aron_img.py odkazy [--opravit]     -> najde v data/ odkazy z dřívějšího `link`, které otevřou knihu na jiném snímku
@@ -56,10 +56,10 @@ def get(url, binary=False, tries=4):
             time.sleep(2 * (attempt + 1))
 
 
-def volume(apu_id):
+def volume(apu_id, znovu=False):
     os.makedirs(CACHE, exist_ok=True)
     path = os.path.join(CACHE, apu_id + ".json")
-    if not os.path.exists(path):
+    if znovu or not os.path.exists(path):
         data = get(f"{API}/apu/{apu_id}")
         tmp = f"{path}.{os.getpid()}.tmp"
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
@@ -279,7 +279,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     apu = sys.argv[1]
     try:
-        vol = volume(apu)
+        vol = volume(apu, "--znovu" in sys.argv[3:])
     except urllib.error.HTTPError as e:
         if e.code == 404:
             sys.exit(f"Svazek {apu} v ARONu není (HTTP 404) – zkontroluj apu_id (celé id z aron_search.py); "

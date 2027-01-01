@@ -9,7 +9,7 @@ const r = records[id];
     <div>
       <div class="meta"><span class="kind">{r.kindName}</span>{r.date} · {r.archive && r.volume ? r.volume : r.vdesc} · snímek {r.scan}</div>
       <div class="title"><a href={href.record(r.key)}>{r.title}</a></div>
-      <div class="small">{r.summary}</div>
+      <div class="small">{r.summary.split(/\*\*(.+?)\*\*/s).map((s, i) => (i % 2 ? <strong>{s}</strong> : s))}</div>
       {showPeople && r.people.filter((s) => s !== exclude).length > 0 && (
         <div class="small muted">Týká se: {r.people.filter((s) => s !== exclude).map((s, i) => <>{i > 0 && ', '}<PersonLink slug={s} /></>)}</div>
       )}

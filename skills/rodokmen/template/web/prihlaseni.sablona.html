@@ -60,6 +60,8 @@
         return fetch(back, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) {
           if (r.status === 401) {
             document.getElementById('err').textContent = 'To není ono – zkuste to znovu.';
+          } else if (location.hash) {   // stejná adresa by se jen obnovila a na kotvu neskočila
+            location.replace(back + (back.indexOf('?') < 0 ? '?' : '&') + 'vstup=1' + location.hash);
           } else {
             location.replace(back);
           }

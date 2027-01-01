@@ -45,7 +45,7 @@ Ověřeno 11/2026. Nevyzkoušený portál ověř a postup zapiš do `poznamky_pr
 | SOA Litoměřice (severní Čechy) | `digi.soalitomerice.cz` → **Operáty** | prohlížeč + `soal_zoomify.py` |
 | ZA Opava (severní Morava, Slezsko) | `digi.archives.cz/da/` → **Sčítání** | prohlížeč |
 | SOA Praha (střední Čechy) | eBadatelna → Archiválie, typ **Sčítací operáty** | prohlížeč; jen část obcí, hlavně 1869 |
-| SOA Zámrsk (východní Čechy) | ARON má jen katalog **bez snímků** | FamilySearch, jinak dotaz na SOkA |
+| SOA Zámrsk (východní Čechy) | ARON; online část sčítání 1921 (ověřeno okresy Pardubice, Polička, Litomyšl), jinde jen katalog | hledat obec s filtrem „sčítací operát“ + „digitální podoba“, osady a části měst i samostatně; jinak FamilySearch nebo dotaz na SOkA |
 | AHMP (Praha) | ve starém katalogu nejsou, v `digi.ahmp.cz` neověřeno | místo nich `policie_prihlasky.py` (1850–1914) |
 
 ### Porta fontium – `tools/portafontium.py`

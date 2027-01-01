@@ -14,7 +14,7 @@ const recDomy = (domyData.zapisy[r.key] || []).map((id) => domById[id]).filter(B
 <Base title={r.title} wide>
   <p class="crumbs"><a href="/zapisy/">Zápisy z matrik</a> · <span class="kind">{r.kindName}</span></p>
   <h1>{r.title}</h1>
-  <p class="lead">{r.summary}</p>
+  <p class="lead">{r.summary.split(/\*\*(.+?)\*\*/s).map((s, i) => (i % 2 ? <strong>{s}</strong> : s))}</p>
   <div class="table-box"><table>
     <tbody>
       <tr><th>Datum</th><td>{r.date}</td></tr>

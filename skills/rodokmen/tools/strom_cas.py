@@ -60,7 +60,7 @@ def tree_data(P, SIDE, slugs, people, recs, slugify):
     for n in nodes.values():   # prázdná pole pryč – menší soubor
         for key in [k for k, x in n.items() if x in (None, "", [])]:
             del n[key]
-    return dict(root=slugs[1], nodes=list(nodes.values()))
+    return dict(root=slugs.get(1), nodes=list(nodes.values()))
 
 
 # --- Časová osa (pohled „V čase“ na záložce Strom): události osob s datem a mírou přesnosti -----------------------

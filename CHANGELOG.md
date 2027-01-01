@@ -6,7 +6,7 @@ dá v repozitáři **Watch → Custom → Releases**.
 
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
-## Připraveno do další verze
+## 0.13.1-zc – 1. 1. 2027
 - Nový rodinný strom místo stromu předků: vybraná osoba uprostřed, kolem ní předci, sourozenci, manželé a děti, přepínač „V čase“ se životy
   a dějinnými událostmi, na stránce osoby „Co zažil/a“ (návrh #366 od OPlevka). Nevlastní sourozenci jen po společném rodiči, roky jen z doložených
   údajů, rozpory hlásí kontrola dat.
@@ -20,6 +20,11 @@ Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to 
 - „Doložen 1724–1728“ se ukáže jako „žil 1724–1728“, ne jako narození a úmrtí (#315).
 - Kontrola dat ohlásí zkomolené pole zápisu, třeba jen jedno písmeno místo názvu, a datum bez roku (#360).
 - Kniha bez rejstříku: hledání půlením úseku (#354).
+- Přihlášení na web přeskočí na místo, na které vedl odkaz (`#…`). Tučné písmo ve shrnutí zápisu, video u malovaného stromu.
+- `mista.py pridej`: u obce z jednoho slova se hledá skoro celý název, ne jen prvních 5 písmen („Martinice“ nechytí příjmení Martinů).
+- `aron_img.py <svazek> info --znovu` se zeptá archivu znovu, takže uvidí nově naskenované snímky. `novy_projekt.py --help` nic nemění.
+- Animace: video nad 25 MiB ohlásí hned `spoj.sh`, kráva mrká bez bílého čtverce.
+- Sčítání 1921: část obcí SOA Zámrsk je v ARONu online (`scitani.md`).
 - Web: dlouhá slova a menu na mobilu (#359), jména ve vějíři pod myší nezblednou (#367), novější závislosti (#358).
 
 ## 0.13.1-zb – 1. 1. 2027

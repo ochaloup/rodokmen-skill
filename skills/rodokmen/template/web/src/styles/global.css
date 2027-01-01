@@ -269,3 +269,4 @@ body.nahled-otevren { overflow: hidden; }
 .mapa-cela figure { margin: 1rem 0; }
 .mapa-cela img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .mapa-cela figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+figcaption { overflow-wrap: anywhere; }

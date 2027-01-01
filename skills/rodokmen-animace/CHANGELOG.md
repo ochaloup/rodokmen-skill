@@ -1,5 +1,8 @@
 # Co je nového (rodokmen-animace)
 
+## 0.4.5 – 1. 1. 2027
+- `spoj.sh` ohlásí video nad 25 MiB, kráva mrká bez bílého čtverce.
+
 ## 0.4.4 – 28. 12. 2026
 - Čeština scénáře podle společného návodu `cestina.md` skillu rodokmen-podcast.
 

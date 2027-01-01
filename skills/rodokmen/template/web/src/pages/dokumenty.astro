@@ -27,7 +27,7 @@ const slugOf = (name) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCa
       {pageOf[s.name] && <p><a class="btn" href={`/stranka/${pageOf[s.name]}/`}>Celý text s obrázky →</a></p>}
       <div class="docs">
         {s.items.map((d) => (
-          <figure>
+          <figure id={d.img}>
             <a href={`/img/${d.img}.jpg`} target="_blank" rel="noopener"><img src={`/img/${d.img}.jpg`} alt={d.caption} loading="lazy" /></a>
             <figcaption>{d.caption}
               {d.people.length > 0 && d.people.length <= 8 && <><br />{d.people.map((p, i) => <>{i > 0 && ', '}<a href={href.person(p)}>{people[p]?.name}</a></>)}</>}

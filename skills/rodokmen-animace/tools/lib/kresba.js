@@ -88,7 +88,7 @@ function krava(rodic, id, x, y, s = 1, smer = 1) {
   el('ellipse', { cx: 88, cy: -62, rx: 12, ry: 9, fill: '#f4b6c2', stroke: OBRYS, 'stroke-width': 2 }, h);
   el('circle', { cx: 70, cy: -76, r: 7, fill: '#fff', stroke: OBRYS, 'stroke-width': 1.5 }, h);
   el('circle', { cx: 72, cy: -76, r: 3.5, fill: '#222', class: 'zornice' }, h);
-  el('rect', { x: 62, y: -84, width: 16, height: 0, fill: '#fff', stroke: OBRYS, 'stroke-width': 1.5, class: 'vicko' }, h);
+  el('rect', { x: 62.5, y: -84, width: 15, height: 0, rx: 7, fill: '#fff', class: 'vicko' }, h);
   el('path', { d: 'M58 -86 L52 -100 M84 -86 L90 -100', stroke: '#a58a5a', 'stroke-width': 5, 'stroke-linecap': 'round' }, h);
   return g;
 }

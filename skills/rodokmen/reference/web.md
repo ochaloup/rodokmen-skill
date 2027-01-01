@@ -196,7 +196,8 @@ zkus v `launch.json` `"runtimeExecutable": "node"` a `"runtimeArgs": ["web/node_
 - **Malované stromy:** karty v `data/strom_*.json` (přímá linie: `generace` s `muz`/`zena` a `dite`; vývod:
   `"typ": "vyvod"` a `osoby` podle čísel), `pozadi` = obrázek stromu v `dokumenty/stromy/`, znaky obcí
   v `dokumenty/stromy/erby/erby.json`. Kreslí `tools/stromy.sh` (potřebuje Inkscape, písmo Linux Libertine a ImageMagick)
-  do `web/public/stromy/`. Na web: `web.json` → `"stromy": [{"soubor": "strom_linie_novaku", "nazev": "…", "popis": "…"}]`
+  do `web/public/stromy/`. Na web: `web.json` → `"stromy": [{"soubor": "strom_linie_novaku", "nazev": "…", "popis": "…"}]`;
+  video ke stromu: `"video": {"soubor": "…", "nazev": "…", "popis": "…"}` (`.mp4` a obrázek `.jpg` tamtéž)
   (a případně `"stromy_poznamka"` s licencemi znaků). Karty se píšou ručně – po změně dat zkontroluj, že sedí jména a roky.
 - **Obce:** každá obec z mapy má stránku `/misto/<obec>/` s časovou osou lidí a událostí (bez položky v menu); přehled
   `/mista/` je odkazovaný z úvodu a mapy, obce rodu jsou na stránce rodu, obce osoby na stránce osoby.

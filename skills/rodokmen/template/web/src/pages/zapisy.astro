@@ -5,7 +5,7 @@ import { recordList, dateKey, href } from '../lib/data.js';
 const list = [...recordList].sort((a, b) => dateKey(a.date) - dateKey(b.date));
 const kinds = [...new Set(list.map((r) => r.kindName))];
 ---
-<Base title="Zápisy z matrik">
+<Base title="Zápisy z matrik" hledani="ne">
   <h1>Zápisy z matrik</h1>
   <p class="lead">Všech {list.length} zápisů, na kterých rodokmen stojí – chronologicky. U každého je výřez snímku s vyznačeným místem, plné rozlišení a odkaz do archivu. Co v matrikách zatím chybí nebo si odporuje, najdete v přehledu <a href="/hledame/">co ještě hledáme</a>.</p>
   <p class="chips">

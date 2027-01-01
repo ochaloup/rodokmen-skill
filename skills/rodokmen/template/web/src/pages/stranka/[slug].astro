@@ -13,7 +13,7 @@ const { mod } = Astro.props;
 const { Content, frontmatter } = mod;
 const back = frontmatter.zpet ?? [];
 ---
-<Base title={frontmatter.title}>
+<Base title={frontmatter.title} hledani={frontmatter.hledani}>
   {back.length > 0 && <p class="crumbs">{back.map(([url, label], i) => <>{i > 0 && ' · '}<a href={url}>{label}</a></>)}</p>}
   <h1>{frontmatter.title}</h1>
   {frontmatter.lead && <p class="lead">{frontmatter.lead}</p>}

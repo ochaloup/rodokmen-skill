@@ -3,7 +3,7 @@
 
 Použití:
   mista.py pridej "Název" ["regulární výraz"] ["dotaz pro vyhledání"]
-      přidá obec; výraz se hledá v údajích osob (výchozí = prvních 5 písmen názvu, aby sedělo i skloňování),
+      přidá obec; výraz se hledá v údajích osob (výchozí = název bez 2 posledních písmen, nejméně 5, aby sedělo i skloňování),
       dotaz pro OpenStreetMap (výchozí = "Název, Česko", u projektu s většinou míst na Slovensku "Název, Slovensko";
       když nic nenajde, zkusí sousední země);
       historickou část obce, kterou mapa nezná, zadej jako celou obec; u víceznačných názvů (Podolí, Dub) přidej sousední obec:
@@ -146,7 +146,7 @@ def main():
             sys.exit('chybí název obce: mista.py pridej "Název"')
     if len(sys.argv) > 2 and sys.argv[1] == "pridej":
         name = sys.argv[2]
-        stem = re.escape(name.split()[0][:5]) if len(name.split()) == 1 else re.escape(name)
+        stem = re.escape(name.strip()[:max(5, len(name.strip()) - 2)]) if len(name.split()) == 1 else re.escape(name)
         stare = cache.get(name, {})
         dotaz = sys.argv[4] if len(sys.argv) > 4 else stare.get("dotaz", f"{name}, {zeme}")
         cache[name] = dict(stare, re=sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] else stare.get("re", stem),

@@ -468,7 +468,7 @@ def zkontroluj_verzi(dst):
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
+    if len(sys.argv) < 2 or sys.argv[1].startswith("-") or {"-h", "--help"} & set(sys.argv):
         sys.exit(__doc__)
     dst = os.path.abspath(os.path.expanduser(sys.argv[1]))
     if "--vyreseno" in sys.argv:   # jen označit ručně vyřešené soubory, nic dalšího
