@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from porovnej_jmena import DVOJICE, bez, kmen_volny, zapisy
 
+ROZENA = re.compile(r"(?:rozen[áýa]|rodem|roz\.|rodné příjmení)(?: v textu)? „?([A-ZÁ-Ž][a-zá-ž]+)")
 SLOUPCE = ["druh", "klic", "snimek", "datum", "nalez", "rodokmen", "kniha", "verdikt"]
 
 
@@ -87,7 +88,9 @@ def main():
         if i in pouzite:
             continue
         for misto, pole in (("hlavní osoba", "osoby"), ("kmotr, svědek nebo poznámka", "ostatni")):
-            nase_osoby = set().union(*(rodiny.get(kmen_volny(p), set()) for _, p in DVOJICE.findall(re.sub(r" ?\[\?\]", "", r[pole]))))
+            text = re.sub(r" ?\[\?\]", "", r[pole])
+            prijmeni = [p for _, p in DVOJICE.findall(text)] + ROZENA.findall(text)
+            nase_osoby = set().union(*(rodiny.get(kmen_volny(p), set()) for p in prijmeni))
             if nase_osoby:
                 radky.append(dict(druh="rodina", klic=",".join(map(str, sorted(nase_osoby)[:6])), snimek=r["snimek"], datum=r["datum"],
                                   nalez=misto, rodokmen="", kniha=" | ".join(r[s] for s in ("obec", "osoby", "ostatni", "text"))))
