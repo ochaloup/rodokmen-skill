@@ -30,6 +30,10 @@ LINES = {
 
 # Příbuzní mimo přímou linii (sourozenci, strýcové…): k = číslo předka, ke kterému patří.
 # dict(k=16, n="Josef Novák (1865–1920)", t="Bratr Jana. Kovář v …", r=["klic_zapisu"])
+# Nepovinná pole pro záložku Strom (bez `vztah` je příbuzný jen na stránce předka):
+#   vztah "sourozenec" (stejní rodiče jako k) · "dite" (jiné dítě osoby k) · "manzel" (další manžel/ka k) · "pribuzny" (nejistý vztah)
+#   polo  nevlastní: u sourozence společný rodič "otec" nebo "matka", u dítěte True (druhý rodič není manžel/ka z rodokmenu)
+#   y, st, sex jako u předků; partner = jméno manžela/manželky. Jeden záznam = jedna osoba.
 SIDE = [
 ]
 

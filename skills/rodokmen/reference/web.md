@@ -210,7 +210,13 @@ zkus v `launch.json` `"runtimeExecutable": "node"` a `"runtimeArgs": ["web/node_
   `<div class="mapa-cela"><figure>…</figure></div>` (přes celou šířku textu). Na stránku dej jednu celou mapu obce, ne výřezy vedle sebe. Čistou
   slepenou mapu ulož do `dokumenty/` a kroužky a popisky domů kresli až do kopie – styl značek se pak dá změnit.
   Klik na obrázek ho na webu ukáže velký v okně nad stránkou (druhý klik = skutečná velikost).
-- **Strom předků** `/strom/` (výchozí osoba vlevo, generace se rozbalují; šipky ← → posouvají strom do strany, posuvník je vždy vidět) – bez položky v menu, odkaz z vějíře a z Malovaných stromů.
+- **Rodinný strom** `/strom/`: předci a příbuzní ze `SIDE` s polem `vztah` (`data.md`). Přepínač „V čase“ (`/strom/?pohled=cas`) kreslí
+  životy jako pruhy a za ně dějiny z `data/historie.json` (uprav nebo doplň vlastní; `mista` omezí událost na obce z `mista.json`).
+  Totéž dává na stránce osoby „Co zažil/a“. Roky čte `tools/strom_cas.py` z pole `y`; „doložen 1713–1728“ nebere jako narození a úmrtí.
+  Rozpory hlásí `kontrola.py`; prověřený případ odškrtni u osoby `overeno={"cas": "proč platí"}`.
+- **Vějíř k tisku** `/vejir/tisk/`: PDF na 4 listy A3, jedno se všemi generacemi, u větších rodokmenů i druhé s větším písmem. Vyrobí
+  ho `npm run tisk`, které je součástí každého nasazení, takže odpovídá vějíři na webu. Potřebuje knihovnu reportlab (Vějíř jako plakát);
+  bez ní nebo pod 6 generací se odkaz na webu neukáže.
 - **Vějíř** na webu kreslí až 13 generací (11.–13. v tenkých prstencích, čitelné po přiblížení).
 
 ## Úpravy vzhledu

@@ -45,7 +45,7 @@ Smyčka sama nekončí, proto se čeká na konec **kola**, ne celé smyčky. Mů
 1. Je-li ve `STAV.md` uvedená trvalá kopie pro nasazení, sestavuj v ní: `git checkout --detach main` a dál její `web/`.
    Má-li vlastní změny, nejdřív zjisti jaké. Když kopie na tomto počítači není, sestavuj ve `web/` projektu.
 2. Kroky skriptu `nasadit-cloudflare` z `web/package.json` spouštěj **po jednom**, bez posledního (nahrání):
-   příprava dat s `--nasazeni`, build, případně sloučení do balíků. Přečti celý výstup každého kroku.
+   příprava dat s `--nasazeni`, vějíř k tisku, build, případně sloučení do balíků. Přečti celý výstup každého kroku.
 3. POZOR nebo mrtvý odkaz: oprav v projektu, commitni, aktualizuj kopii a sestav znovu.
 4. Obrázky a soubory stránek (obce, příběhy, podcasty) musí být na webu i v gitu:
    - `POZOR: chybí soubor /stranky/…`: hledej ho ve `web/public/stranky/` a `dokumenty/` projektu i kopie pro nasazení,

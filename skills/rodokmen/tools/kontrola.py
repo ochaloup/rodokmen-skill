@@ -18,6 +18,10 @@ try:
     import chronologie  # noqa: E402 – pravidla časové návaznosti (tools/chronologie.py)
 except ImportError:   # projekt bez tools/chronologie.py: časová návaznost se nehlídá
     chronologie = None
+try:
+    import strom_cas  # noqa: E402 – roky příbuzných ve stromu a na časové ose (tools/strom_cas.py)
+except ImportError:
+    strom_cas = None
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try:   # stejná pravidla jako mapa na webu
@@ -127,6 +131,10 @@ def druhy_pad(jmeno):
         return {jmeno}
     kratsi = {jmeno[:-2] + jmeno[-1] + "a"} if re.search(r"[^aeiouy]e[klc]$", jmeno) else set()
     return kratsi or {jmeno + ("e" if jmeno[-1] in "cčjřšžsxz" else "a"), jmeno + "a"}
+
+
+# sourozenec = má s předkem k společné rodiče, dite = jiné dítě předka k, polo = společný je jen jeden rodič
+SIDE_POLE = {"vztah": ("sourozenec", "dite", "manzel", "pribuzny"), "polo": (True, "otec", "matka"), "sex": ("M", "F"), "st": ("doc", "prob", "fam", "mh")}
 
 
 OKOLI = "## Co se dělo kolem naší rodiny"   # přesně tento nadpis hledá web (web/src/lib/zajimavosti.js)
@@ -357,6 +365,11 @@ def main():
     for s in SIDE:
         if s.get("k") not in P:
             err.append(f"boční příbuzný '{s.get('n')}' patří k neexistující osobě {s.get('k')}")
+        for pole, povolene in SIDE_POLE.items():
+            if pole in s and s[pole] not in povolene:
+                err.append(f"boční příbuzný '{s.get('n')}' má neznámou hodnotu {pole}={s[pole]!r} (povolené: {', '.join(map(str, povolene))})")
+        if s.get("polo") is True and s.get("vztah") == "sourozenec":
+            warn.append(f"boční příbuzný '{s.get('n')}': u nevlastního sourozence napiš společného rodiče, polo=\"otec\" nebo \"matka\"")
         for r in s.get("r", []):
             if r not in keys:
                 err.append(f"boční příbuzný '{s.get('n')}' cituje neexistující zápis '{r}'")
@@ -451,8 +464,11 @@ def main():
             warn.append(f"osoba {k}: overeno má být slovník {{\"pravidlo\": \"proč údaj platí\"}}")
             continue
         for x in o:
-            if x not in (*chronologie.PRAVIDLA, "matka-ve-krtu", "nezalozeni-rodice"):
+            if x not in (*chronologie.PRAVIDLA, "matka-ve-krtu", "nezalozeni-rodice", "cas"):
                 warn.append(f"osoba {k}: overeno – neznámé pravidlo '{x}' (platná: {', '.join(chronologie.PRAVIDLA)})")
+    if strom_cas:   # totéž, co by web nakreslil v pohledu „V čase“
+        warn += [f"{x}; oprav údaj, nebo přidej k osobě overeno={{\"cas\": \"proč platí\"}}" for x in strom_cas.kontrola(P, SIDE, SAME, jload("zaznamy.json", []))]
+        err += strom_cas.kontrola_historie(jload("historie.json", {}), jload("mista.json", {}))
     for v in chronologie.kontrola(P, SAME) if chronologie else []:
         warn.append(f"časová návaznost u osoby {v.k}: {v.text} Pokud údaj platí, přidej k osobě {v.k} "
                     f"do overeno: \"{v.pravidlo}\": \"proč údaj platí\"")

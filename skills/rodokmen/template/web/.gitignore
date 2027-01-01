@@ -10,6 +10,7 @@ public/domy/
 src/generated/
 public/img/
 public/zdroje/
+public/tisk/
 public/stranky/
 .ramecky_zdroju.json*
 public/prihlaseni.html

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import fan from '../generated/fan.svg?raw';
 import { people, config } from '../lib/data.js';
+const tisk = Object.keys(import.meta.glob('../generated/tisk.json')).length > 0;
 const names = [...new Set(Object.values(people).filter((p) => p.k > 1).map((p) => p.name))].sort((a, b) => a.localeCompare(b, 'cs'));
 ---
 <Base title="Vějíř předků" full>
@@ -17,7 +18,8 @@ const names = [...new Set(Object.values(people).filter((p) => p.k > 1).map((p) =
       <button type="button" data-z="0.667" aria-label="Oddálit">−</button>
       <button type="button" data-z="0">Celý</button>
     </span>
-    <a class="small" href="/strom/">Strom předků →</a>
+    <a class="small" href="/strom/">Rodinný strom →</a>
+    {tisk && <a class="small" href="/vejir/tisk/">K tisku →</a>}
     {(config.stromy ?? []).length > 0 && <a class="small" href="/stromy/">Malované stromy →</a>}
     <span class="small muted fan-hint">Kolečkem myši přibližujte, tažením posouvejte, klepnutím na jméno otevřete stránku.</span>
   </div>

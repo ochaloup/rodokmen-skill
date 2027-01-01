@@ -18,6 +18,8 @@ for _s in (sys.stdout, sys.stderr):   # UTF-8 výstup i na Windows bez -X utf8 (
         _s.reconfigure(encoding="utf-8", errors="replace")
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, TOOLS)   # python3 -I složku skriptu nepřidá
+import strom_cas  # noqa: E402
 ROOT = os.path.dirname(TOOLS)
 DATA = os.path.join(ROOT, "data")
 WEB = os.path.join(ROOT, "web")
@@ -818,6 +820,19 @@ def main():
 
     write(os.path.join(WEB, "src", "data", "site.json"), json.dumps(site, ensure_ascii=False, indent=1))
     gen_dir = os.path.join(WEB, "src", "generated")
+    tree = strom_cas.tree_data(P, ns["SIDE"], slugs, people, recs, slugify)
+    write(os.path.join(gen_dir, "strom.json"), json.dumps(tree, ensure_ascii=False, separators=(",", ":")))
+    places_rx = [(name, re.compile(e.get("re") or re.escape(name))) for name, e in jload("mista.json", {}).items()]
+    cas, _, _ = strom_cas.timeline_data(tree, people, recs, places_rx)
+    hist = jload("historie.json", {})
+    dejiny = [{k: v for k, v in e.items() if v not in ("", None, [])} for e in (hist.get("udalosti", []) if isinstance(hist, dict) else [])]
+    def region(e):   # oblast obce pro dějinné události: sk / morava / cechy (podle kraje v odpovědi OpenStreetMap)
+        t = " ".join(str(e.get(k, "")) for k in ("osm", "dotaz"))
+        if re.search(r"Slovensk", t):
+            return "sk"
+        return "morava" if re.search(r"Jihomoravský|Olomoucký|Zlínský|Moravskoslezský", t) else "cechy"
+    oblasti = {name: region(e) for name, e in jload("mista.json", {}).items()}
+    write(os.path.join(gen_dir, "cas.json"), json.dumps(dict(osoby=cas, dejiny=dejiny, mista=oblasti), ensure_ascii=False, separators=(",", ":")))
     for src, dst in (("archivni_dotazy.md", "dotazy.md"), ("research_log.md", "denik.md"), ("zajimavosti.md", "zajimavosti.md"),
                      ("rodina_a_archiv.md", "rodina_a_archiv.md")):
         path = os.path.join(DATA, src)

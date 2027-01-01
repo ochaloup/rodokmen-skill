@@ -3,6 +3,7 @@
 Použití: vejir_tisk.py <out_dir> [--generace N] [--na-vysku]
   --generace N   nejstarší generace na plakátu (výchozí osoba je 0); méně generací = větší písmo
   --na-vysku     listy na výšku (výchozí naležato)
+  --bez-png      jen PDF
 Výstup: vejir_A3_4listy.pdf (doma, 100 %), vejir_A1.pdf (tiskárna), PNG 300 dpi (je-li pdftoppm).
 Vyžaduje knihovnu reportlab (reference/web.md → Vějíř jako plakát). Pro méně než 6 generací slouží fan_chart.py."""
 import importlib.util, math, os, re, shutil, subprocess, sys, tempfile
@@ -389,7 +390,9 @@ c.translate((A1_W - W) / 2 * mm, (A1_H - H) / 2 * mm)
 plakat(c)
 c.showPage()
 c.save()
-if shutil.which("pdftoppm"):
+if "--bez-png" in sys.argv:
+    pass
+elif shutil.which("pdftoppm"):
     subprocess.run(["pdftoppm", "-r", "300", "-png", a3, os.path.join(OUT, "vejir_A3_300dpi")], check=True)
 else:
     print("PNG nevytvořeny (chybí pdftoppm z balíku poppler) – k tisku stačí PDF.")

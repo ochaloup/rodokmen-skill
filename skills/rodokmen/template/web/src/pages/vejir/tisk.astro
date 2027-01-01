@@ -1,0 +1,45 @@
+---
+// Vějíř k tisku na 4 listy A3. PDF a údaje o nich vyrábí scripts/tisk.mjs před nasazením.
+import Base from '../../layouts/Base.astro';
+const info = Object.values(import.meta.glob('../../generated/tisk.json', { eager: true, import: 'default' }))[0];
+const datum = info && info.datum.split('-').map(Number).reverse().join('. ');
+const MB = (b) => (b / 1e6).toFixed(1).replace('.', ',') + ' MB';
+const cislo = (x) => String(x).replace('.', ',');
+---
+<Base title="Vějíř k tisku">
+  <h1>Vějíř k tisku</h1>
+  {!info ? <p>Vějíř k tisku teď není připravený. Prohlédnout si ho můžete <a href="/vejir/">na webu</a>.</p> : (
+    <>
+      <p class="lead">Vytisknete 4 listy A3 naležato a slepíte je do jednoho plakátu o velikosti skoro A1 (asi 81 × 56 cm).</p>
+      <div class="grid2">
+        {info.verze.map((v, i) => (
+          <a class="card card-link line-card" style={`--c:${i ? '#4f7f93' : '#e0952f'}`} href={`/tisk/${v.soubor}`} download>
+            <h3>{i ? 'Větší písmo' : 'Všechny generace'}</h3>
+            <p>{v.generaci} generací, {v.osob} polí. Nejmenší písmo asi {cislo(v.pismo)} bodu{i ? ', čte se dobře i na zdi.' : v.pismo < 6 ? ', čte se jen zblízka.' : '.'}</p>
+            <p class="small muted">PDF, {MB(v.velikost)}, 4 strany A3</p>
+          </a>
+        ))}
+      </div>
+      <h2>Jak tisknout</h2>
+      <div class="tisk-navod">
+        <ol>
+          <li>Papír A3, naležato. Doma bez tiskárny A3 poslouží copy centrum.</li>
+          <li>Měřítko nastavte na <strong>100 %</strong> („skutečná velikost“), ne „přizpůsobit stránce“. Jinak listy nebudou navazovat.</li>
+          <li>Nejdřív vytiskněte jeden list na zkoušku.</li>
+          <li>Listy skládejte zleva doprava a shora dolů, jak ukazuje obrázek.</li>
+          <li>Sousední listy se o 1 cm překrývají. Horní list ořízněte podle šedých rysek na kraji a přilepte přes spodní.</li>
+        </ol>
+        <div class="tisk-listy" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      </div>
+      <p class="small muted">Soubory odpovídají rodokmenu ke dni {datum}. Jsou v nich i žijící členové rodiny, proto je nedávejte na veřejná místa na internetu. <a href="/vejir/">Zpět na vějíř</a></p>
+    </>
+  )}
+</Base>
+
+<style>
+  .tisk-navod { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; align-items: center; }
+  .tisk-navod ol { flex: 1 1 20rem; max-width: 40rem; padding-left: 1.3rem; }
+  .tisk-navod li { margin: 0.35rem 0; }
+  .tisk-listy { display: grid; grid-template-columns: 6.3rem 6.3rem; gap: 4px; }
+  .tisk-listy span { height: 4.45rem; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); color: var(--muted); font-size: 1.3rem; }
+</style>

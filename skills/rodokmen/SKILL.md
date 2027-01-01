@@ -329,4 +329,5 @@ místo, jinak archiv zablokuje požadavky.
 | `kontrola.py` | kontrola dat; hlásí i citlivé údaje na webu, časovou návaznost (narození, sňatky, úmrtí) a kdy psát příběh |
 | `slusne.py` | brzda proti zablokování archivem (`stav`, `zastav`, `odblokuj`) |
 | `export_web.py`, `fan_chart.py` | data → web (volá ho `npm run data`); vějíř jako plakát k tisku |
+| `strom_cas.py` | modul: příbuzní a roky pro Strom a pohled „V čase“ (používá ho export i kontrola) |
 | `vejir_tisk.py` | velký vějíř na 4 listy A3 nebo A1 s co největším písmem (`web.md` → Vějíř jako plakát) |

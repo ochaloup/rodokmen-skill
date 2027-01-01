@@ -7,6 +7,10 @@ dá v repozitáři **Watch → Custom → Releases**.
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
 ## Připraveno do další verze
+- Nový rodinný strom místo stromu předků: vybraná osoba uprostřed, kolem ní předci, sourozenci, manželé a děti, přepínač „V čase“ se životy
+  a dějinnými událostmi, na stránce osoby „Co zažil/a“ (návrh #366 od OPlevka). Nevlastní sourozenci jen po společném rodiči, roky jen z doložených
+  údajů, rozpory hlásí kontrola dat.
+- Vějíř k tisku na webu: stránka s PDF na 4 listy A3, při každém nasazení se vyrobí znovu podle dat.
 - Zajímavosti: příběhy z okolí rodiny mají vlastní oddíl, na webu zvlášť v rámečku (návrh #339 od Michal-Barcak).
   Kontrola dat hlásí nadpis, který by web nepoznal.
 - Mapka života na stránce osoby: kde se narodila, oddala, bydlela, zemřela a kde je pohřbená. Žijící ji nemají (návrh #353 od AdamHauner).
