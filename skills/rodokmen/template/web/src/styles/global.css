@@ -132,6 +132,7 @@ th { font-weight: 600; color: #5a4632; background: #f6f0e6; }
 
 .line-card { border-top: 6px solid var(--c); }
 .prose { max-width: 46rem; }
+.prose :is(td, th) { overflow-wrap: anywhere; }   /* široká tabulka se na mobilu vejde */
 .prose p { margin: 0.6rem 0; }
 .docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
 .docs figure { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.6rem; }
@@ -224,6 +225,11 @@ main.full { max-width: none; padding: 0; }
 .next-step { max-width: 46rem; margin: 2.5rem 0 1rem; padding: 1.1rem 1.3rem; background: var(--accent-soft); border-left: 4px solid #e0952f; border-radius: 8px; }
 .next-step p { margin: 0.3rem 0; }
 .next-step .btn { margin: 0.4rem 0.4rem 0 0; }
+
+/* stories from the neighbourhood, set apart from the family ones */
+.okoli { margin: 3rem 0 2rem; padding: 1.2rem 1.3rem 0.6rem; background: #e3ecf0; border-top: 6px solid #4f7f93; border-radius: var(--radius); }
+#archiv, #zajimavosti, #z-okoli { scroll-margin-top: 4.5rem; }
+.okoli h2 { margin-top: 0; border-color: #c4d5dc; }
 
 /* transcription + translation */
 .transcript summary { cursor: pointer; font-weight: 600; color: var(--accent); font-size: 0.9rem; }

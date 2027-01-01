@@ -2,16 +2,28 @@
 import Base from '../layouts/Base.astro';
 import { Content as Archiv } from '../generated/rodina_a_archiv.md';
 import archivText from '../generated/rodina_a_archiv.md?raw';
-import { Content as Zajimavosti } from '../generated/zajimavosti.md';
+import { Content as Zajimavosti, compiledContent } from '../generated/zajimavosti.md';
 import { lines, linesTitle } from '../lib/data.js';
+import { rozdel } from '../lib/zajimavosti.js';
 const maArchiv = archivText.trim().length > 0;
+const { rodina, okoli } = rozdel(await compiledContent());
+const casti = [
+  maArchiv && ['#archiv', '#8a6d3b', 'Rodina a archiv', 'Co říká rodina a co matriky'],
+  ['#zajimavosti', '#e0952f', 'O naší rodině', 'Příběhy našich předků'],
+  ['#z-okoli', '#4f7f93', 'Z okolí', 'Osudy sousedů a události v obcích předků'],
+].filter(Boolean);
 ---
 <Base title={maArchiv ? 'Zajímavosti a archiv' : 'Zajímavosti'}>
   {maArchiv ? (
     <>
       <h1>Zajímavosti a archiv</h1>
       <p class="lead">Co říkají rodinné doklady a co matriky, kde se liší a co rodina nevěděla. Pod tím, co nás při hledání nejvíc překvapilo – nejstarší předek, spojené větve, řemesla a osudy.</p>
-      <p class="small"><a href="#archiv">Rodina a archiv</a> · <a href="#zajimavosti">Zajímavosti z rodokmenu</a></p>
+      {!okoli && <p class="small"><a href="#archiv">Rodina a archiv</a> · <a href="#zajimavosti">Zajímavosti z rodokmenu</a></p>}
+      {okoli && (
+        <nav class="grid2" aria-label="Části stránky">
+          {casti.map(([href, c, nadpis, popis]) => <a class="card card-link line-card" style={`--c:${c}`} {href}><h3>{nadpis}</h3><p class="small muted">{popis}</p></a>)}
+        </nav>
+      )}
       <h2 id="archiv" class="part">Rodina a archiv</h2>
       <div class="prose"><Archiv /></div>
       <p class="small muted">Každý údaj má u osoby odkaz na snímek zápisu z matriky – <a href="/zapisy/">Zápisy →</a></p>
@@ -21,9 +33,19 @@ const maArchiv = archivText.trim().length > 0;
     <>
       <h1>Zajímavosti z rodokmenu</h1>
       <p class="lead">Co nás při hledání nejvíc překvapilo – nejstarší předek, spojené větve, řemesla a osudy.</p>
+      {okoli && (
+        <nav class="grid2" aria-label="Části stránky">
+          {casti.map(([href, c, nadpis, popis]) => <a class="card card-link line-card" style={`--c:${c}`} {href}><h3>{nadpis}</h3><p class="small muted">{popis}</p></a>)}
+        </nav>
+      )}
     </>
   )}
-  <div class="prose"><Zajimavosti /></div>
+  {!okoli ? <div class="prose"><Zajimavosti /></div> : (
+    <>
+      <div id={maArchiv ? undefined : 'zajimavosti'} class="prose" set:html={rodina} />
+      <section id="z-okoli" class="prose okoli" set:html={okoli} />
+    </>
+  )}
 
   <div class="next-step">
     <p><strong>Ponořte se hlouběji:</strong> projděte si jednotlivé rody, podívejte se na mapě, kde předci žili, nebo najděte kohokoli ve vějíři všech předků.</p>

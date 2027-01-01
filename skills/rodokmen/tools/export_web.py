@@ -125,7 +125,7 @@ def autolink(md, people, places):
         return m.group(1) if m else None
 
     out = []
-    for sec in re.split(r"(?m)^(?=## |<h2)", md):
+    for sec in re.split(r"(?m)^(?=###? |<h2)", md):
         linked = set(re.findall(r"\]\((/(?:osoba|stranka|misto)/[^)]+?)/?\)", sec))
         linked = {u.rstrip("/") + "/" for u in linked}
         out.append("\n".join(_autolink_line(l, linked, forms, rx_people, rx_places, year) for l in sec.split("\n")))

@@ -7,6 +7,8 @@ dá v repozitáři **Watch → Custom → Releases**.
 Projekt založený starší verzí Claude sám nabídne aktualizovat (pozná to podle souboru `VERZE`).
 
 ## Připraveno do další verze
+- Zajímavosti: příběhy z okolí rodiny mají vlastní oddíl, na webu zvlášť v rámečku (návrh #339 od Michal-Barcak).
+  Kontrola dat hlásí nadpis, který by web nepoznal.
 - Mapka života na stránce osoby: kde se narodila, oddala, bydlela, zemřela a kde je pohřbená. Žijící ji nemají (návrh #353 od AdamHauner).
 - Mapa: tlačítko „Přehrát v čase“ ukáže, kdo z předků v kterém roce žil a kde (návrh #363 od AdamHauner).
 - Export do GEDCOM: přísnější ochrana žijících, hlavně u příbuzných a předků bez roku, u sňatků a u společných zápisů (#343, #348).

@@ -35,6 +35,11 @@ Nejlepší 2–4 dej i na úvod webu (`web.json` → `zajimavosti_na_uvodu`).
 Citlivé věci z 20. století (sebevraždy, nemoci, rozvody, nemanželské děti u nedávno žijících) piš jen se souhlasem
 uživatele (`reference/soukromi.md`). `kontrola.py` je hlídá.
 
+**Z okolí rodiny:** neobvyklé osudy sousedů a události v obcích předků, na které při čtení narazíš (nic kvůli nim nestahuj),
+piš do `zajimavosti.md` pod jediný nadpis `## Co se dělo kolem naší rodiny` (přesně takto, web je pak ukáže zvlášť; odchylku
+hlásí `kontrola.py`), každý jako `### Nadpis`, 2–5 vět a pramen. Co se týká i předka nebo jeho blízkých, patří k rodině.
+Citlivé věci o lidech, kteří mohou žít nebo mají blízké potomky, vynech.
+
 ## Příběh hlavního rodu
 **Hlavní rod** je rod výchozí osoby (rodné příjmení, většinou rod č. 8 v `LINES`). Když uživatel chce jiný, nastav
 `web.json` → `pribeh.rod`. Příběh se jmenuje **„Příběh <rodu ve 2. pádě>“** (Příběh Novákových, Příběh Dvořáků).

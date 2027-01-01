@@ -7,7 +7,7 @@ upozornění zkrátí, --vse ho vypíše celý.
 Hlídá i časovou návaznost narození, sňatků a úmrtí (pravidla v tools/chronologie.py, stejná jako na webu).
 Návratový kód 1, pokud jsou chyby.
 """
-import ast, datetime, json, math, os, re, sys, unicodedata
+import ast, datetime, difflib, json, math, os, re, sys, unicodedata
 if sys.argv[1:2] in (["-h"], ["--help"]):   # nápověda místo pádu
     sys.exit(__doc__.strip())
 for _s in (sys.stdout, sys.stderr):   # UTF-8 výstup i na Windows bez -X utf8 (cp1250 neumí třeba „→“)
@@ -127,6 +127,18 @@ def druhy_pad(jmeno):
         return {jmeno}
     kratsi = {jmeno[:-2] + jmeno[-1] + "a"} if re.search(r"[^aeiouy]e[klc]$", jmeno) else set()
     return kratsi or {jmeno + ("e" if jmeno[-1] in "cčjřšžsxz" else "a"), jmeno + "a"}
+
+
+OKOLI = "## Co se dělo kolem naší rodiny"   # přesně tento nadpis hledá web (web/src/lib/zajimavosti.js)
+
+
+def nadpis_okoli(text):
+    """Nadpisy v zajimavosti.md, které mají být oddílem o okolí rodiny, ale web je tak nepozná."""
+    holy = lambda t: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", t.casefold()))
+    nadpisy = [l.rstrip() for l in re.sub(r"<!--.*?-->", "", text, flags=re.S).splitlines() if l.startswith("#")]
+    podobne = [l for l in nadpisy if l != OKOLI and difflib.SequenceMatcher(None, holy(l), holy(OKOLI)).ratio() > 0.85]
+    return [f"nadpis „{l}“ web nepozná, napiš přesně „{OKOLI}“" for l in podobne] + (
+        [f"oddíl „{OKOLI}“ je tu {nadpisy.count(OKOLI)}krát, má být jeden"] if nadpisy.count(OKOLI) > 1 else [])
 
 
 def nezalozeni_rodice(P, SIDE, SAME, zaz, neznamy):
@@ -706,6 +718,8 @@ def main():
         roky = [int(y) for y in re.findall(r"\b1[5-9]\d\d|20\d\d\b", p.get("y", "") + " " + text)]
         texty.append((f"osoba {k}", text + (f" {hranice}" if roky and min(roky) >= 1870 or k < 8 else "")))
     texty += [(f"boční příbuzný {s.get('n')}", s.get("n", "") + " " + s.get("t", "")) for s in SIDE]
+    if os.path.exists(os.path.join(DATA, "zajimavosti.md")):
+        warn += [f"zajimavosti.md: {x}" for x in nadpis_okoli(open(os.path.join(DATA, "zajimavosti.md"), encoding="utf-8-sig").read())]
     for f in ("zajimavosti.md", "pribeh.md", "pribehy_osob.md"):
         if os.path.exists(os.path.join(DATA, f)):
             obsah = open(os.path.join(DATA, f), encoding="utf-8-sig").read()
